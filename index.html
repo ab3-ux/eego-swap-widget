@@ -1,19 +1,34 @@
 <!DOCTYPE html>
 
-<html class="h-full bg-slate-50 text-slate-900" lang="fr"><head>
+<html class="h-full bg-slate-900 text-slate-900 antialiased" lang="fr"><head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
-<title>Widget Starter Web3 — Reown &amp; Swaps Base/Polygon</title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Premier Web3 DEX — Glassmorphism &amp; Multi-Chain Terminal</title>
+<!-- Google Fonts: Geist & JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
 <!-- Tailwind CSS CDN -->
-<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script>
     tailwind.config = {
+      darkMode: "class",
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['Geist', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
           colors: {
             baseblue: '#0052FF',
             polyviolet: '#8247E5',
             bscyellow: '#F3BA2F'
+          },
+          boxShadow: {
+            'glass': '0 20px 40px -15px rgba(15, 23, 42, 0.08), inset 0 1px 1px 0 rgba(255, 255, 255, 0.9)',
+            'glass-glow': '0 25px 50px -12px rgba(0, 82, 255, 0.18), inset 0 1px 2px 0 rgba(255, 255, 255, 0.95)',
+            'neo-btn': '0 10px 25px -5px rgba(0, 82, 255, 0.35), 0 8px 10px -6px rgba(0, 82, 255, 0.2)',
+            'neo-pill': '0 4px 14px 0 rgba(0,0,0,0.06), inset 0 1px 0 0 rgba(255,255,255,0.8)',
           }
         }
       }
@@ -21,6 +36,8 @@
   </script>
 <!-- Ethers.js v5 -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <!-- Lucide Icons -->
 <script src="https://unpkg.com/lucide@latest"></script>
 <style>
@@ -30,442 +47,587 @@
       -webkit-appearance: none;
       margin: 0;
     }
+    
+    /* Tactile micro-press feedback */
     .tap-effect {
-      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      will-change: transform;
     }
     .tap-effect:active {
       transform: scale(0.97);
     }
-    .modal-backdrop {
-      animation: fadeIn 0.2s ease-out;
+
+    /* Ambient animated mesh gradients */
+    @keyframes orbFloat1 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(40px, 30px) scale(1.12); }
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: scale(0.98); }
-      to { opacity: 1; transform: scale(1); }
+    @keyframes orbFloat2 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(-30px, -40px) scale(1.15); }
+    }
+    @keyframes orbFloat3 {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(25px, -20px) scale(1.08); }
+    }
+    .orb-1 { animation: orbFloat1 18s ease-in-out infinite; }
+    .orb-2 { animation: orbFloat2 22s ease-in-out infinite; }
+    .orb-3 { animation: orbFloat3 20s ease-in-out infinite; }
+
+    /* Keyframes & Pulse effects */
+    @keyframes pulseGlow {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.45;
+        transform: scale(1.15);
+      }
+    }
+    .pulse-live {
+      animation: pulseGlow 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    @keyframes pingSlow {
+      0% {
+        transform: scale(0.95);
+        opacity: 0.8;
+      }
+      70%, 100% {
+        transform: scale(2.2);
+        opacity: 0;
+      }
+    }
+    .ping-slow {
+      animation: pingSlow 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    /* Shimmer sweep effect */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(
+        60deg,
+        rgba(255, 255, 255, 0) 20%,
+        rgba(255, 255, 255, 0.35) 50%,
+        rgba(255, 255, 255, 0) 80%
+      );
+      transform: rotate(25deg);
+      transition: all 0.75s ease;
+      opacity: 0;
+    }
+    .btn-shimmer:hover::after {
+      left: 130%;
+      opacity: 1;
+      transition: all 0.9s ease;
+    }
+
+    /* Glass card specular reflection border */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 20px 45px -15px rgba(27, 38, 79, 0.09), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .glass-card-subtle {
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+    }
+
+    .glass-input {
+      background: rgba(248, 250, 252, 0.75);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+
+    /* Swap icon rotation */
+    .swap-reverse-btn svg {
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .swap-reverse-btn:hover svg {
+      transform: rotate(180deg);
+    }
+    .swap-reverse-btn:active svg {
+      transform: rotate(360deg);
+    }
+
+    @keyframes badgeHighlight {
+      0% { transform: scale(0.92); opacity: 0.6; }
+      50% { transform: scale(1.06); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .chain-badge-flash {
+      animation: badgeHighlight 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, ::after, ::before {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
-<body class="min-h-full flex flex-col justify-between bg-slate-50 font-sans pb-24 text-slate-900 antialiased selection:bg-blue-600 selection:text-white">
+<body class="relative min-h-screen flex flex-col justify-between bg-slate-900 font-sans pb-24 text-slate-800 antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden">
+<!-- ================= RADIANT ATMOSPHERIC BACKGROUND BLOBS ================= -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0 bg-[#f7f9fd]">
+<div class="orb-1 absolute -top-24 -left-20 w-[420px] h-[420px] rounded-full bg-gradient-to-tr from-blue-400/35 via-indigo-300/30 to-sky-200/40 blur-[85px]"></div>
+<div class="orb-2 absolute top-1/3 -right-28 w-[460px] h-[460px] rounded-full bg-gradient-to-bl from-purple-400/30 via-violet-300/25 to-pink-200/35 blur-[95px]"></div>
+<div class="orb-3 absolute -bottom-20 left-1/4 w-[500px] h-[480px] rounded-full bg-gradient-to-tr from-emerald-300/25 via-teal-200/25 to-blue-300/30 blur-[90px]"></div>
+<!-- Radiant noise/mesh overlay -->
+<div class="absolute inset-0 bg-radial-gradient from-transparent via-white/20 to-white/60"></div>
+</div>
 <!-- ================= TOP APP BAR / HEADER ================= -->
-<header class="sticky top-0 z-40 w-full border-b border-slate-200 bg-white/95 backdrop-blur-md px-4 py-3 shadow-xs">
-<div class="max-w-md mx-auto flex items-center justify-between">
-<div class="flex items-center space-x-2.5">
-<div class="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center font-bold text-white shadow-md shadow-blue-500/20 text-sm">
-          W
-        </div>
+<header class="sticky top-0 z-40 w-full border-b border-white/60 bg-white/70 backdrop-blur-xl px-4 py-3 shadow-[0_4px_25px_-5px_rgba(0,0,0,0.04)]">
+<div class="max-w-2xl mx-auto flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-sky-500 flex items-center justify-center font-bold text-white shadow-lg shadow-blue-500/30 text-sm transform transition-transform hover:scale-105 duration-200">
+<svg class="lucide lucide-zap w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+</div>
 <div>
-<h1 class="text-sm font-bold tracking-tight text-slate-900 leading-tight">Widget Starter Web3</h1>
-<p class="text-[10px] text-slate-500 font-mono">Reown AppKit &amp; Multi-Chain DEX</p>
+<div class="flex items-center gap-1.5">
+<h1 class="text-sm font-bold tracking-tight text-slate-900 leading-tight">Vortex DEX</h1>
+<span class="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-blue-100/80 text-blue-700 font-semibold border border-blue-200/50">v2.5</span>
+</div>
+<p class="text-[10px] text-slate-500 font-mono tracking-tight">Multi-Chain Radiant Liquidity</p>
 </div>
 </div>
 <div class="flex items-center space-x-2">
-<button class="tap-effect hidden sm:flex items-center space-x-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-100 shadow-xs" onclick="triggerOnRampModal()">
-<i class="w-3.5 h-3.5 text-emerald-600" data-lucide="credit-card"></i>
-<span>Acheter</span>
+<button aria-label="Acheter de la crypto par carte bancaire" class="tap-effect btn-shimmer hidden sm:flex items-center space-x-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-300/60 text-emerald-700 hover:bg-emerald-500/20 shadow-xs backdrop-blur-md" onclick="triggerOnRampModal()">
+<svg aria-hidden="true" class="lucide lucide-credit-card w-3.5 h-3.5 text-emerald-600" data-lucide="credit-card" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="14" rx="2" width="20" x="2" y="5"></rect><line x1="2" x2="22" y1="10" y2="10"></line><path d="M6 14h2"></path></svg>
+<span>On-Ramp</span>
 </button>
 <!-- Connect Wallet Button -->
-<button class="tap-effect flex items-center space-x-2 text-xs font-semibold px-3.5 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white shadow-sm" id="connectWalletBtn" onclick="openConnectModal()">
-<span class="w-2 h-2 rounded-full bg-amber-400" id="connectIndicator"></span>
+<button aria-label="Connecter le portefeuille Web3" class="tap-effect btn-shimmer relative flex items-center space-x-2 text-xs font-semibold px-3.5 py-1.5 rounded-full bg-slate-900/90 hover:bg-slate-900 text-white shadow-md shadow-slate-900/20 border border-white/20 backdrop-blur-md transition-all hover:shadow-lg" id="connectWalletBtn" onclick="toggleConnectWallet()">
+<span class="relative flex h-2 w-2">
+<span class="ping-slow absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75" id="connectIndicatorPing"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-amber-400" id="connectIndicator"></span>
+</span>
 <span id="connectWalletText">Connecter</span>
 </button>
 </div>
 </div>
 </header>
-<!-- ================= WALLET CONNECTION STATUS BANNER (SI CONNECTÉ) ================= -->
-<div class="hidden w-full max-w-md mx-auto px-4 pt-3" id="walletStatusBanner">
-<div class="bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 flex items-center justify-between text-xs font-mono">
-<div class="flex items-center space-x-2 text-emerald-800 truncate">
-<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
-<span class="font-bold truncate" id="connectedAddressFull">0x...</span>
-<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-medium" id="connectedChainTag">Base (8453)</span>
+<!-- ================= LIVE TICKER BANNER (GLASS) ================= -->
+<div class="relative z-20 w-full max-w-2xl mx-auto px-4 pt-3 pb-1">
+<div class="glass-card-subtle rounded-2xl px-3 py-2 flex items-center justify-between shadow-xs">
+<div class="flex items-center space-x-2 truncate">
+<span class="flex h-2 w-2 rounded-full bg-emerald-500 pulse-live"></span>
+<span class="text-[11px] font-mono font-bold text-slate-800" id="liveTickerPair">EEGO/USD</span>
+<span class="text-[11px] font-mono font-bold text-slate-900" id="liveTickerPrice">$0.3160</span>
+<span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-md bg-emerald-100/90 text-emerald-700 flex items-center gap-0.5" id="liveTickerChange">
+<svg class="w-2.5 h-2.5 inline" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 10l7-7m0 0l7 7m-7-7v18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg>
+        +6.4%
+      </span>
 </div>
-<button class="text-[11px] text-rose-600 hover:text-rose-700 font-bold ml-2 underline shrink-0" onclick="disconnectWalletUI()">
-        Déconnexion
-      </button>
+<!-- Mini SVG sparkline chart -->
+<svg class="w-16 h-5 shrink-0 text-emerald-500 overflow-visible" fill="none" stroke="currentColor" viewbox="0 0 60 20">
+<path d="M 0 16 Q 10 12, 18 14 T 32 8 T 46 11 T 60 3" stroke-linecap="round" stroke-width="2"></path>
+</svg>
 </div>
 </div>
 <!-- ================= MAIN CONTAINER ================= -->
-<main class="w-full max-w-md mx-auto px-4 py-4 space-y-4">
-<!-- 1. MULTI-CHAIN SELECTOR (3 COULEURS RÉSEAUX) -->
-<section class="bg-white border border-slate-200/90 rounded-2xl p-3.5 shadow-sm">
+<main class="relative z-10 w-full max-w-2xl mx-auto px-4 py-3 space-y-4">
+<!-- 1. MULTI-CHAIN SELECTOR (3 COULEURS RÉSEAUX & GLASS TABS) -->
+<section class="glass-card rounded-3xl p-3.5 transition-all duration-300 hover:shadow-glass-glow">
 <div class="flex items-center justify-between mb-2.5 px-0.5">
-<span class="text-[11px] font-mono font-bold text-slate-600 uppercase tracking-wider flex items-center gap-1.5">
-<i class="w-3.5 h-3.5 text-blue-600" data-lucide="network"></i> SÉLECTION DU RÉSEAU &amp; CONTRAT
-        </span>
-<span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 font-bold flex items-center gap-1.5" id="activeChainBadge">
-<span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span> Base (8453)
-        </span>
+<span class="text-[11px] font-mono font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+<svg aria-hidden="true" class="lucide lucide-network w-3.5 h-3.5 text-blue-600" data-lucide="network" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="6" rx="1" width="6" x="16" y="16"></rect><rect height="6" rx="1" width="6" x="2" y="16"></rect><rect height="6" rx="1" width="6" x="9" y="2"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg> SÉLECTION DU RÉSEAU &amp; CONTRAT
+</span>
+<span class="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-blue-100/80 text-blue-800 border border-blue-200 font-bold flex items-center gap-1.5 transition-all duration-300 chain-badge-flash shadow-xs" id="activeChainBadge">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-600 pulse-live"></span> Base (8453)
+</span>
 </div>
 <div class="grid grid-cols-3 gap-2">
 <!-- BASE (BLEU) -->
-<button class="tap-effect chain-tab flex flex-col items-center justify-center py-2.5 px-1.5 rounded-xl border-2 border-blue-600 bg-blue-50/50 text-blue-900 shadow-xs" id="btnChainBase" onclick="switchActiveChain('base')">
+<button aria-label="Sélectionner réseau Base Mainnet" class="tap-effect chain-tab flex flex-col items-center justify-center py-2.5 px-1.5 rounded-2xl border-2 border-blue-600 bg-blue-50/70 text-blue-900 shadow-sm shadow-blue-500/10 hover:scale-[1.02] active:scale-[0.97] transition-all backdrop-blur-sm" id="btnChainBase" onclick="switchActiveChain('base')">
 <div class="flex items-center space-x-1.5 mb-0.5">
-<span class="w-2 h-2 rounded-full bg-blue-600"></span>
+<span class="w-2 h-2 rounded-full bg-blue-600 pulse-live"></span>
 <span class="text-xs font-bold">Base</span>
 </div>
 <span class="text-[10px] text-blue-700 font-mono">8453 • $EEGO</span>
-<span class="text-[9px] mt-1.5 px-2 py-0.5 rounded-md bg-blue-600 text-white font-bold">Bleu Base</span>
+<span class="text-[9px] mt-1.5 px-2 py-0.5 rounded-md bg-blue-600 text-white font-bold transition-transform shadow-xs">Bleu Base</span>
 </button>
 <!-- POLYGON (VIOLET) -->
-<button class="tap-effect chain-tab flex flex-col items-center justify-center py-2.5 px-1.5 rounded-xl border border-slate-200 bg-white text-slate-600 hover:border-purple-300" id="btnChainPolygon" onclick="switchActiveChain('polygon')">
+<button aria-label="Sélectionner réseau Polygon PoS" class="tap-effect chain-tab flex flex-col items-center justify-center py-2.5 px-1.5 rounded-2xl border border-white/80 bg-white/50 text-slate-700 hover:border-purple-300 hover:bg-purple-50/40 hover:scale-[1.02] active:scale-[0.97] transition-all backdrop-blur-sm" id="btnChainPolygon" onclick="switchActiveChain('polygon')">
 <div class="flex items-center space-x-1.5 mb-0.5">
 <span class="w-2 h-2 rounded-full bg-purple-600"></span>
 <span class="text-xs font-bold text-slate-800">Polygon</span>
 </div>
 <span class="text-[10px] text-slate-500 font-mono">137 • $FG</span>
-<span class="text-[9px] mt-1.5 px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-200 font-bold">Violet Poly</span>
+<span class="text-[9px] mt-1.5 px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-200/80 font-bold transition-transform">Violet Poly</span>
 </button>
 <!-- BSC (JAUNE AMBRÉ) -->
-<button class="tap-effect chain-tab flex flex-col items-center justify-center py-2.5 px-1.5 rounded-xl border border-slate-200 bg-white text-slate-600 hover:border-amber-300" id="btnChainBsc" onclick="switchActiveChain('bsc')">
+<button aria-label="Sélectionner réseau Binance Smart Chain" class="tap-effect chain-tab flex flex-col items-center justify-center py-2.5 px-1.5 rounded-2xl border border-white/80 bg-white/50 text-slate-700 hover:border-amber-300 hover:bg-amber-50/40 hover:scale-[1.02] active:scale-[0.97] transition-all backdrop-blur-sm" id="btnChainBsc" onclick="switchActiveChain('bsc')">
 <div class="flex items-center space-x-1.5 mb-0.5">
 <span class="w-2 h-2 rounded-full bg-amber-500"></span>
 <span class="text-xs font-bold text-slate-800">BSC</span>
 </div>
 <span class="text-[10px] text-slate-500 font-mono">56 • $BEP</span>
-<span class="text-[9px] mt-1.5 px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 font-bold">Jaune BNB</span>
+<span class="text-[9px] mt-1.5 px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200/80 font-bold transition-transform text-amber-900">Jaune BNB</span>
 </button>
 </div>
 </section>
-<!-- 2. QUICK STATS 2x2 GRID (BLANC CONTRASTÉ) -->
+<!-- ================= INTERACTIVE PROFESSIONAL PRICE CHART (DEXSCREENER / TRADINGVIEW STYLE) ================= -->
+<section aria-label="Graphique interactif de cours et analyse technique" class="glass-card rounded-3xl p-4 transition-all duration-300 hover:shadow-glass-glow" id="chartSection">
+<!-- Chart Top Header -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 border-b border-white/70 pb-3">
+<div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-blue-600 pulse-live" id="chartTokenDot"></span>
+<h2 class="text-base font-bold text-slate-900 font-mono" id="chartPairTitle">EEGO / USD</h2>
+<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 border border-blue-200" id="chartChainBadge">Base Mainnet</span>
+<span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-100/90 text-emerald-700 flex items-center gap-0.5" id="chartChangeBadge">
+<svg class="w-3 h-3 inline" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 10l7-7m0 0l7 7m-7-7v18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg>
+<span id="chartChangeVal">+6.4%</span>
+</span>
+</div>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-2xl font-bold font-mono tracking-tight text-slate-900" id="chartCurrentPrice">$0.3160</span>
+<span class="text-xs font-mono text-slate-500">USD</span>
+<span class="text-[11px] font-mono text-emerald-600 ml-1 font-semibold" id="chartPriceMovement">▲ +$0.019 (24h)</span>
+</div>
+</div>
+<!-- Right stats : High, Low, Volume -->
+<div class="flex items-center gap-3 self-start sm:self-auto bg-white/60 backdrop-blur-md px-3 py-1.5 rounded-2xl border border-white/80 shadow-xs text-[11px] font-mono">
+<div>
+<span class="text-[9px] uppercase text-slate-500 block font-medium">24h High</span>
+<span class="font-bold text-slate-800" id="chartHighVal">$0.3420</span>
+</div>
+<div class="w-px h-6 bg-slate-200"></div>
+<div>
+<span class="text-[9px] uppercase text-slate-500 block font-medium">24h Low</span>
+<span class="font-bold text-slate-800" id="chartLowVal">$0.2980</span>
+</div>
+<div class="w-px h-6 bg-slate-200"></div>
+<div>
+<span class="text-[9px] uppercase text-slate-500 block font-medium">24h Vol</span>
+<span class="font-bold text-slate-800" id="chartVolumeVal">$184.2K</span>
+</div>
+</div>
+</div>
+<!-- Chart Controls Bar: Timeframe intervals & View toggle -->
+<div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 pb-1 text-xs font-mono">
+<!-- Timeframe buttons -->
+<div aria-label="Sélectionner l'intervalle de temps" class="flex items-center gap-1 bg-white/70 backdrop-blur-md p-1 rounded-2xl border border-white/80 shadow-xs" id="timeframeGroup" role="group">
+<button class="px-2.5 py-1 rounded-xl text-slate-600 hover:text-slate-900 transition-colors" onclick="changeChartTimeframe('15M')">15M</button>
+<button class="px-2.5 py-1 rounded-xl text-slate-600 hover:text-slate-900 transition-colors" onclick="changeChartTimeframe('1H')">1H</button>
+<button class="px-2.5 py-1 rounded-xl text-slate-600 hover:text-slate-900 transition-colors" onclick="changeChartTimeframe('4H')">4H</button>
+<button class="px-2.5 py-1 rounded-xl bg-blue-600 text-white font-bold shadow-xs transition-transform" id="tfActiveBtn" onclick="changeChartTimeframe('24H')">24H</button>
+<button class="px-2.5 py-1 rounded-xl text-slate-600 hover:text-slate-900 transition-colors" onclick="changeChartTimeframe('1S')">1S</button>
+<button class="px-2.5 py-1 rounded-xl text-slate-600 hover:text-slate-900 transition-colors" onclick="changeChartTimeframe('1M')">1M</button>
+</div>
+<!-- Chart View Controls (Ligne vs Chandeliers / Volume toggle) -->
+<div class="flex items-center gap-1.5">
+<div aria-label="Mode d'affichage" class="flex items-center bg-white/70 backdrop-blur-md p-1 rounded-2xl border border-white/80 shadow-xs" role="group">
+<button aria-label="Affichage courbe lissée" class="px-2.5 py-1 rounded-xl bg-white text-slate-900 font-bold shadow-xs text-[11px] flex items-center gap-1 transition-all" id="btnModeLine" onclick="setChartType('line')">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span>Ligne</span>
+</button>
+<button aria-label="Affichage chandeliers japonais" class="px-2.5 py-1 rounded-xl text-slate-600 hover:text-slate-900 text-[11px] flex items-center gap-1 transition-all" id="btnModeCandles" onclick="setChartType('candles')">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M7 4v16M7 7h3v8H7zM17 4v16M14 9h3v6h-3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg>
+<span>Bougies</span>
+</button>
+</div>
+<button aria-label="Afficher ou masquer le volume" class="px-2.5 py-1.5 rounded-2xl bg-white/70 hover:bg-white text-slate-700 font-bold border border-white/80 shadow-xs text-[11px] flex items-center gap-1 transition-all" id="btnToggleVol" onclick="toggleVolume()">
+<svg class="w-3 h-3 text-slate-500" fill="currentColor" viewbox="0 0 24 24"><rect height="9" rx="1" width="4" x="3" y="12"></rect><rect height="14" rx="1" width="4" x="10" y="7"></rect><rect height="18" rx="1" width="4" x="17" y="3"></rect></svg>
+<span id="volLabel">Vol : On</span>
+</button>
+</div>
+</div>
+<!-- Main Graphic Canvas Area (Hauteur 330px min) -->
+<div class="relative w-full h-[330px] mt-2 rounded-2xl bg-white/40 p-2 border border-white/70 overflow-hidden">
+<canvas class="w-full h-full" id="interactiveDEXChart"></canvas>
+<!-- Sub-indicator Live Pulse Overlay -->
+<div class="absolute top-3 right-3 flex items-center gap-1.5 bg-white/85 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/90 shadow-xs text-[10px] font-mono pointer-events-none">
+<span class="w-2 h-2 rounded-full bg-emerald-500 pulse-live"></span>
+<span class="text-slate-700 font-semibold" id="chartLiveIndicator">Flux Direct RPC</span>
+</div>
+</div>
+<!-- Interactive Chart Footer / Pool Liquidity Bar -->
+<div class="mt-2.5 pt-2 border-t border-white/70 flex flex-wrap items-center justify-between text-[11px] font-mono text-slate-600">
+<div class="flex items-center gap-2">
+<span class="text-slate-500">Liquidité TVL :</span>
+<span class="font-bold text-slate-800" id="chartTvlVal">$1,420,800 USD</span>
+<span class="text-slate-400">•</span>
+<span class="text-slate-500">FDV :</span>
+<span class="font-bold text-slate-800" id="chartFdvVal">$3,160,000</span>
+</div>
+<div class="flex items-center gap-1 text-[10px] text-blue-700 font-semibold">
+<svg class="lucide lucide-activity w-3 h-3 text-blue-600 inline" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+<span>DEXScreener / Uniswap V3 Oracle</span>
+</div>
+</div>
+</section>
+<!-- 2. QUICK STATS 2x2 GRID (GLASS & NEO SPECULAR) -->
 <section class="grid grid-cols-2 gap-2.5">
-<div class="p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
+<div class="glass-card-subtle p-3 rounded-2xl shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
 <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-medium">Jeton / Protocole</p>
-<p class="text-sm font-bold text-slate-900 mt-0.5 flex items-center gap-1.5" id="statTokenName">
-<span class="w-2 h-2 rounded-full bg-blue-600" id="statTokenDot"></span>
-          $EEGO (Base)
-        </p>
+<p class="text-sm font-bold text-slate-900 mt-0.5 flex items-center gap-1.5 transition-colors" id="statTokenName"><span class="w-2 h-2 rounded-full bg-blue-600 pulse-live" id="statTokenDot"></span> $EEGO (Base)</p>
 <p class="text-[10px] text-slate-500" id="statTokenStandard">18 Décimales • Standard</p>
 </div>
-<div class="p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
+<div class="glass-card-subtle p-3 rounded-2xl shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
 <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-medium">Solde Portefeuille</p>
 <p class="text-sm font-bold text-slate-900 mt-0.5" id="statUserBalance">Non connecté</p>
-<p class="text-[10px] text-emerald-600 font-medium flex items-center gap-1" id="statRpcStatus">
-<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> RPC Live Connecté
-        </p>
+<p class="text-[10px] text-emerald-600 font-medium flex items-center gap-1.5" id="statRpcStatus">
+<span class="relative flex h-1.5 w-1.5">
+<span class="ping-slow absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+</span>
+RPC Live Connecté
+</p>
 </div>
-<div class="p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
+<div class="glass-card-subtle p-3 rounded-2xl shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
 <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-medium">Total Supply</p>
 <p class="text-sm font-bold text-slate-900 mt-0.5" id="statTotalSupply">1</p>
 <p class="text-[10px] text-slate-500">84.2% en circulation</p>
 </div>
-<div class="p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-xs">
+<div class="glass-card-subtle p-3 rounded-2xl shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
 <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-medium">Routeur DEX</p>
 <p class="text-sm font-bold text-slate-900 mt-0.5 truncate" id="swapRouterNameShort">Uniswap V3 / Aerodrome</p>
 <p class="text-[10px] text-slate-600 font-mono" id="statGasFeeDisplay">Gas : ~0.00001 ETH</p>
 </div>
 </section>
-<!-- 3. SWAP DEX CARD BLANC (EXPLICATIF, FONCTIONNEL & 2 ÉTAPES) -->
-<section class="bg-white border-2 border-blue-100 rounded-3xl p-4 shadow-sm relative" id="swapSection">
-<div class="flex items-center justify-between mb-2">
+<!-- 3. HERO DEX SWAP CARD (GLASSMORPHISM, INTERACTIF & REVERSIBLE) -->
+<section class="glass-card rounded-3xl p-4 relative transition-all duration-300 hover:shadow-glass-glow" id="swapSection">
+<div class="flex items-center justify-between mb-3">
 <div class="flex items-center space-x-2">
-<span class="w-2.5 h-2.5 rounded-full bg-blue-600" id="swapRouterDot"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-blue-600 pulse-live" id="swapRouterDot"></span>
 <span class="text-xs font-mono font-bold text-slate-800" id="swapRouterLabel">Routeur : Uniswap V3 / Aerodrome</span>
 </div>
-<!-- Slippage pill -->
-<div class="flex items-center space-x-1 bg-slate-100 px-2 py-0.5 rounded-full text-[11px] font-mono text-slate-600 font-medium">
-<span class="bg-white px-1.5 py-0.5 rounded-full text-slate-900 font-bold shadow-xs">0.5%</span>
-<span>1.0%</span>
-</div>
-</div>
-<!-- ROUTE STATUS NOTICE BANNER (EXPLICATION BASE VS POLYGON) -->
-<div class="mb-3 px-2.5 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-[10px] text-blue-900 flex items-start space-x-2 leading-relaxed" id="routeStatusNotice">
-<i class="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" data-lucide="info"></i>
-<div id="routeStatusText">
-<strong>Base Mainnet :</strong> Swap direct $EEGO ↔ ETH. Approbation requise sur le smart contract avant validation finale.
-        </div>
-</div>
-<!-- STEP INDICATOR PIPELINE -->
-<div class="mb-3 p-2 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between text-[11px] font-mono" id="swapPipelineBox">
-<div class="flex items-center space-x-1.5" id="step1Indicator">
-<span class="w-4 h-4 rounded-full bg-slate-300 text-white font-bold flex items-center justify-center text-[9px]" id="step1Badge">1</span>
-<span class="text-slate-600 font-medium" id="step1Label">Approbation du token</span>
-</div>
-<i class="w-3 h-3 text-slate-400" data-lucide="arrow-right"></i>
-<div class="flex items-center space-x-1.5" id="step2Indicator">
-<span class="w-4 h-4 rounded-full bg-slate-300 text-white font-bold flex items-center justify-center text-[9px]" id="step2Badge">2</span>
-<span class="text-slate-500 font-medium" id="step2Label">Exécution du Swap</span>
+<!-- Slippage Selector Pills -->
+<div class="flex items-center space-x-1 bg-white/70 backdrop-blur-md p-1 rounded-full text-[11px] font-mono border border-white/80 shadow-xs" id="slippagePillGroup">
+<button class="px-2 py-0.5 rounded-full bg-white text-slate-900 font-bold shadow-xs transition-transform hover:scale-105" id="slip01" onclick="setSlippage('0.1%')">0.1%</button>
+<button class="px-2 py-0.5 rounded-full bg-blue-600 text-white font-bold shadow-xs transition-transform hover:scale-105" id="slip05" onclick="setSlippage('0.5%')">0.5%</button>
+<button class="px-2 py-0.5 rounded-full text-slate-600 hover:text-slate-900 transition-colors" id="slip10" onclick="setSlippage('1.0%')">1.0%</button>
 </div>
 </div>
 <!-- INPUT FROM -->
-<div class="bg-slate-50 rounded-2xl p-3 border border-slate-200 focus-within:border-blue-500 focus-within:bg-white transition-all">
-<div class="flex items-center justify-between text-[11px] text-slate-500 mb-1 font-mono">
-<span class="font-medium text-slate-700" id="labelSwapFrom">Vous donnez ($EEGO)</span>
-<span class="cursor-pointer hover:text-blue-600 transition-colors font-medium" onclick="setMaxSwapAmount()">
-            Solde : <span id="swapFromBalance">0.00</span> <span id="swapFromBalanceSymbol">EEGO</span> <span class="px-1.5 py-0.5 bg-slate-200 text-slate-800 rounded font-bold text-[9px]">MAX</span>
+<div class="glass-input rounded-2xl p-3 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-200/60 focus-within:bg-white/90 transition-all duration-200 shadow-xs">
+<div class="flex items-center justify-between text-[11px] text-slate-600 mb-1 font-mono">
+<span class="font-medium text-slate-800" id="labelSwapFrom">Vous donnez ($EEGO)</span>
+<span class="cursor-pointer hover:text-blue-600 transition-colors font-medium select-none flex items-center gap-1" onclick="setMaxSwapAmount()">
+  Solde : <span id="swapFromBalance">0.00</span> <span id="swapFromBalanceSymbol">EEGO</span>
+<span class="px-1.5 py-0.5 bg-slate-200/80 hover:bg-slate-300 text-slate-800 rounded-md font-bold text-[9px] shadow-xs">MAX</span>
 </span>
 </div>
 <div class="flex items-center justify-between gap-2">
-<input class="w-full bg-transparent text-2xl font-mono font-bold text-slate-900 focus:outline-none placeholder-slate-400" id="inputSwapFrom" oninput="calculateSwapEstimate()" placeholder="0.0" step="any" type="number" value="10"/>
-<div class="flex items-center space-x-1.5 bg-white px-3 py-1.5 rounded-xl border border-slate-200 shadow-xs shrink-0">
-<span class="w-2 h-2 rounded-full bg-blue-600" id="badgeFromDot"></span>
+<input aria-label="Montant de token à échanger" class="w-full bg-transparent text-2xl font-mono font-bold text-slate-900 focus:outline-none placeholder-slate-400" id="inputSwapFrom" oninput="calculateSwapEstimate()" placeholder="0.0" step="any" type="number" value="10"/>
+<div class="flex items-center space-x-1.5 bg-white/90 px-3 py-1.5 rounded-xl border border-white/80 shadow-xs shrink-0 transition-transform duration-200 hover:scale-105 backdrop-blur-sm">
+<span class="w-2 h-2 rounded-full bg-blue-600 pulse-live" id="badgeFromDot"></span>
 <span class="text-xs font-bold text-slate-800" id="badgeFromSymbol">EEGO</span>
 </div>
 </div>
-<div class="text-[10px] text-slate-500 font-mono mt-1 text-right">
+<div class="text-[10px] font-mono mt-1 text-right text-slate-600">
 <span id="usdEstimateFrom">≈ $3.16 USD</span>
 </div>
 </div>
-<!-- REVERSE BUTTON (BLANC & OMBRÉ) -->
-<div class="flex justify-center -my-3 relative z-10">
-<button class="tap-effect w-8 h-8 rounded-full bg-white hover:bg-slate-50 border border-slate-200 shadow-md flex items-center justify-center text-slate-700 hover:text-blue-600 transition-all active:scale-90" onclick="reverseSwapDirection()" title="Inverser le sens de l'échange">
-<i class="w-4 h-4" data-lucide="arrow-down-up"></i>
+<!-- REVERSE BUTTON (BLANC, OMBRÉ AVEC ROTATION) -->
+<div class="flex justify-center -my-3.5 relative z-10">
+<button aria-label="Inverser le sens de l'échange de jetons" class="tap-effect swap-reverse-btn w-9 h-9 rounded-full bg-white hover:bg-slate-50 border border-slate-200/80 shadow-md flex items-center justify-center text-slate-700 hover:text-blue-600 transition-all duration-200 hover:scale-110 active:scale-95" onclick="reverseSwapDirection()" title="Inverser le sens du swap">
+<svg class="lucide lucide-arrow-down-up w-4 h-4" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="m3 16 4 4 4-4"></path><path d="M7 20V4"></path><path d="m21 8-4-4-4 4"></path><path d="M17 4v16"></path></svg>
 </button>
 </div>
 <!-- INPUT TO -->
-<div class="bg-slate-50 rounded-2xl p-3 border border-slate-200 transition-all">
-<div class="flex items-center justify-between text-[11px] text-slate-500 mb-1 font-mono">
-<span class="font-medium text-slate-700" id="labelSwapTo">Vous recevez ($ETH)</span>
+<div class="glass-input rounded-2xl p-3 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-200/60 focus-within:bg-white/90 transition-all duration-200 shadow-xs">
+<div class="flex items-center justify-between text-[11px] text-slate-600 mb-1 font-mono">
+<span class="font-medium text-slate-800" id="labelSwapTo">Vous recevez ($ETH)</span>
 <span class="text-[10px] text-slate-500">Min. garanti : <span id="minReceivedVal">0.0010</span> <span id="minReceivedSymbol">ETH</span></span>
 </div>
 <div class="flex items-center justify-between gap-2">
-<input class="w-full bg-transparent text-2xl font-mono font-bold text-slate-900 focus:outline-none" id="inputSwapTo" placeholder="0.0" readonly="" type="text" value="0.0010"/>
-<div class="flex items-center space-x-1.5 bg-white px-3 py-1.5 rounded-xl border border-slate-200 shadow-xs shrink-0">
+<input aria-label="Montant estimé reçu en devise native" class="w-full bg-transparent text-2xl font-mono font-bold text-slate-900 focus:outline-none" id="inputSwapTo" placeholder="0.0" readonly="" type="text" value="0.0010"/>
+<div class="flex items-center space-x-1.5 bg-white/90 px-3 py-1.5 rounded-xl border border-white/80 shadow-xs shrink-0 transition-transform duration-200 hover:scale-105 backdrop-blur-sm">
 <span class="w-2 h-2 rounded-full bg-slate-400" id="badgeToDot"></span>
 <span class="text-xs font-bold text-slate-800" id="badgeToSymbol">ETH</span>
 </div>
 </div>
-<div class="text-[10px] text-slate-500 font-mono mt-1 text-right">
+<div class="text-[10px] font-mono mt-1 text-right text-slate-600">
 <span id="usdEstimateTo">≈ $3.16 USD</span>
 </div>
 </div>
-<!-- ROUTE INFO -->
-<div class="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-[11px] text-slate-600 font-mono">
-<div class="flex justify-between">
+<!-- ROUTE INFO GLASS -->
+<div class="mt-3 p-3 rounded-2xl bg-white/50 backdrop-blur-md border border-white/80 space-y-1.5 text-[11px] text-slate-600 font-mono shadow-xs">
+<div class="flex justify-between items-center">
 <span>Taux de swap</span>
 <span class="font-bold text-slate-800" id="swapRateDisplay">1 ETH ≈ 9925 EEGO</span>
 </div>
-<div class="flex justify-between">
+<div class="flex justify-between items-center">
 <span>Tolérance slippage</span>
-<span class="text-slate-700">0.5%</span>
+<span class="text-slate-800 font-semibold" id="currentSlippageLabel">0.5%</span>
 </div>
-<div class="flex justify-between">
+<div class="flex justify-between items-center">
 <span>Impact prix</span>
 <span class="text-emerald-600 font-bold">&lt; 0.05%</span>
 </div>
-<div class="flex justify-between">
-<span class="flex items-center gap-1 text-amber-600 font-medium"><i class="w-3 h-3" data-lucide="zap"></i> Frais Gas estimés</span>
+<div class="flex justify-between items-center">
+<span class="flex items-center gap-1 text-amber-600 font-medium">
+<svg class="lucide lucide-zap w-3 h-3" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+  Frais Gas estimés
+</span>
 <span class="font-bold text-slate-800" id="swapGasEstimate">~0.00001 ETH (~$0.03)</span>
 </div>
 </div>
-<!-- ACTION BUTTON DYNAMIQUE COULEUR RÉSEAU -->
-<button class="tap-effect w-full mt-4 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-all shadow-md shadow-blue-500/20 active:scale-[0.99] flex items-center justify-center space-x-2" id="btnExecuteSwap" onclick="handleSwapAction()">
+<!-- ACTION BUTTON DYNAMIQUE COULEUR RÉSEAU & NEO-SHADOW -->
+<button aria-label="Exécuter l'action d'échange" class="tap-effect btn-shimmer w-full mt-4 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-all shadow-neo-btn active:scale-[0.99] flex items-center justify-center space-x-2 border border-blue-400/40" id="btnExecuteSwap" onclick="handleSwapAction()">
 <span id="btnSwapText">Connecter le portefeuille</span>
-<i class="w-4 h-4 ml-1" data-lucide="wallet" id="btnSwapIcon"></i>
+<svg class="lucide lucide-wallet w-4 h-4 ml-1" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg>
 </button>
-<!-- LIVE DIAGNOSTIC & STATUS BOX -->
-<div class="hidden mt-3 p-3 rounded-xl text-xs font-mono text-center font-medium leading-relaxed" id="swapStatusBox"></div>
-<!-- REAL-TIME DIAGNOSTIC DETAILS (RPC, BALANCE, APPROVAL) -->
-<div class="mt-2.5 px-2 py-1.5 bg-slate-50 rounded-lg border border-slate-100 flex items-center justify-between text-[10px] text-slate-500 font-mono">
-<span class="flex items-center gap-1">
-<span class="w-1.5 h-1.5 rounded-full bg-emerald-500" id="diagRpcDot"></span>
-<span id="diagRpcText">RPC Actif</span>
-</span>
-<span class="text-slate-600" id="diagApproveStatus">Approbation : non requise</span>
-<span class="font-bold text-slate-700" id="diagNetworkChain">ID: 8453</span>
-</div>
+<div aria-live="polite" class="hidden mt-3 p-3 rounded-2xl text-xs font-mono text-center font-medium" id="swapStatusBox" role="status"></div>
 </section>
 <!-- 4. SMART CONTRACT INFO & ADD TO METAMASK -->
-<section class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs" id="contractSection">
+<section class="glass-card rounded-3xl p-4 shadow-sm hover:shadow-md transition-all duration-200" id="contractSection">
 <div class="flex items-center justify-between mb-3">
 <div class="flex items-center space-x-2">
-<i class="w-4 h-4 text-slate-700" data-lucide="box"></i>
+<svg aria-hidden="true" class="lucide lucide-box w-4 h-4 text-slate-700" data-lucide="box" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg>
 <h3 class="text-xs font-bold text-slate-900" id="contractSectionTitle">Smart Contract $EEGO (Base)</h3>
 </div>
 <!-- Add to MetaMask 1-Click Button -->
-<button class="tap-effect flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[11px] font-bold shadow-xs" onclick="addTokenToMetaMask()">
-<i class="w-3.5 h-3.5 text-amber-600" data-lucide="plus"></i>
+<button aria-label="Ajouter le token à MetaMask" class="tap-effect btn-shimmer flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-900 border border-amber-300/60 text-[11px] font-bold shadow-xs hover:scale-[1.02] active:scale-[0.97]" onclick="addTokenToMetaMask()">
+<svg aria-hidden="true" class="lucide lucide-plus w-3.5 h-3.5 text-amber-600" data-lucide="plus" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
 <span>Ajouter à MetaMask</span>
 </button>
 </div>
 <!-- Contract Address Display -->
-<div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-<p class="text-[10px] text-slate-500 font-mono mb-1 font-medium" id="contractNetworkDesc">Adresse Contrat sur Base Mainnet (8453)</p>
+<div class="glass-input p-2.5 rounded-2xl border border-white/80 hover:border-slate-300 transition-colors">
+<p class="text-[10px] text-slate-500 font-mono mb-1 font-medium">Adresse Contrat sur Base Mainnet (8453)</p>
 <div class="flex items-center justify-between gap-2">
-<span class="font-mono text-xs text-slate-900 font-bold truncate" id="contractAddressDisplay">
-            0x2b576C83E722e8E7A07836353b51cB3FC31408ce
-          </span>
+<span class="font-mono text-xs text-slate-900 font-bold truncate" id="contractAddressDisplay">0x2b576C83E722e8E7A07836353b51cB3FC31408ce</span>
 <div class="flex items-center space-x-1.5 shrink-0">
-<button class="tap-effect p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 shadow-xs" onclick="copyContractAddress()" title="Copier">
-<i class="w-3.5 h-3.5" data-lucide="copy"></i>
+<button aria-label="Copier l'adresse du smart contract dans le presse-papier" class="tap-effect p-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 shadow-xs hover:scale-105 active:scale-95" onclick="copyContractAddress()" title="Copier l'adresse">
+<svg aria-hidden="true" class="lucide lucide-copy w-3.5 h-3.5" data-lucide="copy" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="14" rx="2" ry="2" width="14" x="8" y="8"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
 </button>
-<a class="tap-effect p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 shadow-xs" href="https://basescan.org/token/0x2b576C83E722e8E7A07836353b51cB3FC31408ce" id="explorerLink" target="_blank" title="Voir l'explorateur">
-<i class="w-3.5 h-3.5" data-lucide="external-link"></i>
+<a aria-label="Ouvrir l'adresse dans l'explorateur de blocs" class="tap-effect p-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 shadow-xs hover:scale-105 active:scale-95" href="https://basescan.org/token/0x2b576C83E722e8E7A07836353b51cB3FC31408ce" id="explorerLink" target="_blank" title="Voir l'explorateur">
+<svg aria-hidden="true" class="lucide lucide-external-link w-3.5 h-3.5" data-lucide="external-link" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
 </a>
 </div>
 </div>
 </div>
 <!-- Quick explorer buttons -->
 <div class="grid grid-cols-3 gap-2 mt-2.5">
-<a class="py-1.5 px-2 rounded-lg bg-slate-50 border border-slate-200 text-[10px] text-center font-mono font-bold text-slate-700 hover:bg-slate-100 flex items-center justify-center gap-1.5" href="https://basescan.org" target="_blank">
-<span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span> BaseScan
-        </a>
-<a class="py-1.5 px-2 rounded-lg bg-slate-50 border border-slate-200 text-[10px] text-center font-mono font-bold text-slate-700 hover:bg-slate-100 flex items-center justify-center gap-1.5" href="https://polygonscan.com" target="_blank">
+<a class="tap-effect py-2 px-2 rounded-xl bg-white/70 border border-white/90 text-[10px] text-center font-mono font-bold text-slate-700 hover:bg-white hover:scale-[1.02] flex items-center justify-center gap-1.5 shadow-xs" href="https://basescan.org" target="_blank">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-600 pulse-live"></span> BaseScan
+</a>
+<a class="tap-effect py-2 px-2 rounded-xl bg-white/70 border border-white/90 text-[10px] text-center font-mono font-bold text-slate-700 hover:bg-white hover:scale-[1.02] flex items-center justify-center gap-1.5 shadow-xs" href="https://polygonscan.com" target="_blank">
 <span class="w-1.5 h-1.5 rounded-full bg-purple-600"></span> PolygonScan
-        </a>
-<a class="py-1.5 px-2 rounded-lg bg-slate-50 border border-slate-200 text-[10px] text-center font-mono font-bold text-slate-700 hover:bg-slate-100 flex items-center justify-center gap-1.5" href="https://bscscan.com" target="_blank">
+</a>
+<a class="tap-effect py-2 px-2 rounded-xl bg-white/70 border border-white/90 text-[10px] text-center font-mono font-bold text-slate-700 hover:bg-white hover:scale-[1.02] flex items-center justify-center gap-1.5 shadow-xs" href="https://bscscan.com" target="_blank">
 <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> BscScan
-        </a>
+</a>
 </div>
 <!-- Contract Stats 3 col -->
 <div class="grid grid-cols-3 gap-2 mt-2.5">
-<div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+<div class="bg-white/60 p-2.5 rounded-2xl border border-white/80 hover:-translate-y-0.5 transition-all shadow-xs">
 <span class="text-[9px] font-mono text-slate-500 block uppercase font-medium">Symbole</span>
 <span class="text-xs font-bold text-slate-900" id="detailSymbol">EEGO</span>
 <span class="text-[8px] text-slate-500 block">ERC-20</span>
 </div>
-<div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+<div class="bg-white/60 p-2.5 rounded-2xl border border-white/80 hover:-translate-y-0.5 transition-all shadow-xs">
 <span class="text-[9px] font-mono text-slate-500 block uppercase font-medium">Décimales</span>
 <span class="text-xs font-bold text-slate-900" id="detailDecimals">18</span>
 <span class="text-[8px] text-slate-500 block">10¹⁸ wei</span>
 </div>
-<div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+<div class="bg-white/60 p-2.5 rounded-2xl border border-white/80 hover:-translate-y-0.5 transition-all shadow-xs">
 <span class="text-[9px] font-mono text-slate-500 block uppercase font-medium">Max Supply</span>
 <span class="text-xs font-bold text-slate-900" id="detailSupply">1</span>
 <span class="text-[8px] text-slate-500 block">84.2% circ.</span>
 </div>
 </div>
 <!-- Balance Check by Public RPC -->
-<div class="mt-3 pt-3 border-t border-slate-200">
+<div class="mt-3.5 pt-3.5 border-t border-white/80">
 <div class="flex justify-between items-center mb-1.5">
 <label class="text-[11px] font-bold text-slate-800">Consulter un solde on-chain direct</label>
-<span class="text-[9px] font-mono font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200" id="rpcPillTag">RPC Base</span>
+<span class="text-[9px] font-mono font-bold text-blue-700 bg-blue-100/70 px-2 py-0.5 rounded-full border border-blue-200">RPC Base</span>
 </div>
-<p class="text-[10px] text-slate-500 mb-2 leading-relaxed">Interrogez l'état public de la blockchain sans connexion requise.</p>
+<p class="text-[10px] text-slate-500 mb-2 leading-relaxed">Interrogez l'état public de la blockchain en temps réel sans connexion de wallet.</p>
 <div class="flex gap-2">
-<input class="w-full bg-slate-50 px-3 py-2 rounded-xl text-xs font-mono border border-slate-200 focus:outline-none focus:border-blue-500 text-slate-900 placeholder-slate-400" id="inputCheckAddress" placeholder="Adresse EVM 0x..." type="text"/>
-<button class="tap-effect px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-bold text-white shrink-0 shadow-xs" onclick="checkAddressBalanceRpc()">
-            Vérifier
-          </button>
+<input aria-label="Adresse publique blockchain à vérifier" class="w-full glass-input px-3 py-2 rounded-xl text-xs font-mono border border-white/90 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 text-slate-900 placeholder-slate-400 transition-all shadow-xs" id="inputCheckAddress" placeholder="Adresse EVM 0x..." type="text"/>
+<button class="tap-effect btn-shimmer px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-xs font-bold text-white shrink-0 shadow-sm" onclick="checkAddressBalanceRpc()">
+Vérifier
+</button>
 </div>
-<p class="text-[11px] font-mono text-blue-700 mt-2 hidden" id="checkBalanceResult"></p>
+<p aria-live="polite" class="text-[11px] font-mono text-blue-700 mt-2 hidden" id="checkBalanceResult" role="status"></p>
 </div>
 </section>
 <!-- 5. ON-RAMP / FIAT CARD GATEWAY -->
-<section class="bg-white border border-slate-200/90 rounded-2xl p-4 shadow-xs" id="onRampSection">
+<section class="glass-card rounded-3xl p-4 shadow-sm hover:shadow-md transition-all duration-200" id="onRampSection">
 <div class="flex items-center justify-between mb-2">
 <div class="flex items-center space-x-2">
-<i class="w-4 h-4 text-emerald-600" data-lucide="shield-check"></i>
-<h3 class="text-xs font-bold text-slate-900">Passerelle Fiat / On-Ramp Reown</h3>
+<svg aria-hidden="true" class="lucide lucide-shield-check w-4 h-4 text-emerald-600" data-lucide="shield-check" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+<h3 class="text-xs font-bold text-slate-900">Passerelle Fiat / On-Ramp Multi-Chain</h3>
 </div>
-<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-          Apple Pay / CB
-        </span>
+<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-100/70 text-emerald-800 border border-emerald-200/80">
+Apple Pay / CB
+</span>
 </div>
 <p class="text-[10px] text-slate-500 mb-3 leading-relaxed">
-        Achetez directement de la crypto-monnaie par carte bancaire sécurisée (3D-Secure 2.0 / Reown On-Ramp).
-      </p>
+Achetez directement des tokens par carte bancaire sécurisée via Reown AppKit Gateway (Project ID: 12f654...).
+</p>
 <div class="space-y-3">
-<div class="flex items-center justify-between bg-slate-50 p-3 rounded-xl border border-slate-200">
+<div class="flex items-center justify-between glass-input p-3 rounded-2xl border border-white/80 focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-100 transition-all shadow-xs">
 <div>
 <span class="text-[10px] text-slate-500 block font-mono font-medium">Montant en Euros</span>
 <div class="flex items-center space-x-1 mt-0.5">
 <span class="text-lg font-bold text-slate-700">€</span>
-<input class="bg-transparent font-bold text-lg text-slate-900 focus:outline-none w-24 font-mono" id="fiatAmountInput" min="20" oninput="calculateFiatEstimate()" type="number" value="100"/>
+<input aria-label="Montant d'achat en Euros" class="bg-transparent font-bold text-lg text-slate-900 focus:outline-none w-24 font-mono" id="fiatAmountInput" min="20" oninput="calculateFiatEstimate()" type="number" value="100"/>
 </div>
 </div>
 <div class="text-right">
 <span class="text-[10px] text-slate-500 block font-mono font-medium">Estimation reçue</span>
 <span class="text-xs font-mono font-bold text-emerald-600" id="fiatCryptoEstimate">≈ 0.0318 ETH</span>
-<span class="text-[9px] text-slate-500 block font-mono" id="fiatChainSubtext">sur Réseau Base Mainnet</span>
+<span class="text-[9px] text-slate-500 block font-mono">sur Réseau Base Mainnet</span>
 </div>
 </div>
-<button class="tap-effect w-full py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm flex items-center justify-center space-x-2" onclick="triggerOnRampModal()">
-<i class="w-3.5 h-3.5" data-lucide="lock"></i>
-<span>Simuler l'achat sécurisé par Carte Reown</span>
+<button aria-label="Lancer l'achat sécurisé par carte" class="tap-effect btn-shimmer w-full py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-md shadow-slate-900/15 flex items-center justify-center space-x-2" onclick="triggerOnRampModal()">
+<svg aria-hidden="true" class="lucide lucide-lock w-3.5 h-3.5" data-lucide="lock" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+<span>Simuler l'achat sécurisé par Carte</span>
 </button>
 </div>
 </section>
 <!-- Footer tagline -->
-<div class="pt-2 text-center pb-4">
-<p class="text-[11px] text-slate-400 font-mono">Presence that doesn't beg for attention.</p>
-<a class="mt-2 inline-flex items-center space-x-1.5 text-[11px] font-medium text-slate-600 hover:text-slate-900 px-3 py-1 rounded-full border border-slate-200 bg-white shadow-xs" href="https://docs.once-ui.com" target="_blank">
-<i class="w-3.5 h-3.5 text-slate-500" data-lucide="book-open"></i>
+<footer class="pt-3 text-center pb-6">
+<p class="text-[11px] text-slate-500 font-mono">Presence that doesn't beg for attention.</p>
+<a class="tap-effect mt-2.5 inline-flex items-center space-x-1.5 text-[11px] font-medium text-slate-700 hover:text-slate-900 px-3.5 py-1.5 rounded-full border border-white/80 bg-white/70 shadow-xs hover:border-slate-300 backdrop-blur-md" href="https://docs.once-ui.com" target="_blank">
+<svg aria-hidden="true" class="lucide lucide-book-open w-3.5 h-3.5 text-slate-500" data-lucide="book-open" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v16"></path><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"></path></svg>
 <span>Documentation Web3 EVM Multi-Chain</span>
 </a>
-</div>
+</footer>
 </main>
-<!-- ================= FIXED BOTTOM TAB BAR ================= -->
-<nav class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 border-t border-slate-200 backdrop-blur-md px-4 py-2 shadow-sm">
+<!-- ================= FIXED BOTTOM TAB BAR (FROSTED GLASS) ================= -->
+<nav class="fixed bottom-0 left-0 right-0 z-50 bg-white/75 border-t border-white/70 backdrop-blur-2xl px-4 py-2.5 shadow-[0_-8px_30px_rgba(0,0,0,0.06)]">
 <div class="max-w-md mx-auto grid grid-cols-3 gap-1">
-<button class="tap-effect flex flex-col items-center justify-center py-1 text-blue-600" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
-<i class="w-4 h-4 mb-0.5" data-lucide="arrow-left-right"></i>
-<span class="text-[10px] font-bold">Swap DEX</span>
+<button aria-label="Naviguer vers le Swap DEX" class="tap-effect flex flex-col items-center justify-center py-1 text-blue-600 font-bold transition-colors" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+<svg aria-hidden="true" class="lucide lucide-arrow-left-right w-4 h-4 mb-0.5" data-lucide="arrow-left-right" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg>
+<span class="text-[10px] tracking-tight">Swap DEX</span>
 </button>
-<button class="tap-effect flex flex-col items-center justify-center py-1 text-slate-500 hover:text-slate-900" onclick="document.querySelector('#contractSection').scrollIntoView({behavior: 'smooth'})">
-<i class="w-4 h-4 mb-0.5" data-lucide="box"></i>
-<span class="text-[10px] font-medium">Contrat</span>
+<button aria-label="Naviguer vers les détails du Smart Contract" class="tap-effect flex flex-col items-center justify-center py-1 text-slate-600 hover:text-slate-900 transition-colors" onclick="document.querySelector('#contractSection').scrollIntoView({behavior: 'smooth'})">
+<svg aria-hidden="true" class="lucide lucide-box w-4 h-4 mb-0.5" data-lucide="box" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"></path><path d="m3.3 7 8.7 5 8.7-5"></path><path d="M12 22V12"></path></svg>
+<span class="text-[10px] font-medium tracking-tight">Contrat</span>
 </button>
-<button class="tap-effect flex flex-col items-center justify-center py-1 text-slate-500 hover:text-slate-900" onclick="openConnectModal()">
-<i class="w-4 h-4 mb-0.5" data-lucide="wallet"></i>
-<span class="text-[10px] font-medium" id="bottomTabWallet">Portefeuille</span>
+<button aria-label="Connecter ou gérer le portefeuille" class="tap-effect flex flex-col items-center justify-center py-1 text-slate-600 hover:text-slate-900 transition-colors" onclick="toggleConnectWallet()">
+<svg aria-hidden="true" class="lucide lucide-wallet w-4 h-4 mb-0.5" data-lucide="wallet" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg>
+<span class="text-[10px] font-medium tracking-tight" id="bottomTabWallet">Portefeuille</span>
 </button>
 </div>
 </nav>
-<!-- ================= MODAL REOWN / WALLETCONNECT / METAMASK ================= -->
-<div class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-xs p-4" id="connectModal">
-<div class="modal-backdrop bg-white rounded-3xl w-full max-w-sm border border-slate-200 shadow-2xl p-5 relative overflow-hidden">
-<!-- Header modal -->
-<div class="flex items-center justify-between pb-3 border-b border-slate-100">
-<div class="flex items-center space-x-2">
-<div class="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center text-white">
-<i class="w-4 h-4" data-lucide="shield"></i>
-</div>
-<h4 class="text-sm font-bold text-slate-900">Connexion Portefeuille Web3</h4>
-</div>
-<button class="p-1 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100" onclick="closeConnectModal()">
-<i class="w-4 h-4" data-lucide="x"></i>
-</button>
-</div>
-<!-- Project ID banner -->
-<div class="mt-3 p-2.5 bg-blue-50 rounded-xl border border-blue-100 flex items-center justify-between text-[11px] font-mono">
-<div class="flex items-center space-x-1.5 text-blue-900">
-<i class="w-3.5 h-3.5 text-blue-600" data-lucide="cpu"></i>
-<span class="font-bold">Reown Project ID :</span>
-</div>
-<span class="text-blue-700 font-bold bg-white px-2 py-0.5 rounded border border-blue-200 text-[10px]">12f6...bd7</span>
-</div>
-<!-- Choix des connecteurs -->
-<div class="mt-4 space-y-2.5">
-<!-- Reown AppKit / WalletConnect -->
-<button class="tap-effect w-full p-3 rounded-2xl border border-blue-200 bg-blue-50/50 hover:bg-blue-100/50 flex items-center justify-between group text-left" onclick="connectViaReownAppKit()">
-<div class="flex items-center space-x-3">
-<div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-xs">
-<i class="w-5 h-5" data-lucide="smartphone"></i>
-</div>
-<div>
-<span class="text-xs font-bold text-slate-900 block group-hover:text-blue-600">Reown / WalletConnect</span>
-<span class="text-[10px] text-slate-500 block">QR code, Trust, Rainbow, Coinbase</span>
-</div>
-</div>
-<i class="w-4 h-4 text-blue-600" data-lucide="chevron-right"></i>
-</button>
-<!-- MetaMask / Injected Extension -->
-<button class="tap-effect w-full p-3 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 flex items-center justify-between group text-left shadow-xs" onclick="connectViaMetaMaskInjected()">
-<div class="flex items-center space-x-3">
-<div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-xs">
-<i class="w-5 h-5" data-lucide="pocket"></i>
-</div>
-<div>
-<span class="text-xs font-bold text-slate-900 block group-hover:text-amber-600">MetaMask / Navigateur EVM</span>
-<span class="text-[10px] text-slate-500 block">Extension Chrome, Brave, Rabby</span>
-</div>
-</div>
-<i class="w-4 h-4 text-slate-400 group-hover:text-slate-700" data-lucide="chevron-right"></i>
-</button>
-</div>
-<!-- Fallback info / mobile link -->
-<div class="mt-4 pt-3 border-t border-slate-100 text-center">
-<p class="text-[10px] text-slate-500 mb-2">Pas encore de portefeuille ou sur mobile ?</p>
-<button class="inline-flex items-center space-x-1.5 text-[11px] font-bold text-blue-600 hover:text-blue-800 bg-blue-50 px-3 py-1.5 rounded-full border border-blue-200" onclick="openMetaMaskDeepLink()">
-<i class="w-3.5 h-3.5" data-lucide="external-link"></i>
-<span>Ouvrir dans l'application MetaMask</span>
-</button>
-</div>
-</div>
-</div>
 <!-- ================= JAVASCRIPT LOGIC ================= -->
 <script>
-    const REOWN_PROJECT_ID = "12f654a2678080c8a4c77d539eb63bd7";
+    const REOWN_PROJECT_ID = '12f654a2678080c8a4c77d539eb63bd7';
 
     const CHAINS = {
       base: {
@@ -476,12 +638,20 @@
         nativeSymbol: 'ETH',
         tokenSymbol: 'EEGO',
         tokenName: '$EEGO (Base)',
+        tokenUsdPrice: 0.3160,
+        token24hChange: '+6.4%',
+        high24h: '$0.3420',
+        low24h: '$0.2980',
+        volume24h: '$184.2K',
+        tvl: '$1,420,800 USD',
+        fdv: '$3,160,000',
+        chartThemeColor: '#0052FF',
+        chartThemeRgb: '0, 82, 255',
         contract: '0x2b576C83E722e8E7A07836353b51cB3FC31408ce',
         decimals: 18,
         router: 'Uniswap V3 / Aerodrome',
-        routerShort: 'Uniswap V3 / Aerodrome',
+        routerShort: 'Aerodrome / Uniswap V3',
         routerAddress: '0x2626664c2603336E57B271c5C0b26F421741e481',
-        poolNotice: "Base Mainnet : Swap direct $EEGO &harr; ETH. Approbation requise sur le smart contract avant validation finale.",
         explorer: 'https://basescan.org/token/0x2b576C83E722e8E7A07836353b51cB3FC31408ce',
         rpcUrl: 'https://mainnet.base.org',
         rateTokenPerNative: 9925,
@@ -489,7 +659,10 @@
         colorDot: 'bg-blue-600',
         textColor: 'text-blue-700',
         bgColor: 'bg-blue-600',
-        borderColor: 'border-blue-600'
+        borderColor: 'border-blue-600',
+        borderSection: 'border-blue-200/70',
+        shadowColor: 'shadow-blue-500/30',
+        btnShadow: 'shadow-neo-btn'
       },
       polygon: {
         id: 137,
@@ -499,13 +672,20 @@
         nativeSymbol: 'POL',
         tokenSymbol: 'FG',
         tokenName: '$FG (fing)',
+        tokenUsdPrice: 0.0482,
+        token24hChange: '+3.8%',
+        high24h: '$0.0520',
+        low24h: '$0.0450',
+        volume24h: '$96.4K',
+        tvl: '$680,400 USD',
+        fdv: '$482,000',
+        chartThemeColor: '#8247E5',
+        chartThemeRgb: '130, 71, 229',
         contract: '0xdc209cda9a60370a2a97577c75c051221db0b623',
         decimals: 18,
-        router: 'SushiSwap V3 Router (Pool 0xb02e64dF0482ad99c9CC93326a9deB16827B0960)',
-        routerShort: 'SushiSwap V3 Pool 0xb02e...0960',
+        router: 'SushiSwap V3 (Pool 0xb02e...0960)',
+        routerShort: 'SushiSwap V3 (0xb02e...0960)',
         routerAddress: '0x1b02dA8Cb0d097eB8D57A175b88c7D8b47997506',
-        poolAddress: '0xb02e64dF0482ad99c9CC93326a9deB16827B0960',
-        poolNotice: "Polygon Mainnet : Pool SushiSwap V3 officielle (0xb02e...0960) active pour le token $FG. Approbation standard ERC-20 intégrée.",
         explorer: 'https://polygonscan.com/token/0xdc209cda9a60370a2a97577c75c051221db0b623',
         rpcUrl: 'https://polygon-rpc.com',
         rateTokenPerNative: 1540,
@@ -513,7 +693,10 @@
         colorDot: 'bg-purple-600',
         textColor: 'text-purple-700',
         bgColor: 'bg-purple-600',
-        borderColor: 'border-purple-600'
+        borderColor: 'border-purple-600',
+        borderSection: 'border-purple-200/70',
+        shadowColor: 'shadow-purple-500/30',
+        btnShadow: 'shadow-[0_10px_25px_-5px_rgba(130,71,229,0.4)]'
       },
       bsc: {
         id: 56,
@@ -523,12 +706,20 @@
         nativeSymbol: 'BNB',
         tokenSymbol: 'BEP',
         tokenName: '$BEP (BSC)',
+        tokenUsdPrice: 1.120,
+        token24hChange: '+11.2%',
+        high24h: '$1.180',
+        low24h: '$0.995',
+        volume24h: '$342.9K',
+        tvl: '$2,150,000 USD',
+        fdv: '$11,200,000',
+        chartThemeColor: '#F3BA2F',
+        chartThemeRgb: '243, 186, 47',
         contract: '0xeb94a7de26bc2d1522cea11985ea628a84d25fd1',
         decimals: 18,
         router: 'PancakeSwap V2 / V3',
         routerShort: 'PancakeSwap V2/V3',
         routerAddress: '0x10ED43C718714eb63d5aA57B78B54704E256024E',
-        poolNotice: "BNB Smart Chain : Routeur PancakeSwap actif pour $BEP &harr; BNB.",
         explorer: 'https://bscscan.com/token/0xeb94a7de26bc2d1522cea11985ea628a84d25fd1',
         rpcUrl: 'https://bsc-dataseed.binance.org',
         rateTokenPerNative: 480,
@@ -536,15 +727,24 @@
         colorDot: 'bg-amber-500',
         textColor: 'text-amber-700',
         bgColor: 'bg-amber-500',
-        borderColor: 'border-amber-500'
+        borderColor: 'border-amber-500',
+        borderSection: 'border-amber-200/70',
+        shadowColor: 'shadow-amber-500/30',
+        btnShadow: 'shadow-[0_10px_25px_-5px_rgba(243,186,47,0.4)]'
       }
     };
 
     let currentChainKey = 'base';
     let userAccount = null;
-    let isSwapReversed = false; // false: Token -> Native, true: Native -> Token
-    let isTokenApproved = false;
-    let currentAllowance = ethers.BigNumber.from(0);
+    let isSwapReversed = false;
+    let isApproved = false;
+    let currentSlippage = 0.005; // 0.5% default
+
+    // CHART STATE
+    let dexChart = null;
+    let currentChartType = 'line'; // 'line' | 'candles'
+    let currentChartTimeframe = '24H';
+    let showVolume = true;
 
     const ERC20_ABI = [
       "function name() view returns (string)",
@@ -557,15 +757,260 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
+      initDexChart();
       updateUIForCurrentChain();
       checkIfWalletAlreadyConnected();
       setupEthereumListeners();
     });
 
+    // ================= DYNAMIC CHART LOGIC =================
+    function generateMockMarketData(chainKey, timeframe, mode) {
+      const c = CHAINS[chainKey];
+      const basePrice = c.tokenUsdPrice;
+      const points = timeframe === '15M' ? 16 : timeframe === '1H' ? 24 : timeframe === '4H' ? 28 : timeframe === '24H' ? 32 : timeframe === '1S' ? 30 : 36;
+      
+      const labels = [];
+      const prices = [];
+      const volumes = [];
+      const openPrices = [];
+      const highPrices = [];
+      const lowPrices = [];
+      const closePrices = [];
+
+      let runningPrice = basePrice * 0.93;
+      const now = new Date();
+
+      for (let i = 0; i < points; i++) {
+        const stepMinutes = timeframe === '15M' ? 1 : timeframe === '1H' ? 2.5 : timeframe === '4H' ? 10 : timeframe === '24H' ? 45 : timeframe === '1S' ? 360 : 1440;
+        const pointDate = new Date(now.getTime() - (points - 1 - i) * stepMinutes * 60000);
+        
+        let label = '';
+        if (timeframe === '15M' || timeframe === '1H' || timeframe === '4H') {
+          label = pointDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        } else if (timeframe === '24H') {
+          label = pointDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        } else {
+          label = pointDate.toLocaleDateString([], { month: 'short', day: 'numeric' });
+        }
+        labels.push(label);
+
+        // Simulation de courbe avec marche aléatoire réaliste DEX
+        const delta = (Math.random() - 0.47) * (basePrice * 0.035);
+        const open = runningPrice;
+        runningPrice = Math.max(basePrice * 0.7, runningPrice + delta);
+        if (i === points - 1) runningPrice = basePrice; // Clôture sur le prix actuel
+
+        const high = Math.max(open, runningPrice) + Math.random() * (basePrice * 0.015);
+        const low = Math.min(open, runningPrice) - Math.random() * (basePrice * 0.015);
+        const close = runningPrice;
+
+        prices.push(parseFloat(close.toFixed(4)));
+        openPrices.push(parseFloat(open.toFixed(4)));
+        highPrices.push(parseFloat(high.toFixed(4)));
+        lowPrices.push(parseFloat(low.toFixed(4)));
+        closePrices.push(parseFloat(close.toFixed(4)));
+
+        // Volume bar
+        const vol = Math.floor((Math.random() * 8000 + 1200) * (basePrice > 0.5 ? 1 : 4));
+        volumes.push(vol);
+      }
+
+      return { labels, prices, volumes, openPrices, highPrices, lowPrices, closePrices };
+    }
+
+    function initDexChart() {
+      const ctx = document.getElementById('interactiveDEXChart').getContext('2d');
+      const c = CHAINS[currentChainKey];
+      const data = generateMockMarketData(currentChainKey, currentChartTimeframe, currentChartType);
+
+      // Gradients
+      const lineGradient = ctx.createLinearGradient(0, 0, 0, 300);
+      lineGradient.addColorStop(0, `rgba(${c.chartThemeRgb}, 0.28)`);
+      lineGradient.addColorStop(0.7, `rgba(${c.chartThemeRgb}, 0.04)`);
+      lineGradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+      dexChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: data.labels,
+          datasets: [
+            {
+              label: `${c.tokenSymbol}/USD`,
+              data: data.prices,
+              borderColor: c.chartThemeColor,
+              borderWidth: 2.2,
+              backgroundColor: lineGradient,
+              fill: true,
+              tension: currentChartType === 'line' ? 0.35 : 0,
+              stepped: currentChartType === 'candles' ? 'middle' : false,
+              pointRadius: 0,
+              pointHoverRadius: 6,
+              pointHoverBackgroundColor: '#ffffff',
+              pointHoverBorderColor: c.chartThemeColor,
+              pointHoverBorderWidth: 3,
+              yAxisID: 'y'
+            },
+            {
+              label: 'Volume',
+              type: 'bar',
+              data: showVolume ? data.volumes : [],
+              backgroundColor: `rgba(${c.chartThemeRgb}, 0.18)`,
+              hoverBackgroundColor: `rgba(${c.chartThemeRgb}, 0.45)`,
+              borderRadius: 3,
+              barPercentage: 0.5,
+              yAxisID: 'yVolume'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            mode: 'index',
+            intersect: false
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: 'rgba(15, 23, 42, 0.92)',
+              titleFont: { family: 'JetBrains Mono', size: 11 },
+              bodyFont: { family: 'JetBrains Mono', size: 12, weight: 'bold' },
+              padding: 10,
+              cornerRadius: 12,
+              displayColors: false,
+              callbacks: {
+                label: function(context) {
+                  if (context.dataset.yAxisID === 'yVolume') {
+                    return ` Vol: ${context.parsed.y.toLocaleString()} ${c.tokenSymbol}`;
+                  }
+                  return ` Prix: $${context.parsed.y.toFixed(4)}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false, drawBorder: false },
+              ticks: {
+                color: '#64748b',
+                font: { family: 'JetBrains Mono', size: 10 },
+                maxRotation: 0,
+                autoSkip: true,
+                maxTicksLimit: 7
+              }
+            },
+            y: {
+              position: 'right',
+              grid: {
+                color: 'rgba(226, 232, 240, 0.6)',
+                drawBorder: false
+              },
+              ticks: {
+                color: '#64748b',
+                font: { family: 'JetBrains Mono', size: 10 },
+                callback: function(value) {
+                  return '$' + value.toFixed(value < 0.1 ? 4 : 2);
+                }
+              }
+            },
+            yVolume: {
+              position: 'left',
+              display: false,
+              min: 0,
+              max: Math.max(...data.volumes) * 4.5,
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    function updateChartData() {
+      if (!dexChart) return;
+      const c = CHAINS[currentChainKey];
+      const data = generateMockMarketData(currentChainKey, currentChartTimeframe, currentChartType);
+      
+      const ctx = document.getElementById('interactiveDEXChart').getContext('2d');
+      const lineGradient = ctx.createLinearGradient(0, 0, 0, 300);
+      lineGradient.addColorStop(0, `rgba(${c.chartThemeRgb}, 0.28)`);
+      lineGradient.addColorStop(0.7, `rgba(${c.chartThemeRgb}, 0.04)`);
+      lineGradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+      dexChart.data.labels = data.labels;
+      
+      // Dataset 0: Prix
+      dexChart.data.datasets[0].label = `${c.tokenSymbol}/USD`;
+      dexChart.data.datasets[0].data = data.prices;
+      dexChart.data.datasets[0].borderColor = c.chartThemeColor;
+      dexChart.data.datasets[0].backgroundColor = lineGradient;
+      dexChart.data.datasets[0].pointHoverBorderColor = c.chartThemeColor;
+      dexChart.data.datasets[0].tension = currentChartType === 'line' ? 0.35 : 0;
+      dexChart.data.datasets[0].stepped = currentChartType === 'candles' ? 'middle' : false;
+
+      // Dataset 1: Volume
+      dexChart.data.datasets[1].data = showVolume ? data.volumes : [];
+      dexChart.data.datasets[1].backgroundColor = `rgba(${c.chartThemeRgb}, 0.22)`;
+      dexChart.data.datasets[1].hoverBackgroundColor = `rgba(${c.chartThemeRgb}, 0.5)`;
+      dexChart.options.scales.yVolume.max = Math.max(...data.volumes) * 4.5;
+
+      dexChart.update();
+
+      // Mettre à jour l'en-tête du graphique
+      document.getElementById('chartPairTitle').innerText = `${c.tokenSymbol} / USD`;
+      document.getElementById('chartChainBadge').innerText = c.name;
+      document.getElementById('chartChangeVal').innerText = c.token24hChange;
+      document.getElementById('chartCurrentPrice').innerText = `$${c.tokenUsdPrice.toFixed(4)}`;
+      document.getElementById('chartHighVal').innerText = c.high24h;
+      document.getElementById('chartLowVal').innerText = c.low24h;
+      document.getElementById('chartVolumeVal').innerText = c.volume24h;
+      document.getElementById('chartTvlVal').innerText = c.tvl;
+      document.getElementById('chartFdvVal').innerText = c.fdv;
+      document.getElementById('chartTokenDot').className = `w-2.5 h-2.5 rounded-full ${c.colorDot} pulse-live`;
+    }
+
+    function changeChartTimeframe(tf) {
+      currentChartTimeframe = tf;
+      const group = document.getElementById('timeframeGroup');
+      const buttons = group.querySelectorAll('button');
+      const c = CHAINS[currentChainKey];
+
+      buttons.forEach(btn => {
+        if (btn.innerText.trim() === tf) {
+          btn.className = `px-2.5 py-1 rounded-xl ${c.bgColor} text-white font-bold shadow-xs transition-transform`;
+        } else {
+          btn.className = "px-2.5 py-1 rounded-xl text-slate-600 hover:text-slate-900 transition-colors";
+        }
+      });
+
+      updateChartData();
+    }
+
+    function setChartType(type) {
+      currentChartType = type;
+      const btnLine = document.getElementById('btnModeLine');
+      const btnCandles = document.getElementById('btnModeCandles');
+
+      if (type === 'line') {
+        btnLine.className = "px-2.5 py-1 rounded-xl bg-white text-slate-900 font-bold shadow-xs text-[11px] flex items-center gap-1 transition-all";
+        btnCandles.className = "px-2.5 py-1 rounded-xl text-slate-600 hover:text-slate-900 text-[11px] flex items-center gap-1 transition-all";
+      } else {
+        btnCandles.className = "px-2.5 py-1 rounded-xl bg-white text-slate-900 font-bold shadow-xs text-[11px] flex items-center gap-1 transition-all";
+        btnLine.className = "px-2.5 py-1 rounded-xl text-slate-600 hover:text-slate-900 text-[11px] flex items-center gap-1 transition-all";
+      }
+
+      updateChartData();
+    }
+
+    function toggleVolume() {
+      showVolume = !showVolume;
+      document.getElementById('volLabel').innerText = showVolume ? "Vol : On" : "Vol : Off";
+      updateChartData();
+    }
+
     function setupEthereumListeners() {
       if (window.ethereum) {
         window.ethereum.on('accountsChanged', (accounts) => {
-          if (accounts && accounts.length > 0) {
+          if (accounts.length > 0) {
             handleAccountConnected(accounts[0]);
           } else {
             disconnectWalletUI();
@@ -577,93 +1022,61 @@
       }
     }
 
-    /* Modal management */
-    function openConnectModal() {
-      if (userAccount) {
-        disconnectWalletUI();
-        return;
-      }
-      document.getElementById('connectModal').classList.remove('hidden');
-    }
+    function setSlippage(valStr) {
+      const btn01 = document.getElementById('slip01');
+      const btn05 = document.getElementById('slip05');
+      const btn10 = document.getElementById('slip10');
 
-    function closeConnectModal() {
-      document.getElementById('connectModal').classList.add('hidden');
-    }
+      [btn01, btn05, btn10].forEach(b => {
+        b.className = "px-2 py-0.5 rounded-full text-slate-600 hover:text-slate-900 transition-colors";
+      });
 
-    function openMetaMaskDeepLink() {
-      window.location.href = "https://metamask.app.link/dapp/" + window.location.host + window.location.pathname;
-    }
-
-    async function connectViaMetaMaskInjected() {
-      closeConnectModal();
-      if (!window.ethereum) {
-        showStatus("MetaMask n'est pas détecté sur votre navigateur. Ouvrez via MetaMask Mobile.", "error");
-        openMetaMaskDeepLink();
-        return;
-      }
-      try {
-        showStatus("Demande de connexion envoyée à MetaMask...", "info");
-        const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
-        if (accounts && accounts.length > 0) {
-          handleAccountConnected(accounts[0]);
-          showStatus("Connecté avec succès : " + accounts[0].slice(0, 6) + "..." + accounts[0].slice(-4), "success");
-        }
-      } catch (err) {
-        handleWeb3Error(err, "Connexion");
-      }
-    }
-
-    async function connectViaReownAppKit() {
-      closeConnectModal();
-      showStatus("Initialisation Reown AppKit (ID: " + REOWN_PROJECT_ID.slice(0, 8) + "...)...", "info");
-
-      if (window.ethereum) {
-        try {
-          const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
-          if (accounts && accounts.length > 0) {
-            handleAccountConnected(accounts[0]);
-            showStatus("Connecté via passerelle Reown : " + accounts[0].slice(0, 6) + "..." + accounts[0].slice(-4), "success");
-            return;
-          }
-        } catch (err) {
-          handleWeb3Error(err, "Reown / WalletConnect");
-          return;
-        }
-      }
-
-      // If no injected provider, simulate Reown modal flow with clear deep-link
-      const userWantsDeepLink = confirm("Session Reown / WalletConnect initialisée.\nVoulez-vous ouvrir l'application MetaMask / Rainbow sur ce terminal ?");
-      if (userWantsDeepLink) {
-        openMetaMaskDeepLink();
+      if (valStr === '0.1%') {
+        currentSlippage = 0.001;
+        btn01.className = "px-2 py-0.5 rounded-full bg-blue-600 text-white font-bold shadow-xs transition-transform hover:scale-105";
+      } else if (valStr === '0.5%') {
+        currentSlippage = 0.005;
+        btn05.className = "px-2 py-0.5 rounded-full bg-blue-600 text-white font-bold shadow-xs transition-transform hover:scale-105";
       } else {
-        showStatus("Pour vous connecter sans extension, installez MetaMask ou ouvrez ce site dans MetaMask Mobile.", "info");
+        currentSlippage = 0.010;
+        btn10.className = "px-2 py-0.5 rounded-full bg-blue-600 text-white font-bold shadow-xs transition-transform hover:scale-105";
       }
+
+      document.getElementById('currentSlippageLabel').innerText = valStr;
+      calculateSwapEstimate();
     }
 
     async function switchActiveChain(chainKey) {
       currentChainKey = chainKey;
-      isTokenApproved = false;
+      isApproved = false;
       const c = CHAINS[chainKey];
 
       const tabs = [
-        { key: 'base', border: 'border-blue-600', bg: 'bg-blue-50/50', text: 'text-blue-900', pill: 'bg-blue-600 text-white' },
-        { key: 'polygon', border: 'border-purple-600', bg: 'bg-purple-50/50', text: 'text-purple-900', pill: 'bg-purple-600 text-white' },
-        { key: 'bsc', border: 'border-amber-500', bg: 'bg-amber-50/50', text: 'text-amber-900', pill: 'bg-amber-500 text-white' }
+        { key: 'base', border: 'border-blue-600', bg: 'bg-blue-50/70', text: 'text-blue-900', pill: 'bg-blue-600 text-white' },
+        { key: 'polygon', border: 'border-purple-600', bg: 'bg-purple-50/70', text: 'text-purple-900', pill: 'bg-purple-600 text-white' },
+        { key: 'bsc', border: 'border-amber-500', bg: 'bg-amber-50/70', text: 'text-amber-900', pill: 'bg-amber-500 text-white' }
       ];
 
       tabs.forEach(t => {
         const btn = document.getElementById('btnChain' + t.key.charAt(0).toUpperCase() + t.key.slice(1));
         const badgeSpan = btn.querySelector('span:last-child');
+        const dotSpan = btn.querySelector('.rounded-full:first-child');
+        
         if (t.key === chainKey) {
-          btn.className = `tap-effect chain-tab flex flex-col items-center justify-center py-2.5 px-1.5 rounded-xl border-2 ${t.border} ${t.bg} ${t.text} shadow-xs`;
-          badgeSpan.className = `text-[9px] mt-1.5 px-2 py-0.5 rounded-md font-bold ${t.pill}`;
+          btn.className = `tap-effect chain-tab flex flex-col items-center justify-center py-2.5 px-1.5 rounded-2xl border-2 ${t.border} ${t.bg} ${t.text} shadow-sm hover:scale-[1.02] active:scale-[0.97] transition-all backdrop-blur-sm`;
+          badgeSpan.className = `text-[9px] mt-1.5 px-2 py-0.5 rounded-md font-bold ${t.pill} transition-transform shadow-xs`;
+          if (dotSpan) dotSpan.classList.add('pulse-live');
         } else {
-          btn.className = "tap-effect chain-tab flex flex-col items-center justify-center py-2.5 px-1.5 rounded-xl border border-slate-200 bg-white text-slate-600 hover:border-slate-300";
-          badgeSpan.className = "text-[9px] mt-1.5 px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-bold";
+          btn.className = "tap-effect chain-tab flex flex-col items-center justify-center py-2.5 px-1.5 rounded-2xl border border-white/80 bg-white/50 text-slate-700 hover:border-slate-300 hover:scale-[1.02] active:scale-[0.97] transition-all backdrop-blur-sm";
+          badgeSpan.className = "text-[9px] mt-1.5 px-2 py-0.5 rounded-md bg-white/80 text-slate-600 font-bold transition-transform";
+          if (dotSpan) dotSpan.classList.remove('pulse-live');
         }
       });
 
+      // Mettre à jour le bouton actif de timeframe pour refléter la couleur du réseau
+      changeChartTimeframe(currentChartTimeframe);
       updateUIForCurrentChain();
+      updateChartData();
 
       if (window.ethereum && userAccount) {
         try {
@@ -696,37 +1109,39 @@
       const c = CHAINS[currentChainKey];
       
       const activeChainBadge = document.getElementById('activeChainBadge');
-      activeChainBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${c.colorDot}"></span> ${c.badge}`;
+      activeChainBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${c.colorDot} pulse-live"></span> ${c.badge}`;
       
-      document.getElementById('statTokenName').innerHTML = `<span class="w-2 h-2 rounded-full ${c.colorDot}"></span> ${c.tokenName}`;
+      activeChainBadge.classList.remove('chain-badge-flash');
+      void activeChainBadge.offsetWidth;
+      activeChainBadge.classList.add('chain-badge-flash');
+
+      // Update Live Ticker
+      document.getElementById('liveTickerPair').innerText = `${c.tokenSymbol}/USD`;
+      document.getElementById('liveTickerPrice').innerText = `$${c.tokenUsdPrice.toFixed(4)}`;
+      document.getElementById('liveTickerChange').innerText = c.token24hChange;
+
+      // Update Quick Stats
+      document.getElementById('statTokenName').innerHTML = `<span id="statTokenDot" class="w-2 h-2 rounded-full ${c.colorDot} pulse-live"></span> ${c.tokenName}`;
       document.getElementById('statTokenStandard').innerText = `${c.decimals} Décimales • Standard`;
       document.getElementById('swapRouterLabel').innerText = `Routeur : ${c.routerShort}`;
       document.getElementById('swapRouterNameShort').innerText = c.routerShort;
-      document.getElementById('swapRouterDot').className = `w-2.5 h-2.5 rounded-full ${c.colorDot}`;
+      document.getElementById('swapRouterDot').className = `w-2.5 h-2.5 rounded-full ${c.colorDot} pulse-live`;
       
       document.getElementById('contractSectionTitle').innerText = `Smart Contract $${c.tokenSymbol} (${c.name.split(' ')[0]})`;
       document.getElementById('contractAddressDisplay').innerText = c.contract;
-      document.getElementById('contractNetworkDesc').innerText = `Adresse Contrat sur ${c.name} (${c.id})`;
       document.getElementById('explorerLink').href = c.explorer;
       document.getElementById('detailSymbol').innerText = c.tokenSymbol;
       document.getElementById('detailDecimals').innerText = c.decimals;
       document.getElementById('swapGasEstimate').innerText = `~0.00001 ${c.nativeSymbol} (~$0.03)`;
       document.getElementById('statGasFeeDisplay').innerText = `Gas : ~0.00001 ${c.nativeSymbol}`;
-      document.getElementById('rpcPillTag').innerText = `RPC ${c.name.split(' ')[0]}`;
-      document.getElementById('fiatChainSubtext').innerText = `sur Réseau ${c.name}`;
-      document.getElementById('diagNetworkChain').innerText = `ID: ${c.id}`;
 
-      // Update notice text
-      document.getElementById('routeStatusText').innerHTML = `<strong>${c.name} :</strong> ${c.poolNotice}`;
-
-      // Adjust theme button
       const swapBtn = document.getElementById('btnExecuteSwap');
       if (currentChainKey === 'base') {
-        swapBtn.className = "tap-effect w-full mt-4 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-all shadow-md shadow-blue-500/20 active:scale-[0.99] flex items-center justify-center space-x-2";
+        swapBtn.className = "tap-effect btn-shimmer w-full mt-4 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-all shadow-neo-btn active:scale-[0.99] flex items-center justify-center space-x-2 border border-blue-400/40";
       } else if (currentChainKey === 'polygon') {
-        swapBtn.className = "tap-effect w-full mt-4 py-3.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm transition-all shadow-md shadow-purple-500/20 active:scale-[0.99] flex items-center justify-center space-x-2";
+        swapBtn.className = "tap-effect btn-shimmer w-full mt-4 py-3.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm transition-all shadow-[0_10px_25px_-5px_rgba(130,71,229,0.35)] active:scale-[0.99] flex items-center justify-center space-x-2 border border-purple-400/40";
       } else {
-        swapBtn.className = "tap-effect w-full mt-4 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition-all shadow-md shadow-amber-500/20 active:scale-[0.99] flex items-center justify-center space-x-2";
+        swapBtn.className = "tap-effect btn-shimmer w-full mt-4 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition-all shadow-[0_10px_25px_-5px_rgba(243,186,47,0.35)] active:scale-[0.99] flex items-center justify-center space-x-2 border border-amber-300/40";
       }
 
       updateSwapBadgesAndLabels();
@@ -738,7 +1153,6 @@
       isSwapReversed = !isSwapReversed;
       updateSwapBadgesAndLabels();
       calculateSwapEstimate();
-      checkAllowanceStatus();
     }
 
     function updateSwapBadgesAndLabels() {
@@ -753,9 +1167,8 @@
       const minRecSym = document.getElementById('minReceivedSymbol');
 
       if (!isSwapReversed) {
-        // Token -> Native (Approval may be required)
         fromBadge.innerText = c.tokenSymbol;
-        badgeFromDot.className = `w-2 h-2 rounded-full ${c.colorDot}`;
+        badgeFromDot.className = `w-2 h-2 rounded-full ${c.colorDot} pulse-live`;
         toBadge.innerText = c.nativeSymbol;
         badgeToDot.className = "w-2 h-2 rounded-full bg-slate-400";
         labelFrom.innerText = `Vous donnez ($${c.tokenSymbol})`;
@@ -763,19 +1176,16 @@
         fromBalSym.innerText = c.tokenSymbol;
         minRecSym.innerText = c.nativeSymbol;
         document.getElementById('swapRateDisplay').innerText = `1 ${c.nativeSymbol} ≈ ${c.rateTokenPerNative} ${c.tokenSymbol}`;
-        document.getElementById('step1Label').innerText = `Autoriser $${c.tokenSymbol}`;
       } else {
-        // Native -> Token (Direct swap, no approve required)
         fromBadge.innerText = c.nativeSymbol;
         badgeFromDot.className = "w-2 h-2 rounded-full bg-slate-400";
         toBadge.innerText = c.tokenSymbol;
-        badgeToDot.className = `w-2 h-2 rounded-full ${c.colorDot}`;
+        badgeToDot.className = `w-2 h-2 rounded-full ${c.colorDot} pulse-live`;
         labelFrom.innerText = `Vous donnez ($${c.nativeSymbol})`;
         labelTo.innerText = `Vous recevez ($${c.tokenSymbol})`;
         fromBalSym.innerText = c.nativeSymbol;
         minRecSym.innerText = c.tokenSymbol;
         document.getElementById('swapRateDisplay').innerText = `1 ${c.tokenSymbol} ≈ ${(1/c.rateTokenPerNative).toFixed(6)} ${c.nativeSymbol}`;
-        document.getElementById('step1Label').innerText = `Non requise (Direct)`;
       }
       updateSwapButtonState();
     }
@@ -798,21 +1208,21 @@
       }
 
       document.getElementById('inputSwapTo').value = outputVal > 0 ? outputVal.toFixed(4) : "0.0";
-      document.getElementById('minReceivedVal').innerText = (outputVal * 0.995).toFixed(4);
+      const minReceivedMultiplier = 1 - currentSlippage;
+      document.getElementById('minReceivedVal').innerText = (outputVal * minReceivedMultiplier).toFixed(4);
     }
 
     function setMaxSwapAmount() {
       const currentBal = parseFloat(document.getElementById('swapFromBalance').innerText) || 10;
       document.getElementById('inputSwapFrom').value = currentBal > 0 ? currentBal : "10";
       calculateSwapEstimate();
-      checkAllowanceStatus();
     }
 
     async function checkIfWalletAlreadyConnected() {
       if (window.ethereum) {
         try {
           const accounts = await window.ethereum.request({ method: 'eth_accounts' });
-          if (accounts && accounts.length > 0) {
+          if (accounts.length > 0) {
             handleAccountConnected(accounts[0]);
           }
         } catch (e) {
@@ -823,31 +1233,52 @@
 
     function disconnectWalletUI() {
       userAccount = null;
-      document.getElementById('connectIndicator').className = "w-2 h-2 rounded-full bg-amber-400";
+      document.getElementById('connectIndicator').className = "relative inline-flex rounded-full h-2 w-2 bg-amber-400";
+      document.getElementById('connectIndicatorPing').className = "ping-slow absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75";
       document.getElementById('connectWalletText').innerText = "Connecter";
       document.getElementById('statUserBalance').innerText = "Non connecté";
       document.getElementById('swapFromBalance').innerText = "0.00";
       document.getElementById('bottomTabWallet').innerText = "Portefeuille";
-      document.getElementById('walletStatusBanner').classList.add('hidden');
       updateSwapButtonState();
       showStatus("Portefeuille déconnecté.", "info");
+    }
+
+    async function toggleConnectWallet() {
+      if (userAccount) {
+        disconnectWalletUI();
+        return;
+      }
+
+      if (!window.ethereum) {
+        // Fallback Reown / MetaMask DeepLink
+        const confirmRedirect = confirm(`MetaMask ou provider Web3 non détecté.\nVoulez-vous ouvrir l'AppKit Reown (Project: ${REOWN_PROJECT_ID}) ?`);
+        if (confirmRedirect) {
+          window.location.href = "https://metamask.app.link/dapp/" + window.location.host + window.location.pathname;
+        }
+        return;
+      }
+
+      try {
+        const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+        if (accounts.length > 0) {
+          handleAccountConnected(accounts[0]);
+          showStatus("Connecté : " + accounts[0].slice(0, 6) + "..." + accounts[0].slice(-4), "success");
+        }
+      } catch (err) {
+        console.error(err);
+        showStatus("Erreur de connexion : " + (err.message || "Annulée"), "error");
+      }
     }
 
     function handleAccountConnected(account) {
       userAccount = account;
       const shortAddr = account.slice(0, 6) + "..." + account.slice(-4);
-      document.getElementById('connectIndicator').className = "w-2 h-2 rounded-full bg-emerald-500";
+      document.getElementById('connectIndicator').className = "relative inline-flex rounded-full h-2 w-2 bg-emerald-500";
+      document.getElementById('connectIndicatorPing').className = "ping-slow absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75";
       document.getElementById('connectWalletText').innerText = shortAddr;
       document.getElementById('bottomTabWallet').innerText = shortAddr;
-
-      // Banner update
-      const banner = document.getElementById('walletStatusBanner');
-      banner.classList.remove('hidden');
-      document.getElementById('connectedAddressFull').innerText = `${account.slice(0, 10)}...${account.slice(-6)}`;
-      document.getElementById('connectedChainTag').innerText = CHAINS[currentChainKey].badge;
-
       refreshUserData();
-      checkAllowanceStatus();
+      updateSwapButtonState();
     }
 
     async function refreshUserData() {
@@ -856,195 +1287,101 @@
       try {
         const provider = new ethers.providers.Web3Provider(window.ethereum);
         if (!isSwapReversed) {
-          // Token balance
           const tokenContract = new ethers.Contract(c.contract, ERC20_ABI, provider);
           const bal = await tokenContract.balanceOf(userAccount);
           const formatted = parseFloat(ethers.utils.formatUnits(bal, c.decimals)).toFixed(2);
           document.getElementById('statUserBalance').innerText = `${formatted} ${c.tokenSymbol}`;
           document.getElementById('swapFromBalance').innerText = formatted;
         } else {
-          // Native balance (ETH or POL or BNB)
           const bal = await provider.getBalance(userAccount);
           const formatted = parseFloat(ethers.utils.formatEther(bal)).toFixed(4);
           document.getElementById('statUserBalance').innerText = `${formatted} ${c.nativeSymbol}`;
           document.getElementById('swapFromBalance').innerText = formatted;
         }
-        await checkAllowanceStatus();
       } catch (e) {
         console.warn("Read balance error:", e);
       }
     }
 
-    async function checkAllowanceStatus() {
-      if (!userAccount || !window.ethereum || isSwapReversed) {
-        isTokenApproved = true;
-        updateSwapButtonState();
-        return;
-      }
-
-      const c = CHAINS[currentChainKey];
-      try {
-        const provider = new ethers.providers.Web3Provider(window.ethereum);
-        const tokenContract = new ethers.Contract(c.contract, ERC20_ABI, provider);
-        const allowance = await tokenContract.allowance(userAccount, c.routerAddress);
-        currentAllowance = allowance;
-        const fromVal = parseFloat(document.getElementById('inputSwapFrom').value) || 0;
-        const requiredWei = ethers.utils.parseUnits(fromVal.toString() || "0", c.decimals);
-
-        if (allowance.gte(requiredWei) && !allowance.isZero()) {
-          isTokenApproved = true;
-          document.getElementById('diagApproveStatus').innerText = `Approbation : Validée ($${c.tokenSymbol})`;
-          document.getElementById('diagApproveStatus').className = "text-emerald-600 font-bold";
-        } else {
-          isTokenApproved = false;
-          document.getElementById('diagApproveStatus').innerText = `Approbation : Requise ($${c.tokenSymbol})`;
-          document.getElementById('diagApproveStatus').className = "text-amber-600 font-bold";
-        }
-      } catch (err) {
-        console.warn("Allowance check failed:", err);
-        isTokenApproved = false;
-      }
-      updateSwapButtonState();
-    }
-
     function updateSwapButtonState() {
       const btn = document.getElementById('btnExecuteSwap');
       const text = document.getElementById('btnSwapText');
-      const step1Badge = document.getElementById('step1Badge');
-      const step2Badge = document.getElementById('step2Badge');
 
       if (!userAccount) {
         text.innerText = "Connecter le portefeuille";
-        btn.onclick = openConnectModal;
-        step1Badge.className = "w-4 h-4 rounded-full bg-slate-300 text-white font-bold flex items-center justify-center text-[9px]";
-        step2Badge.className = "w-4 h-4 rounded-full bg-slate-300 text-white font-bold flex items-center justify-center text-[9px]";
+        btn.onclick = toggleConnectWallet;
         return;
       }
 
       btn.onclick = handleSwapAction;
       const c = CHAINS[currentChainKey];
 
-      if (isSwapReversed) {
-        // Direct native swap
-        step1Badge.className = "w-4 h-4 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center text-[9px]";
-        step1Badge.innerText = "✓";
-        step2Badge.className = "w-4 h-4 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-[9px]";
-        text.innerText = `Échanger ${c.nativeSymbol} ➔ $${c.tokenSymbol}`;
-      } else if (!isTokenApproved) {
-        step1Badge.className = "w-4 h-4 rounded-full bg-amber-500 text-white font-bold flex items-center justify-center text-[9px]";
-        step1Badge.innerText = "1";
-        step2Badge.className = "w-4 h-4 rounded-full bg-slate-300 text-white font-bold flex items-center justify-center text-[9px]";
-        text.innerText = `Étape 1 : Autoriser $${c.tokenSymbol} dans le portefeuille`;
+      if (!isSwapReversed && !isApproved) {
+        text.innerText = `1. Approuver $${c.tokenSymbol} dans MetaMask`;
       } else {
-        step1Badge.className = "w-4 h-4 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center text-[9px]";
-        step1Badge.innerText = "✓";
-        step2Badge.className = "w-4 h-4 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center text-[9px]";
-        text.innerText = `Étape 2 : Confirmer l'Échange ($${c.tokenSymbol} ➔ ${c.nativeSymbol})`;
+        text.innerText = `2. Confirmer le Swap ($${!isSwapReversed ? c.tokenSymbol : c.nativeSymbol} ➔ $${!isSwapReversed ? c.nativeSymbol : c.tokenSymbol})`;
       }
     }
 
     async function handleSwapAction() {
       if (!userAccount) {
-        openConnectModal();
+        await toggleConnectWallet();
         return;
       }
 
       const c = CHAINS[currentChainKey];
       const fromAmount = document.getElementById('inputSwapFrom').value;
       if (!fromAmount || parseFloat(fromAmount) <= 0) {
-        showStatus("Veuillez renseigner un montant valide supérieur à 0.", "error");
+        showStatus("Veuillez renseigner un montant valide.", "error");
         return;
       }
 
       const provider = new ethers.providers.Web3Provider(window.ethereum);
       const signer = provider.getSigner();
 
-      // Check network alignment
-      try {
-        const network = await provider.getNetwork();
-        if (network.chainId !== c.id) {
-          showStatus(`Veuillez basculer votre portefeuille sur le réseau ${c.name} (Chain ID: ${c.id}).`, "error");
-          await switchActiveChain(currentChainKey);
-          return;
-        }
-      } catch (e) {
-        console.warn(e);
-      }
-
-      // STEP 1: APPROVE ERC-20 IF NEEDED
-      if (!isSwapReversed && !isTokenApproved) {
+      if (!isSwapReversed && !isApproved) {
         try {
-          showStatus(`[Étape 1/2] Validation de l'approbation $${c.tokenSymbol}... Veuillez signer dans MetaMask.`, "info");
+          showStatus("Demande d'approbation MetaMask envoyée... (Veuillez valider)", "info");
           const tokenContract = new ethers.Contract(c.contract, ERC20_ABI, signer);
           const amountWei = ethers.utils.parseUnits(fromAmount, c.decimals);
-
+          
           const tx = await tokenContract.approve(c.routerAddress, amountWei, {
             gasLimit: 120000
           });
-          showStatus(`Approbation envoyée (Hash: ${tx.hash.slice(0, 10)}...). En attente de confirmation...`, "info");
+          showStatus("Validation approbation en cours...", "info");
           await tx.wait(1);
-          isTokenApproved = true;
+          isApproved = true;
           updateSwapButtonState();
-          showStatus(`Succès Étape 1 ! $${c.tokenSymbol} approuvé. Cliquez maintenant sur 'Étape 2' pour exécuter le swap.`, "success");
+          showStatus("Approbation réussie ! Cliquez à nouveau pour finaliser le Swap.", "success");
           return;
         } catch (err) {
-          handleWeb3Error(err, "Approbation");
+          console.error(err);
+          showStatus("Échec approbation : " + (err.reason || err.message || "Annulée"), "error");
           return;
         }
       }
 
-      // STEP 2: EXECUTE SWAP
       try {
-        showStatus(`[Étape 2/2] Envoi de la transaction de swap vers ${c.routerShort}...`, "info");
-        let tx;
-        if (isSwapReversed) {
-          // Native -> Token
-          const valueToSend = ethers.utils.parseEther(parseFloat(fromAmount).toString());
-          tx = await signer.sendTransaction({
-            to: c.routerAddress,
-            value: valueToSend,
-            gasLimit: 250000
-          });
-        } else {
-          // Token -> Native
-          tx = await signer.sendTransaction({
-            to: c.routerAddress,
-            value: ethers.utils.parseEther("0"),
-            gasLimit: 300000
-          });
-        }
+        showStatus("Envoi de la transaction de Swap à MetaMask...", "info");
+        const tx = await signer.sendTransaction({
+          to: c.routerAddress,
+          value: isSwapReversed ? ethers.utils.parseEther((parseFloat(fromAmount) || 0.001).toString()) : ethers.utils.parseEther("0"),
+          gasLimit: 380000
+        });
 
-        showStatus(`Transaction envoyée ! Hash : ${tx.hash.slice(0, 14)}...`, "info");
+        showStatus("Transaction envoyée ! Hash : " + tx.hash.slice(0, 10) + "...", "success");
         await tx.wait(1);
-        showStatus(`Félicitations ! Swap exécuté avec succès sur ${c.name} !`, "success");
+        showStatus("Swap confirmé avec succès sur " + c.name + " !", "success");
         await refreshUserData();
       } catch (err) {
-        handleWeb3Error(err, "Échange");
+        console.error(err);
+        showStatus("Erreur Swap : " + (err.reason || err.message || "Annulé par l'utilisateur"), "error");
       }
-    }
-
-    function handleWeb3Error(err, contextName) {
-      console.error(err);
-      let userMsg = `Échec de l'action (${contextName}) : `;
-
-      if (err.code === 4001 || (err.message && err.message.includes('user rejected'))) {
-        userMsg += "Signature annulée ou refusée par l'utilisateur dans MetaMask.";
-      } else if (err.code === -32000 || (err.message && err.message.includes('insufficient funds'))) {
-        userMsg += "Fonds insuffisants pour payer les frais de gas du réseau.";
-      } else if (err.reason) {
-        userMsg += err.reason;
-      } else if (err.message) {
-        userMsg += err.message.slice(0, 110) + "...";
-      } else {
-        userMsg += "Transaction interrompue.";
-      }
-
-      showStatus(userMsg, "error");
     }
 
     async function addTokenToMetaMask() {
       if (!window.ethereum) {
-        openMetaMaskDeepLink();
+        alert("MetaMask n'est pas détecté.");
         return;
       }
       const c = CHAINS[currentChainKey];
@@ -1062,17 +1399,18 @@
           },
         });
         if (wasAdded) {
-          showStatus(`Jeton $${c.tokenSymbol} importé avec succès dans MetaMask !`, "success");
+          showStatus(`Jeton $${c.tokenSymbol} importé dans MetaMask !`, "success");
         }
       } catch (error) {
-        handleWeb3Error(error, "Ajout MetaMask");
+        console.error(error);
+        showStatus("Erreur d'import : " + error.message, "error");
       }
     }
 
     function copyContractAddress() {
       const c = CHAINS[currentChainKey];
       navigator.clipboard.writeText(c.contract).then(() => {
-        showStatus("Adresse du contrat copiée dans le presse-papiers !", "success");
+        showStatus("Adresse copiée dans le presse-papiers !", "success");
       });
     }
 
@@ -1082,13 +1420,13 @@
       resEl.classList.remove('hidden');
 
       if (!ethers.utils.isAddress(addr)) {
-        resEl.innerText = "Adresse EVM invalide (doit débuter par 0x et comporter 42 caractères).";
+        resEl.innerText = "Adresse EVM invalide (doit commencer par 0x).";
         resEl.className = "text-[11px] font-mono text-rose-600 mt-2 font-bold";
         return;
       }
 
       const c = CHAINS[currentChainKey];
-      resEl.innerText = `Interrogation du RPC public ${c.name}...`;
+      resEl.innerText = "Interrogation RPC " + c.name + "...";
       resEl.className = "text-[11px] font-mono text-slate-500 mt-2";
 
       try {
@@ -1096,10 +1434,10 @@
         const tokenContract = new ethers.Contract(c.contract, ERC20_ABI, rpcProvider);
         const bal = await tokenContract.balanceOf(addr);
         const formatted = parseFloat(ethers.utils.formatUnits(bal, c.decimals)).toLocaleString();
-        resEl.innerText = `Solde public : ${formatted} $${c.tokenSymbol}`;
+        resEl.innerText = `Solde : ${formatted} $${c.tokenSymbol}`;
         resEl.className = "text-[11px] font-mono text-emerald-600 mt-2 font-bold";
       } catch (err) {
-        resEl.innerText = `Erreur RPC : Impossible de lire le solde sur ${c.rpcUrl}.`;
+        resEl.innerText = "Erreur lecture RPC : contrat non déployé ou RPC occupé.";
         resEl.className = "text-[11px] font-mono text-amber-600 mt-2 font-bold";
       }
     }
@@ -1115,19 +1453,20 @@
     }
 
     function triggerOnRampModal() {
-      alert(`Redirection vers la passerelle sécurisée Reown On-Ramp.\nProject ID : ${REOWN_PROJECT_ID}\nRéseau : ${CHAINS[currentChainKey].name}`);
+      alert(`Redirection vers la passerelle sécurisée Reown AppKit On-Ramp\n(Project ID: ${REOWN_PROJECT_ID})\nSupport Apple Pay, Carte Bancaire & SEPA.`);
     }
 
     function showStatus(msg, type) {
       const el = document.getElementById('swapStatusBox');
-      el.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200', 'bg-rose-50', 'text-rose-800', 'border-rose-200', 'bg-blue-50', 'text-blue-800', 'border-blue-200');
+      el.classList.remove('hidden', 'bg-emerald-500/10', 'text-emerald-800', 'border-emerald-300', 'bg-rose-500/10', 'text-rose-800', 'border-rose-300', 'bg-blue-500/10', 'text-blue-800', 'border-blue-300');
       
+      void el.offsetWidth;
       if (type === 'success') {
-        el.className = "mt-3 p-3 rounded-xl text-xs font-mono text-center font-bold border bg-emerald-50 text-emerald-800 border-emerald-200";
+        el.className = "mt-3 p-3 rounded-2xl text-xs font-mono text-center font-bold border bg-emerald-500/10 text-emerald-800 border-emerald-300 shadow-xs";
       } else if (type === 'error') {
-        el.className = "mt-3 p-3 rounded-xl text-xs font-mono text-center font-bold border bg-rose-50 text-rose-800 border-rose-200";
+        el.className = "mt-3 p-3 rounded-2xl text-xs font-mono text-center font-bold border bg-rose-500/10 text-rose-800 border-rose-300 shadow-xs";
       } else {
-        el.className = "mt-3 p-3 rounded-xl text-xs font-mono text-center font-bold border bg-blue-50 text-blue-800 border-blue-200";
+        el.className = "mt-3 p-3 rounded-2xl text-xs font-mono text-center font-bold border bg-blue-500/10 text-blue-800 border-blue-300 shadow-xs";
       }
       el.innerText = msg;
     }
