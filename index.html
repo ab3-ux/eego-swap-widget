@@ -3,7 +3,7 @@
 <html class="h-full bg-slate-900 text-slate-900 antialiased" lang="fr"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Premier Web3 DEX — Glassmorphism &amp; Multi-Chain Terminal</title>
+<title>EEGO Swap — Terminal multi-chain</title>
 <!-- Google Fonts: Geist & JetBrains Mono -->
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -202,10 +202,10 @@
 </div>
 <div>
 <div class="flex items-center gap-1.5">
-<h1 class="text-sm font-bold tracking-tight text-slate-900 leading-tight">Vortex DEX</h1>
-<span class="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-blue-100/80 text-blue-700 font-semibold border border-blue-200/50">v2.5</span>
+<h1 class="text-sm font-bold tracking-tight text-slate-900 leading-tight">EEGO Swap</h1>
+<span class="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-blue-100/80 text-blue-700 font-semibold border border-blue-200/50">lecture seule</span>
 </div>
-<p class="text-[10px] text-slate-500 font-mono tracking-tight">Multi-Chain Radiant Liquidity</p>
+<p class="text-[10px] text-slate-500 font-mono tracking-tight">Catalogue multi-chain · swap désactivé</p>
 </div>
 </div>
 <div class="flex items-center space-x-2">
@@ -228,13 +228,10 @@
 <div class="relative z-20 w-full max-w-2xl mx-auto px-4 pt-3 pb-1">
 <div class="glass-card-subtle rounded-2xl px-3 py-2 flex items-center justify-between shadow-xs">
 <div class="flex items-center space-x-2 truncate">
-<span class="flex h-2 w-2 rounded-full bg-emerald-500 pulse-live"></span>
-<span class="text-[11px] font-mono font-bold text-slate-800" id="liveTickerPair">EEGO/USD</span>
-<span class="text-[11px] font-mono font-bold text-slate-900" id="liveTickerPrice">$0.3160</span>
-<span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-md bg-emerald-100/90 text-emerald-700 flex items-center gap-0.5" id="liveTickerChange">
-<svg class="w-2.5 h-2.5 inline" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 10l7-7m0 0l7 7m-7-7v18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg>
-        +6.4%
-      </span>
+<span class="flex h-2 w-2 rounded-full bg-amber-500"></span>
+<span class="text-[11px] font-mono font-bold text-slate-800" id="liveTickerPair">Marché</span>
+<span class="text-[11px] font-mono font-bold text-slate-900" id="liveTickerPrice">—</span>
+<span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-md bg-amber-100/90 text-amber-800" id="liveTickerChange">Données non vérifiées</span>
 </div>
 <!-- Mini SVG sparkline chart -->
 <svg class="w-16 h-5 shrink-0 text-emerald-500 overflow-visible" fill="none" stroke="currentColor" viewbox="0 0 60 20">
@@ -244,7 +241,7 @@
 </div>
 <!-- ================= MAIN CONTAINER ================= -->
 <main class="relative z-10 w-full max-w-2xl mx-auto px-4 py-3 space-y-4">
-<!-- 1. MULTI-CHAIN SELECTOR (3 COULEURS RÉSEAUX & GLASS TABS) -->
+<!-- 1. INVENTORIED NETWORK SELECTOR -->
 <section class="glass-card rounded-3xl p-3.5 transition-all duration-300 hover:shadow-glass-glow">
 <div class="flex items-center justify-between mb-2.5 px-0.5">
 <span class="text-[11px] font-mono font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
@@ -254,35 +251,8 @@
 <span class="w-1.5 h-1.5 rounded-full bg-blue-600 pulse-live"></span> Base (8453)
 </span>
 </div>
-<div class="grid grid-cols-3 gap-2">
-<!-- BASE (BLEU) -->
-<button aria-label="Sélectionner réseau Base Mainnet" class="tap-effect chain-tab flex flex-col items-center justify-center py-2.5 px-1.5 rounded-2xl border-2 border-blue-600 bg-blue-50/70 text-blue-900 shadow-sm shadow-blue-500/10 hover:scale-[1.02] active:scale-[0.97] transition-all backdrop-blur-sm" id="btnChainBase" onclick="switchActiveChain('base')">
-<div class="flex items-center space-x-1.5 mb-0.5">
-<span class="w-2 h-2 rounded-full bg-blue-600 pulse-live"></span>
-<span class="text-xs font-bold">Base</span>
-</div>
-<span class="text-[10px] text-blue-700 font-mono">8453 • $EEGO</span>
-<span class="text-[9px] mt-1.5 px-2 py-0.5 rounded-md bg-blue-600 text-white font-bold transition-transform shadow-xs">Bleu Base</span>
-</button>
-<!-- POLYGON (VIOLET) -->
-<button aria-label="Sélectionner réseau Polygon PoS" class="tap-effect chain-tab flex flex-col items-center justify-center py-2.5 px-1.5 rounded-2xl border border-white/80 bg-white/50 text-slate-700 hover:border-purple-300 hover:bg-purple-50/40 hover:scale-[1.02] active:scale-[0.97] transition-all backdrop-blur-sm" id="btnChainPolygon" onclick="switchActiveChain('polygon')">
-<div class="flex items-center space-x-1.5 mb-0.5">
-<span class="w-2 h-2 rounded-full bg-purple-600"></span>
-<span class="text-xs font-bold text-slate-800">Polygon</span>
-</div>
-<span class="text-[10px] text-slate-500 font-mono">137 • $FG</span>
-<span class="text-[9px] mt-1.5 px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 border border-purple-200/80 font-bold transition-transform">Violet Poly</span>
-</button>
-<!-- BSC (JAUNE AMBRÉ) -->
-<button aria-label="Sélectionner réseau Binance Smart Chain" class="tap-effect chain-tab flex flex-col items-center justify-center py-2.5 px-1.5 rounded-2xl border border-white/80 bg-white/50 text-slate-700 hover:border-amber-300 hover:bg-amber-50/40 hover:scale-[1.02] active:scale-[0.97] transition-all backdrop-blur-sm" id="btnChainBsc" onclick="switchActiveChain('bsc')">
-<div class="flex items-center space-x-1.5 mb-0.5">
-<span class="w-2 h-2 rounded-full bg-amber-500"></span>
-<span class="text-xs font-bold text-slate-800">BSC</span>
-</div>
-<span class="text-[10px] text-slate-500 font-mono">56 • $BEP</span>
-<span class="text-[9px] mt-1.5 px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200/80 font-bold transition-transform text-amber-900">Jaune BNB</span>
-</button>
-</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="chainSelector" aria-label="Réseaux présents dans l'inventaire"></div>
+<p class="mt-2 px-1 text-[10px] text-slate-600">Sélection réseau pour lecture seule. La présence d'un token dans le catalogue ne signifie pas qu'un pool, une route ou une cotation existe.</p>
 </section>
 <!-- ================= INTERACTIVE PROFESSIONAL PRICE CHART (DEXSCREENER / TRADINGVIEW STYLE) ================= -->
 <section aria-label="Graphique interactif de cours et analyse technique" class="glass-card rounded-3xl p-4 transition-all duration-300 hover:shadow-glass-glow" id="chartSection">
@@ -290,35 +260,34 @@
 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 border-b border-white/70 pb-3">
 <div>
 <div class="flex items-center gap-2">
-<span class="w-2.5 h-2.5 rounded-full bg-blue-600 pulse-live" id="chartTokenDot"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-slate-400" id="chartTokenDot"></span>
 <h2 class="text-base font-bold text-slate-900 font-mono" id="chartPairTitle">EEGO / USD</h2>
 <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 border border-blue-200" id="chartChainBadge">Base Mainnet</span>
-<span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-100/90 text-emerald-700 flex items-center gap-0.5" id="chartChangeBadge">
-<svg class="w-3 h-3 inline" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M5 10l7-7m0 0l7 7m-7-7v18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path></svg>
-<span id="chartChangeVal">+6.4%</span>
+<span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-100/90 text-amber-800 flex items-center gap-0.5" id="chartChangeBadge">
+<span id="chartChangeVal">Pas de données validées</span>
 </span>
 </div>
 <div class="flex items-baseline gap-2 mt-1">
-<span class="text-2xl font-bold font-mono tracking-tight text-slate-900" id="chartCurrentPrice">$0.3160</span>
+<span class="text-2xl font-bold font-mono tracking-tight text-slate-900" id="chartCurrentPrice">—</span>
 <span class="text-xs font-mono text-slate-500">USD</span>
-<span class="text-[11px] font-mono text-emerald-600 ml-1 font-semibold" id="chartPriceMovement">▲ +$0.019 (24h)</span>
+<span class="text-[11px] font-mono text-slate-500 ml-1 font-semibold" id="chartPriceMovement">Pas de données validées</span>
 </div>
 </div>
 <!-- Right stats : High, Low, Volume -->
 <div class="flex items-center gap-3 self-start sm:self-auto bg-white/60 backdrop-blur-md px-3 py-1.5 rounded-2xl border border-white/80 shadow-xs text-[11px] font-mono">
 <div>
 <span class="text-[9px] uppercase text-slate-500 block font-medium">24h High</span>
-<span class="font-bold text-slate-800" id="chartHighVal">$0.3420</span>
+<span class="font-bold text-slate-800" id="chartHighVal">—</span>
 </div>
 <div class="w-px h-6 bg-slate-200"></div>
 <div>
 <span class="text-[9px] uppercase text-slate-500 block font-medium">24h Low</span>
-<span class="font-bold text-slate-800" id="chartLowVal">$0.2980</span>
+<span class="font-bold text-slate-800" id="chartLowVal">—</span>
 </div>
 <div class="w-px h-6 bg-slate-200"></div>
 <div>
 <span class="text-[9px] uppercase text-slate-500 block font-medium">24h Vol</span>
-<span class="font-bold text-slate-800" id="chartVolumeVal">$184.2K</span>
+<span class="font-bold text-slate-800" id="chartVolumeVal">—</span>
 </div>
 </div>
 </div>
@@ -356,22 +325,22 @@
 <canvas class="w-full h-full" id="interactiveDEXChart"></canvas>
 <!-- Sub-indicator Live Pulse Overlay -->
 <div class="absolute top-3 right-3 flex items-center gap-1.5 bg-white/85 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/90 shadow-xs text-[10px] font-mono pointer-events-none">
-<span class="w-2 h-2 rounded-full bg-emerald-500 pulse-live"></span>
-<span class="text-slate-700 font-semibold" id="chartLiveIndicator">Flux Direct RPC</span>
+<span class="w-2 h-2 rounded-full bg-amber-500"></span>
+<span class="text-slate-700 font-semibold" id="chartLiveIndicator">Aucune source de marché</span>
 </div>
 </div>
 <!-- Interactive Chart Footer / Pool Liquidity Bar -->
 <div class="mt-2.5 pt-2 border-t border-white/70 flex flex-wrap items-center justify-between text-[11px] font-mono text-slate-600">
 <div class="flex items-center gap-2">
-<span class="text-slate-500">Liquidité TVL :</span>
-<span class="font-bold text-slate-800" id="chartTvlVal">$1,420,800 USD</span>
+<span class="text-slate-500">Profondeur de pool :</span>
+<span class="font-bold text-slate-800" id="chartTvlVal">Non vérifiée</span>
 <span class="text-slate-400">•</span>
-<span class="text-slate-500">FDV :</span>
-<span class="font-bold text-slate-800" id="chartFdvVal">$3,160,000</span>
+<span class="text-slate-500">Profondeur :</span>
+<span class="font-bold text-slate-800" id="chartFdvVal">Inconnue</span>
 </div>
 <div class="flex items-center gap-1 text-[10px] text-blue-700 font-semibold">
 <svg class="lucide lucide-activity w-3 h-3 text-blue-600 inline" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
-<span>DEXScreener / Uniswap V3 Oracle</span>
+<span>Aucune source configurée</span>
 </div>
 </div>
 </section>
@@ -379,29 +348,28 @@
 <section class="grid grid-cols-2 gap-2.5">
 <div class="glass-card-subtle p-3 rounded-2xl shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
 <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-medium">Jeton / Protocole</p>
-<p class="text-sm font-bold text-slate-900 mt-0.5 flex items-center gap-1.5 transition-colors" id="statTokenName"><span class="w-2 h-2 rounded-full bg-blue-600 pulse-live" id="statTokenDot"></span> $EEGO (Base)</p>
+<p class="text-sm font-bold text-slate-900 mt-0.5 flex items-center gap-1.5 transition-colors" id="statTokenName"><span class="w-2 h-2 rounded-full bg-blue-600" id="statTokenDot"></span> EEGO (Base)</p>
 <p class="text-[10px] text-slate-500" id="statTokenStandard">18 Décimales • Standard</p>
 </div>
 <div class="glass-card-subtle p-3 rounded-2xl shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
 <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-medium">Solde Portefeuille</p>
 <p class="text-sm font-bold text-slate-900 mt-0.5" id="statUserBalance">Non connecté</p>
-<p class="text-[10px] text-emerald-600 font-medium flex items-center gap-1.5" id="statRpcStatus">
+<p class="text-[10px] text-slate-500 font-medium flex items-center gap-1.5" id="statRpcStatus">
 <span class="relative flex h-1.5 w-1.5">
-<span class="ping-slow absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-<span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+<span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-slate-400"></span>
 </span>
-RPC Live Connecté
+État RPC non vérifié
 </p>
 </div>
 <div class="glass-card-subtle p-3 rounded-2xl shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
 <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-medium">Total Supply</p>
-<p class="text-sm font-bold text-slate-900 mt-0.5" id="statTotalSupply">1</p>
-<p class="text-[10px] text-slate-500">84.2% en circulation</p>
+<p class="text-sm font-bold text-slate-900 mt-0.5" id="statTotalSupply">Non vérifié</p>
+<p class="text-[10px] text-slate-500">Aucune donnée de token vérifiée</p>
 </div>
 <div class="glass-card-subtle p-3 rounded-2xl shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all duration-200">
 <p class="text-[10px] text-slate-500 uppercase tracking-wider font-mono font-medium">Routeur DEX</p>
-<p class="text-sm font-bold text-slate-900 mt-0.5 truncate" id="swapRouterNameShort">Uniswap V3 / Aerodrome</p>
-<p class="text-[10px] text-slate-600 font-mono" id="statGasFeeDisplay">Gas : ~0.00001 ETH</p>
+<p class="text-sm font-bold text-slate-900 mt-0.5 truncate" id="swapRouterNameShort">Aucun routeur vérifié</p>
+<p class="text-[10px] text-slate-600 font-mono" id="statGasFeeDisplay">Gas : non estimé</p>
 </div>
 </section>
 <!-- 3. HERO DEX SWAP CARD (GLASSMORPHISM, INTERACTIF & REVERSIBLE) -->
@@ -409,7 +377,7 @@ RPC Live Connecté
 <div class="flex items-center justify-between mb-3">
 <div class="flex items-center space-x-2">
 <span class="w-2.5 h-2.5 rounded-full bg-blue-600 pulse-live" id="swapRouterDot"></span>
-<span class="text-xs font-mono font-bold text-slate-800" id="swapRouterLabel">Routeur : Uniswap V3 / Aerodrome</span>
+<span class="text-xs font-mono font-bold text-slate-800" id="swapRouterLabel">Cotation en lecture seule — indisponible</span>
 </div>
 <!-- Slippage Selector Pills -->
 <div class="flex items-center space-x-1 bg-white/70 backdrop-blur-md p-1 rounded-full text-[11px] font-mono border border-white/80 shadow-xs" id="slippagePillGroup">
@@ -417,6 +385,14 @@ RPC Live Connecté
 <button class="px-2 py-0.5 rounded-full bg-blue-600 text-white font-bold shadow-xs transition-transform hover:scale-105" id="slip05" onclick="setSlippage('0.5%')">0.5%</button>
 <button class="px-2 py-0.5 rounded-full text-slate-600 hover:text-slate-900 transition-colors" id="slip10" onclick="setSlippage('1.0%')">1.0%</button>
 </div>
+</div>
+<div class="grid grid-cols-2 gap-2 mb-3">
+<label class="text-[10px] font-mono text-slate-600">Token vendu
+<select aria-label="Token vendu" class="glass-input mt-1 w-full rounded-xl px-2 py-2 text-xs text-slate-900" id="tokenFromSelect" onchange="onSwapTokenSelectionChanged()"></select>
+</label>
+<label class="text-[10px] font-mono text-slate-600">Token acheté
+<select aria-label="Token acheté" class="glass-input mt-1 w-full rounded-xl px-2 py-2 text-xs text-slate-900" id="tokenToSelect" onchange="onSwapTokenSelectionChanged()"></select>
+</label>
 </div>
 <!-- INPUT FROM -->
 <div class="glass-input rounded-2xl p-3 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-200/60 focus-within:bg-white/90 transition-all duration-200 shadow-xs">
@@ -428,14 +404,14 @@ RPC Live Connecté
 </span>
 </div>
 <div class="flex items-center justify-between gap-2">
-<input aria-label="Montant de token à échanger" class="w-full bg-transparent text-2xl font-mono font-bold text-slate-900 focus:outline-none placeholder-slate-400" id="inputSwapFrom" oninput="calculateSwapEstimate()" placeholder="0.0" step="any" type="number" value="10"/>
+<input aria-label="Montant de token à échanger" class="w-full bg-transparent text-2xl font-mono font-bold text-slate-900 focus:outline-none placeholder-slate-400" id="inputSwapFrom" oninput="calculateSwapEstimate()" placeholder="0.0" step="any" type="number" min="0"/>
 <div class="flex items-center space-x-1.5 bg-white/90 px-3 py-1.5 rounded-xl border border-white/80 shadow-xs shrink-0 transition-transform duration-200 hover:scale-105 backdrop-blur-sm">
 <span class="w-2 h-2 rounded-full bg-blue-600 pulse-live" id="badgeFromDot"></span>
 <span class="text-xs font-bold text-slate-800" id="badgeFromSymbol">EEGO</span>
 </div>
 </div>
 <div class="text-[10px] font-mono mt-1 text-right text-slate-600">
-<span id="usdEstimateFrom">≈ $3.16 USD</span>
+<span id="usdEstimateFrom">Valeur USD indisponible</span>
 </div>
 </div>
 <!-- REVERSE BUTTON (BLANC, OMBRÉ AVEC ROTATION) -->
@@ -448,44 +424,60 @@ RPC Live Connecté
 <div class="glass-input rounded-2xl p-3 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-200/60 focus-within:bg-white/90 transition-all duration-200 shadow-xs">
 <div class="flex items-center justify-between text-[11px] text-slate-600 mb-1 font-mono">
 <span class="font-medium text-slate-800" id="labelSwapTo">Vous recevez ($ETH)</span>
-<span class="text-[10px] text-slate-500">Min. garanti : <span id="minReceivedVal">0.0010</span> <span id="minReceivedSymbol">ETH</span></span>
+<span class="text-[10px] text-slate-500">Minimum estimé : <span id="minReceivedVal">—</span> <span id="minReceivedSymbol">—</span></span>
 </div>
 <div class="flex items-center justify-between gap-2">
-<input aria-label="Montant estimé reçu en devise native" class="w-full bg-transparent text-2xl font-mono font-bold text-slate-900 focus:outline-none" id="inputSwapTo" placeholder="0.0" readonly="" type="text" value="0.0010"/>
+<input aria-label="Montant estimé reçu" class="w-full bg-transparent text-2xl font-mono font-bold text-slate-900 focus:outline-none" id="inputSwapTo" placeholder="Aucune cotation" readonly="" type="text" value=""/>
 <div class="flex items-center space-x-1.5 bg-white/90 px-3 py-1.5 rounded-xl border border-white/80 shadow-xs shrink-0 transition-transform duration-200 hover:scale-105 backdrop-blur-sm">
 <span class="w-2 h-2 rounded-full bg-slate-400" id="badgeToDot"></span>
 <span class="text-xs font-bold text-slate-800" id="badgeToSymbol">ETH</span>
 </div>
 </div>
 <div class="text-[10px] font-mono mt-1 text-right text-slate-600">
-<span id="usdEstimateTo">≈ $3.16 USD</span>
+<span id="usdEstimateTo">Valeur USD indisponible</span>
 </div>
 </div>
 <!-- ROUTE INFO GLASS -->
 <div class="mt-3 p-3 rounded-2xl bg-white/50 backdrop-blur-md border border-white/80 space-y-1.5 text-[11px] text-slate-600 font-mono shadow-xs">
 <div class="flex justify-between items-center">
-<span>Taux de swap</span>
-<span class="font-bold text-slate-800" id="swapRateDisplay">1 ETH ≈ 9925 EEGO</span>
+<span>Route / source DEX</span>
+<span class="font-bold text-slate-800" id="swapRateDisplay">Aucune route vérifiée</span>
+</div>
+<div class="flex justify-between items-center">
+<span>Prix estimé (token acheté / vendu)</span>
+<span class="font-bold text-slate-800" id="estimatedPriceDisplay">Indisponible</span>
+</div>
+<div class="flex justify-between items-center">
+<span>Source / heure de cotation</span>
+<span class="font-bold text-slate-800 text-right" id="quoteSourceTimeDisplay">Indisponible</span>
+</div>
+<div class="flex justify-between items-center">
+<span>Liquidité / profondeur</span>
+<span class="font-bold text-amber-700" id="liquidityStatusDisplay">Non vérifiée</span>
 </div>
 <div class="flex justify-between items-center">
 <span>Tolérance slippage</span>
 <span class="text-slate-800 font-semibold" id="currentSlippageLabel">0.5%</span>
 </div>
 <div class="flex justify-between items-center">
+<span>Frais de protocole rapportés</span>
+<span class="text-slate-800 font-semibold" id="swapFeeDisplay">Non disponibles</span>
+</div>
+<div class="flex justify-between items-center">
 <span>Impact prix</span>
-<span class="text-emerald-600 font-bold">&lt; 0.05%</span>
+<span class="font-bold text-amber-700" id="priceImpactDisplay">Inconnu</span>
 </div>
 <div class="flex justify-between items-center">
 <span class="flex items-center gap-1 text-amber-600 font-medium">
 <svg class="lucide lucide-zap w-3 h-3" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
   Frais Gas estimés
 </span>
-<span class="font-bold text-slate-800" id="swapGasEstimate">~0.00001 ETH (~$0.03)</span>
+<span class="font-bold text-slate-800" id="swapGasEstimate">Non estimé</span>
 </div>
 </div>
 <!-- ACTION BUTTON DYNAMIQUE COULEUR RÉSEAU & NEO-SHADOW -->
-<button aria-label="Exécuter l'action d'échange" class="tap-effect btn-shimmer w-full mt-4 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-all shadow-neo-btn active:scale-[0.99] flex items-center justify-center space-x-2 border border-blue-400/40" id="btnExecuteSwap" onclick="handleSwapAction()">
-<span id="btnSwapText">Connecter le portefeuille</span>
+<button aria-label="Swap désactivé" class="tap-effect btn-shimmer w-full mt-4 py-3.5 rounded-2xl bg-blue-600 text-white font-bold text-sm transition-all shadow-neo-btn flex items-center justify-center space-x-2 border border-blue-400/40 cursor-not-allowed opacity-60" id="btnExecuteSwap" onclick="handleSwapAction()" disabled>
+<span id="btnSwapText">Swap désactivé — exécution non validée</span>
 <svg class="lucide lucide-wallet w-4 h-4 ml-1" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg>
 </button>
 <div aria-live="polite" class="hidden mt-3 p-3 rounded-2xl text-xs font-mono text-center font-medium" id="swapStatusBox" role="status"></div>
@@ -505,14 +497,14 @@ RPC Live Connecté
 </div>
 <!-- Contract Address Display -->
 <div class="glass-input p-2.5 rounded-2xl border border-white/80 hover:border-slate-300 transition-colors">
-<p class="text-[10px] text-slate-500 font-mono mb-1 font-medium">Adresse Contrat sur Base Mainnet (8453)</p>
+<p class="text-[10px] text-slate-500 font-mono mb-1 font-medium" id="contractNetworkLabel">Réseau Base — chain ID 8453</p>
 <div class="flex items-center justify-between gap-2">
-<span class="font-mono text-xs text-slate-900 font-bold truncate" id="contractAddressDisplay">0x2b576C83E722e8E7A07836353b51cB3FC31408ce</span>
+<span class="font-mono text-xs text-slate-900 font-bold truncate" id="contractAddressDisplay">Chargement du catalogue…</span>
 <div class="flex items-center space-x-1.5 shrink-0">
 <button aria-label="Copier l'adresse du smart contract dans le presse-papier" class="tap-effect p-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 shadow-xs hover:scale-105 active:scale-95" onclick="copyContractAddress()" title="Copier l'adresse">
 <svg aria-hidden="true" class="lucide lucide-copy w-3.5 h-3.5" data-lucide="copy" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="14" rx="2" ry="2" width="14" x="8" y="8"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
 </button>
-<a aria-label="Ouvrir l'adresse dans l'explorateur de blocs" class="tap-effect p-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 shadow-xs hover:scale-105 active:scale-95" href="https://basescan.org/token/0x2b576C83E722e8E7A07836353b51cB3FC31408ce" id="explorerLink" target="_blank" title="Voir l'explorateur">
+<a aria-label="Ouvrir l'adresse dans l'explorateur de blocs" class="tap-effect p-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 shadow-xs hover:scale-105 active:scale-95" href="https://basescan.org" id="explorerLink" target="_blank" rel="noopener noreferrer" title="Voir l'explorateur">
 <svg aria-hidden="true" class="lucide lucide-external-link w-3.5 h-3.5" data-lucide="external-link" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg>
 </a>
 </div>
@@ -535,7 +527,7 @@ RPC Live Connecté
 <div class="bg-white/60 p-2.5 rounded-2xl border border-white/80 hover:-translate-y-0.5 transition-all shadow-xs">
 <span class="text-[9px] font-mono text-slate-500 block uppercase font-medium">Symbole</span>
 <span class="text-xs font-bold text-slate-900" id="detailSymbol">EEGO</span>
-<span class="text-[8px] text-slate-500 block">ERC-20</span>
+<span class="text-[8px] text-slate-500 block">Standard déclaré</span>
 </div>
 <div class="bg-white/60 p-2.5 rounded-2xl border border-white/80 hover:-translate-y-0.5 transition-all shadow-xs">
 <span class="text-[9px] font-mono text-slate-500 block uppercase font-medium">Décimales</span>
@@ -545,14 +537,14 @@ RPC Live Connecté
 <div class="bg-white/60 p-2.5 rounded-2xl border border-white/80 hover:-translate-y-0.5 transition-all shadow-xs">
 <span class="text-[9px] font-mono text-slate-500 block uppercase font-medium">Max Supply</span>
 <span class="text-xs font-bold text-slate-900" id="detailSupply">1</span>
-<span class="text-[8px] text-slate-500 block">84.2% circ.</span>
+<span class="text-[8px] text-slate-500 block">Non vérifiée</span>
 </div>
 </div>
 <!-- Balance Check by Public RPC -->
 <div class="mt-3.5 pt-3.5 border-t border-white/80">
 <div class="flex justify-between items-center mb-1.5">
 <label class="text-[11px] font-bold text-slate-800">Consulter un solde on-chain direct</label>
-<span class="text-[9px] font-mono font-bold text-blue-700 bg-blue-100/70 px-2 py-0.5 rounded-full border border-blue-200">RPC Base</span>
+<span class="text-[9px] font-mono font-bold text-blue-700 bg-blue-100/70 px-2 py-0.5 rounded-full border border-blue-200" id="checkBalanceNetwork">RPC Base</span>
 </div>
 <p class="text-[10px] text-slate-500 mb-2 leading-relaxed">Interrogez l'état public de la blockchain en temps réel sans connexion de wallet.</p>
 <div class="flex gap-2">
@@ -564,6 +556,43 @@ Vérifier
 <p aria-live="polite" class="text-[11px] font-mono text-blue-700 mt-2 hidden" id="checkBalanceResult" role="status"></p>
 </div>
 </section>
+<section class="glass-card rounded-3xl p-4 shadow-sm" id="tokenCatalogSection">
+<div class="flex items-center justify-between mb-2">
+<h3 class="text-xs font-bold text-slate-900">Catalogue des contrats ERC-20</h3>
+<span class="text-[9px] font-mono text-slate-600" id="catalogCount">0 tokens</span>
+</div>
+<p class="text-[10px] text-slate-600 mb-3">Reconnaissance et lecture RPC uniquement. Un token catalogué n'est pas certifié sûr et peut ne disposer d'aucune liquidité ni route.</p>
+<div class="space-y-2" id="tokenCatalogList" aria-live="polite"></div>
+<p class="mt-3 text-[10px] text-slate-600">Les tokens historiques et externes repérés ci-dessous ne sont pas ajoutés aux sélecteurs de swap. Leur présence dans l'inventaire ne prouve ni leur origine Thirdweb, ni leur propriété, ni leur liquidité.</p>
+<details class="mt-3 border-t border-white/80 pt-3">
+<summary class="cursor-pointer text-[11px] font-bold text-slate-800">Ajouter manuellement un contrat ERC-20</summary>
+<form class="mt-3 space-y-2" id="manualTokenForm" onsubmit="addManualTokenFromForm(event)">
+<label class="block text-[10px] text-slate-600">Réseau
+<select class="glass-input mt-1 w-full rounded-xl px-2 py-2 text-xs text-slate-900" id="manualTokenChain" required></select>
+</label>
+<label class="block text-[10px] text-slate-600">Adresse du contrat
+<input class="glass-input mt-1 w-full rounded-xl px-2 py-2 text-xs font-mono text-slate-900" id="manualTokenAddress" placeholder="0x..." required />
+</label>
+<div class="grid grid-cols-3 gap-2">
+<label class="text-[10px] text-slate-600">Nom
+<input class="glass-input mt-1 w-full rounded-xl px-2 py-2 text-xs text-slate-900" id="manualTokenName" />
+</label>
+<label class="text-[10px] text-slate-600">Symbole
+<input class="glass-input mt-1 w-full rounded-xl px-2 py-2 text-xs text-slate-900" id="manualTokenSymbol" />
+</label>
+<label class="text-[10px] text-slate-600">Décimales
+<input class="glass-input mt-1 w-full rounded-xl px-2 py-2 text-xs text-slate-900" id="manualTokenDecimals" type="number" min="0" max="255" />
+</label>
+</div>
+<button class="tap-effect w-full rounded-xl bg-slate-900 py-2 text-xs font-bold text-white" type="submit">Ajouter au catalogue local</button>
+<p class="text-[10px] text-slate-500">Métadonnées facultatives; elles seront comparées à la lecture on-chain et jamais corrigées automatiquement.</p>
+</form>
+</details>
+<div class="mt-3 border-t border-white/80 pt-3">
+<h4 class="text-[10px] font-bold text-slate-800 mb-1">Autres contrats et références identifiés (hors sélecteur de swap)</h4>
+<div class="space-y-1 text-[9px] font-mono text-slate-600" id="routerReferenceList"></div>
+</div>
+</section>
 <!-- 5. ON-RAMP / FIAT CARD GATEWAY -->
 <section class="glass-card rounded-3xl p-4 shadow-sm hover:shadow-md transition-all duration-200" id="onRampSection">
 <div class="flex items-center justify-between mb-2">
@@ -571,12 +600,12 @@ Vérifier
 <svg aria-hidden="true" class="lucide lucide-shield-check w-4 h-4 text-emerald-600" data-lucide="shield-check" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
 <h3 class="text-xs font-bold text-slate-900">Passerelle Fiat / On-Ramp Multi-Chain</h3>
 </div>
-<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-100/70 text-emerald-800 border border-emerald-200/80">
-Apple Pay / CB
+<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+Non configuré
 </span>
 </div>
 <p class="text-[10px] text-slate-500 mb-3 leading-relaxed">
-Achetez directement des tokens par carte bancaire sécurisée via Reown AppKit Gateway (Project ID: 12f654...).
+L'achat par carte n'est pas activé : aucun fournisseur On-Ramp n'est configuré.
 </p>
 <div class="space-y-3">
 <div class="flex items-center justify-between glass-input p-3 rounded-2xl border border-white/80 focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-100 transition-all shadow-xs">
@@ -589,13 +618,13 @@ Achetez directement des tokens par carte bancaire sécurisée via Reown AppKit G
 </div>
 <div class="text-right">
 <span class="text-[10px] text-slate-500 block font-mono font-medium">Estimation reçue</span>
-<span class="text-xs font-mono font-bold text-emerald-600" id="fiatCryptoEstimate">≈ 0.0318 ETH</span>
+<span class="text-xs font-mono font-bold text-slate-600" id="fiatCryptoEstimate">Indisponible — fournisseur non configuré</span>
 <span class="text-[9px] text-slate-500 block font-mono">sur Réseau Base Mainnet</span>
 </div>
 </div>
 <button aria-label="Lancer l'achat sécurisé par carte" class="tap-effect btn-shimmer w-full py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-md shadow-slate-900/15 flex items-center justify-center space-x-2" onclick="triggerOnRampModal()">
 <svg aria-hidden="true" class="lucide lucide-lock w-3.5 h-3.5" data-lucide="lock" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-<span>Simuler l'achat sécurisé par Carte</span>
+<span>On-Ramp indisponible</span>
 </button>
 </div>
 </section>
@@ -626,119 +655,40 @@ Achetez directement des tokens par carte bancaire sécurisée via Reown AppKit G
 </div>
 </nav>
 <!-- ================= JAVASCRIPT LOGIC ================= -->
+<script src="./src/token-catalog.js"></script>
+<script src="./src/swap-engine.js"></script>
 <script>
-    const REOWN_PROJECT_ID = '12f654a2678080c8a4c77d539eb63bd7';
-
-    const CHAINS = {
-      base: {
-        id: 8453,
-        hexId: '0x2105',
-        name: 'Base Mainnet',
-        badge: 'Base (8453)',
-        nativeSymbol: 'ETH',
-        tokenSymbol: 'EEGO',
-        tokenName: '$EEGO (Base)',
-        tokenUsdPrice: 0.3160,
-        token24hChange: '+6.4%',
-        high24h: '$0.3420',
-        low24h: '$0.2980',
-        volume24h: '$184.2K',
-        tvl: '$1,420,800 USD',
-        fdv: '$3,160,000',
-        chartThemeColor: '#0052FF',
-        chartThemeRgb: '0, 82, 255',
-        contract: '0x2b576C83E722e8E7A07836353b51cB3FC31408ce',
-        decimals: 18,
-        router: 'Uniswap V3 / Aerodrome',
-        routerShort: 'Aerodrome / Uniswap V3',
-        routerAddress: '0x2626664c2603336E57B271c5C0b26F421741e481',
-        explorer: 'https://basescan.org/token/0x2b576C83E722e8E7A07836353b51cB3FC31408ce',
-        rpcUrl: 'https://mainnet.base.org',
-        rateTokenPerNative: 9925,
-        usdRateNative: 3140,
-        colorDot: 'bg-blue-600',
-        textColor: 'text-blue-700',
-        bgColor: 'bg-blue-600',
-        borderColor: 'border-blue-600',
-        borderSection: 'border-blue-200/70',
-        shadowColor: 'shadow-blue-500/30',
-        btnShadow: 'shadow-neo-btn'
-      },
-      polygon: {
-        id: 137,
-        hexId: '0x89',
-        name: 'Polygon PoS',
-        badge: 'Polygon (137)',
-        nativeSymbol: 'POL',
-        tokenSymbol: 'FG',
-        tokenName: '$FG (fing)',
-        tokenUsdPrice: 0.0482,
-        token24hChange: '+3.8%',
-        high24h: '$0.0520',
-        low24h: '$0.0450',
-        volume24h: '$96.4K',
-        tvl: '$680,400 USD',
-        fdv: '$482,000',
-        chartThemeColor: '#8247E5',
-        chartThemeRgb: '130, 71, 229',
-        contract: '0xdc209cda9a60370a2a97577c75c051221db0b623',
-        decimals: 18,
-        router: 'SushiSwap V3 (Pool 0xb02e...0960)',
-        routerShort: 'SushiSwap V3 (0xb02e...0960)',
-        routerAddress: '0x1b02dA8Cb0d097eB8D57A175b88c7D8b47997506',
-        explorer: 'https://polygonscan.com/token/0xdc209cda9a60370a2a97577c75c051221db0b623',
-        rpcUrl: 'https://polygon-rpc.com',
-        rateTokenPerNative: 1540,
-        usdRateNative: 0.45,
-        colorDot: 'bg-purple-600',
-        textColor: 'text-purple-700',
-        bgColor: 'bg-purple-600',
-        borderColor: 'border-purple-600',
-        borderSection: 'border-purple-200/70',
-        shadowColor: 'shadow-purple-500/30',
-        btnShadow: 'shadow-[0_10px_25px_-5px_rgba(130,71,229,0.4)]'
-      },
-      bsc: {
-        id: 56,
-        hexId: '0x38',
-        name: 'BNB Smart Chain',
-        badge: 'BSC (56)',
-        nativeSymbol: 'BNB',
-        tokenSymbol: 'BEP',
-        tokenName: '$BEP (BSC)',
-        tokenUsdPrice: 1.120,
-        token24hChange: '+11.2%',
-        high24h: '$1.180',
-        low24h: '$0.995',
-        volume24h: '$342.9K',
-        tvl: '$2,150,000 USD',
-        fdv: '$11,200,000',
-        chartThemeColor: '#F3BA2F',
-        chartThemeRgb: '243, 186, 47',
-        contract: '0xeb94a7de26bc2d1522cea11985ea628a84d25fd1',
-        decimals: 18,
-        router: 'PancakeSwap V2 / V3',
-        routerShort: 'PancakeSwap V2/V3',
-        routerAddress: '0x10ED43C718714eb63d5aA57B78B54704E256024E',
-        explorer: 'https://bscscan.com/token/0xeb94a7de26bc2d1522cea11985ea628a84d25fd1',
-        rpcUrl: 'https://bsc-dataseed.binance.org',
-        rateTokenPerNative: 480,
-        usdRateNative: 590,
-        colorDot: 'bg-amber-500',
-        textColor: 'text-amber-700',
-        bgColor: 'bg-amber-500',
-        borderColor: 'border-amber-500',
-        borderSection: 'border-amber-200/70',
-        shadowColor: 'shadow-amber-500/30',
-        btnShadow: 'shadow-[0_10px_25px_-5px_rgba(243,186,47,0.4)]'
-      }
+    const CHAIN_STYLES = {
+      base: { chartThemeColor: '#0052FF', chartThemeRgb: '0, 82, 255', colorDot: 'bg-blue-600', textColor: 'text-blue-700', bgColor: 'bg-blue-600' },
+      polygon: { chartThemeColor: '#8247E5', chartThemeRgb: '130, 71, 229', colorDot: 'bg-purple-600', textColor: 'text-purple-700', bgColor: 'bg-purple-600' },
+      bsc: { chartThemeColor: '#F3BA2F', chartThemeRgb: '243, 186, 47', colorDot: 'bg-amber-500', textColor: 'text-amber-700', bgColor: 'bg-amber-500' },
+      optimism: { chartThemeColor: '#FF0420', chartThemeRgb: '255, 4, 32', colorDot: 'bg-rose-600', textColor: 'text-rose-700', bgColor: 'bg-rose-600' },
+      'arbitrum-one': { chartThemeColor: '#28A0F0', chartThemeRgb: '40, 160, 240', colorDot: 'bg-sky-600', textColor: 'text-sky-700', bgColor: 'bg-sky-600' },
+      'xrpl-evm': { chartThemeColor: '#64748B', chartThemeRgb: '100, 116, 139', colorDot: 'bg-slate-500', textColor: 'text-slate-700', bgColor: 'bg-slate-600' }
     };
+    const CHAINS = Object.fromEntries(Object.values(EegoTokenCatalog.CHAINS).map((chain) => {
+      const token = EegoTokenCatalog.TOKENS.find((item) => item.chainId === chain.id);
+      return [chain.key, {
+        ...chain,
+        ...CHAIN_STYLES[chain.key],
+        hexId: `0x${chain.id.toString(16)}`,
+        badge: `${chain.name} (${chain.id})`,
+        tokenSymbol: token?.symbol || '—',
+        tokenName: token?.name || 'Token inconnu',
+        decimals: token?.decimals ?? 18
+      }];
+    }));
 
     let currentChainKey = 'base';
     let userAccount = null;
-    let isSwapReversed = false;
-    let isApproved = false;
-    let currentSlippage = 0.005; // 0.5% default
+    let currentSlippageBps = 50;
+    let tokenCatalog = [...EegoTokenCatalog.TOKENS];
+    let tokenMetadataResults = new Map();
+    let contractVerificationResults = new Map();
+    let poolVerificationResults = new Map();
+    const readOnlyProviders = new Map();
+    let quoteClient = EegoSwapEngine.createQuoteClient();
+    let quoteRequestId = 0;
 
     // CHART STATE
     let dexChart = null;
@@ -750,78 +700,32 @@ Achetez directement des tokens par carte bancaire sécurisée via Reown AppKit G
       "function name() view returns (string)",
       "function symbol() view returns (string)",
       "function decimals() view returns (uint8)",
-      "function balanceOf(address) view returns (uint256)",
-      "function approve(address spender, uint256 amount) returns (bool)",
-      "function allowance(address owner, address spender) view returns (uint256)"
+      "function balanceOf(address) view returns (uint256)"
     ];
 
     window.addEventListener('DOMContentLoaded', () => {
       lucide.createIcons();
       initDexChart();
+      loadManualTokens();
+      initializeQuoteService();
+      renderChainSelector();
+      renderTokenSelectors();
+      renderTokenCatalog();
+      verifyCatalogMetadata();
       updateUIForCurrentChain();
       checkIfWalletAlreadyConnected();
       setupEthereumListeners();
     });
 
     // ================= DYNAMIC CHART LOGIC =================
-    function generateMockMarketData(chainKey, timeframe, mode) {
-      const c = CHAINS[chainKey];
-      const basePrice = c.tokenUsdPrice;
-      const points = timeframe === '15M' ? 16 : timeframe === '1H' ? 24 : timeframe === '4H' ? 28 : timeframe === '24H' ? 32 : timeframe === '1S' ? 30 : 36;
-      
-      const labels = [];
-      const prices = [];
-      const volumes = [];
-      const openPrices = [];
-      const highPrices = [];
-      const lowPrices = [];
-      const closePrices = [];
-
-      let runningPrice = basePrice * 0.93;
-      const now = new Date();
-
-      for (let i = 0; i < points; i++) {
-        const stepMinutes = timeframe === '15M' ? 1 : timeframe === '1H' ? 2.5 : timeframe === '4H' ? 10 : timeframe === '24H' ? 45 : timeframe === '1S' ? 360 : 1440;
-        const pointDate = new Date(now.getTime() - (points - 1 - i) * stepMinutes * 60000);
-        
-        let label = '';
-        if (timeframe === '15M' || timeframe === '1H' || timeframe === '4H') {
-          label = pointDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        } else if (timeframe === '24H') {
-          label = pointDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-        } else {
-          label = pointDate.toLocaleDateString([], { month: 'short', day: 'numeric' });
-        }
-        labels.push(label);
-
-        // Simulation de courbe avec marche aléatoire réaliste DEX
-        const delta = (Math.random() - 0.47) * (basePrice * 0.035);
-        const open = runningPrice;
-        runningPrice = Math.max(basePrice * 0.7, runningPrice + delta);
-        if (i === points - 1) runningPrice = basePrice; // Clôture sur le prix actuel
-
-        const high = Math.max(open, runningPrice) + Math.random() * (basePrice * 0.015);
-        const low = Math.min(open, runningPrice) - Math.random() * (basePrice * 0.015);
-        const close = runningPrice;
-
-        prices.push(parseFloat(close.toFixed(4)));
-        openPrices.push(parseFloat(open.toFixed(4)));
-        highPrices.push(parseFloat(high.toFixed(4)));
-        lowPrices.push(parseFloat(low.toFixed(4)));
-        closePrices.push(parseFloat(close.toFixed(4)));
-
-        // Volume bar
-        const vol = Math.floor((Math.random() * 8000 + 1200) * (basePrice > 0.5 ? 1 : 4));
-        volumes.push(vol);
-      }
-
-      return { labels, prices, volumes, openPrices, highPrices, lowPrices, closePrices };
+    function emptyMarketData() {
+      return { labels: [], prices: [], volumes: [] };
     }
 
     function initDexChart() {
       const ctx = document.getElementById('interactiveDEXChart').getContext('2d');
       const c = CHAINS[currentChainKey];
-      const data = generateMockMarketData(currentChainKey, currentChartTimeframe, currentChartType);
+      const data = emptyMarketData();
 
       // Gradients
       const lineGradient = ctx.createLinearGradient(0, 0, 0, 300);
@@ -917,7 +821,7 @@ Achetez directement des tokens par carte bancaire sécurisée via Reown AppKit G
               position: 'left',
               display: false,
               min: 0,
-              max: Math.max(...data.volumes) * 4.5,
+              max: 1,
               grid: { display: false }
             }
           }
@@ -928,7 +832,7 @@ Achetez directement des tokens par carte bancaire sécurisée via Reown AppKit G
     function updateChartData() {
       if (!dexChart) return;
       const c = CHAINS[currentChainKey];
-      const data = generateMockMarketData(currentChainKey, currentChartTimeframe, currentChartType);
+      const data = emptyMarketData();
       
       const ctx = document.getElementById('interactiveDEXChart').getContext('2d');
       const lineGradient = ctx.createLinearGradient(0, 0, 0, 300);
@@ -951,21 +855,21 @@ Achetez directement des tokens par carte bancaire sécurisée via Reown AppKit G
       dexChart.data.datasets[1].data = showVolume ? data.volumes : [];
       dexChart.data.datasets[1].backgroundColor = `rgba(${c.chartThemeRgb}, 0.22)`;
       dexChart.data.datasets[1].hoverBackgroundColor = `rgba(${c.chartThemeRgb}, 0.5)`;
-      dexChart.options.scales.yVolume.max = Math.max(...data.volumes) * 4.5;
+      dexChart.options.scales.yVolume.max = 1;
 
       dexChart.update();
 
       // Mettre à jour l'en-tête du graphique
       document.getElementById('chartPairTitle').innerText = `${c.tokenSymbol} / USD`;
       document.getElementById('chartChainBadge').innerText = c.name;
-      document.getElementById('chartChangeVal').innerText = c.token24hChange;
-      document.getElementById('chartCurrentPrice').innerText = `$${c.tokenUsdPrice.toFixed(4)}`;
-      document.getElementById('chartHighVal').innerText = c.high24h;
-      document.getElementById('chartLowVal').innerText = c.low24h;
-      document.getElementById('chartVolumeVal').innerText = c.volume24h;
-      document.getElementById('chartTvlVal').innerText = c.tvl;
-      document.getElementById('chartFdvVal').innerText = c.fdv;
-      document.getElementById('chartTokenDot').className = `w-2.5 h-2.5 rounded-full ${c.colorDot} pulse-live`;
+      document.getElementById('chartChangeVal').innerText = 'Pas de données validées';
+      document.getElementById('chartCurrentPrice').innerText = '—';
+      document.getElementById('chartHighVal').innerText = '—';
+      document.getElementById('chartLowVal').innerText = '—';
+      document.getElementById('chartVolumeVal').innerText = '—';
+      document.getElementById('chartTvlVal').innerText = 'Non vérifiée';
+      document.getElementById('chartFdvVal').innerText = 'Inconnue';
+      document.getElementById('chartLiveIndicator').innerText = 'Aucune source connectée';
     }
 
     function changeChartTimeframe(tf) {
@@ -1018,6 +922,7 @@ Achetez directement des tokens par carte bancaire sécurisée via Reown AppKit G
         });
         window.ethereum.on('chainChanged', (_chainId) => {
           refreshUserData();
+          calculateSwapEstimate();
         });
       }
     }
@@ -1032,13 +937,13 @@ Achetez directement des tokens par carte bancaire sécurisée via Reown AppKit G
       });
 
       if (valStr === '0.1%') {
-        currentSlippage = 0.001;
+        currentSlippageBps = 10;
         btn01.className = "px-2 py-0.5 rounded-full bg-blue-600 text-white font-bold shadow-xs transition-transform hover:scale-105";
       } else if (valStr === '0.5%') {
-        currentSlippage = 0.005;
+        currentSlippageBps = 50;
         btn05.className = "px-2 py-0.5 rounded-full bg-blue-600 text-white font-bold shadow-xs transition-transform hover:scale-105";
       } else {
-        currentSlippage = 0.010;
+        currentSlippageBps = 100;
         btn10.className = "px-2 py-0.5 rounded-full bg-blue-600 text-white font-bold shadow-xs transition-transform hover:scale-105";
       }
 
@@ -1046,37 +951,44 @@ Achetez directement des tokens par carte bancaire sécurisée via Reown AppKit G
       calculateSwapEstimate();
     }
 
+    function renderChainSelector() {
+      const container = document.getElementById('chainSelector');
+      container.replaceChildren();
+      for (const chain of Object.values(CHAINS)) {
+        const button = document.createElement('button');
+        const style = CHAIN_STYLES[chain.key] || CHAIN_STYLES['xrpl-evm'];
+        const active = chain.key === currentChainKey;
+        button.type = 'button';
+        button.className = active
+          ? `tap-effect flex flex-col items-center justify-center py-2.5 px-1.5 rounded-2xl border-2 ${style.bgColor} bg-opacity-10 ${style.textColor} shadow-sm transition-all`
+          : 'tap-effect flex flex-col items-center justify-center py-2.5 px-1.5 rounded-2xl border border-white/80 bg-white/50 text-slate-700 hover:border-slate-300 transition-all';
+        button.setAttribute('aria-label', `Sélectionner réseau ${chain.name}, chain ID ${chain.id}`);
+        button.setAttribute('aria-pressed', String(active));
+        button.addEventListener('click', () => switchActiveChain(chain.key));
+        const title = document.createElement('span');
+        title.className = 'text-xs font-bold';
+        title.textContent = chain.name;
+        const id = document.createElement('span');
+        id.className = 'text-[10px] text-slate-500 font-mono';
+        id.textContent = `Chain ID ${chain.id}`;
+        button.append(title, id);
+        container.append(button);
+      }
+    }
+
     async function switchActiveChain(chainKey) {
+      if (!CHAINS[chainKey]) {
+        showStatus("Réseau non pris en charge.", "error");
+        return;
+      }
       currentChainKey = chainKey;
-      isApproved = false;
       const c = CHAINS[chainKey];
-
-      const tabs = [
-        { key: 'base', border: 'border-blue-600', bg: 'bg-blue-50/70', text: 'text-blue-900', pill: 'bg-blue-600 text-white' },
-        { key: 'polygon', border: 'border-purple-600', bg: 'bg-purple-50/70', text: 'text-purple-900', pill: 'bg-purple-600 text-white' },
-        { key: 'bsc', border: 'border-amber-500', bg: 'bg-amber-50/70', text: 'text-amber-900', pill: 'bg-amber-500 text-white' }
-      ];
-
-      tabs.forEach(t => {
-        const btn = document.getElementById('btnChain' + t.key.charAt(0).toUpperCase() + t.key.slice(1));
-        const badgeSpan = btn.querySelector('span:last-child');
-        const dotSpan = btn.querySelector('.rounded-full:first-child');
-        
-        if (t.key === chainKey) {
-          btn.className = `tap-effect chain-tab flex flex-col items-center justify-center py-2.5 px-1.5 rounded-2xl border-2 ${t.border} ${t.bg} ${t.text} shadow-sm hover:scale-[1.02] active:scale-[0.97] transition-all backdrop-blur-sm`;
-          badgeSpan.className = `text-[9px] mt-1.5 px-2 py-0.5 rounded-md font-bold ${t.pill} transition-transform shadow-xs`;
-          if (dotSpan) dotSpan.classList.add('pulse-live');
-        } else {
-          btn.className = "tap-effect chain-tab flex flex-col items-center justify-center py-2.5 px-1.5 rounded-2xl border border-white/80 bg-white/50 text-slate-700 hover:border-slate-300 hover:scale-[1.02] active:scale-[0.97] transition-all backdrop-blur-sm";
-          badgeSpan.className = "text-[9px] mt-1.5 px-2 py-0.5 rounded-md bg-white/80 text-slate-600 font-bold transition-transform";
-          if (dotSpan) dotSpan.classList.remove('pulse-live');
-        }
-      });
-
-      // Mettre à jour le bouton actif de timeframe pour refléter la couleur du réseau
+      renderChainSelector();
       changeChartTimeframe(currentChartTimeframe);
+      renderTokenSelectors();
       updateUIForCurrentChain();
       updateChartData();
+      calculateSwapEstimate();
 
       if (window.ethereum && userAccount) {
         try {
@@ -1097,11 +1009,14 @@ Achetez directement des tokens par carte bancaire sécurisée via Reown AppKit G
                 }]
               });
             } catch (addError) {
-              console.warn("Could not add chain:", addError);
+              showStatus(`Impossible d'ajouter le réseau : ${addError.message || "erreur portefeuille"}`, "error");
             }
+          } else {
+            showStatus(`Impossible de changer de réseau : ${switchError.message || "requête refusée"}`, "error");
           }
         }
         await refreshUserData();
+        calculateSwapEstimate();
       }
     }
 
@@ -1115,106 +1030,79 @@ Achetez directement des tokens par carte bancaire sécurisée via Reown AppKit G
       void activeChainBadge.offsetWidth;
       activeChainBadge.classList.add('chain-badge-flash');
 
-      // Update Live Ticker
-      document.getElementById('liveTickerPair').innerText = `${c.tokenSymbol}/USD`;
-      document.getElementById('liveTickerPrice').innerText = `$${c.tokenUsdPrice.toFixed(4)}`;
-      document.getElementById('liveTickerChange').innerText = c.token24hChange;
+      const selectedToken = getSelectedToken('tokenFromSelect');
+      const token = selectedToken || tokenCatalog.find((item) => item.chainId === c.id);
+      document.getElementById('liveTickerPair').innerText = token ? `${token.symbol || "Token"}/USD` : 'Marché';
+      document.getElementById('liveTickerPrice').innerText = '—';
+      document.getElementById('liveTickerChange').innerText = 'Données non vérifiées';
 
       // Update Quick Stats
-      document.getElementById('statTokenName').innerHTML = `<span id="statTokenDot" class="w-2 h-2 rounded-full ${c.colorDot} pulse-live"></span> ${c.tokenName}`;
-      document.getElementById('statTokenStandard').innerText = `${c.decimals} Décimales • Standard`;
-      document.getElementById('swapRouterLabel').innerText = `Routeur : ${c.routerShort}`;
-      document.getElementById('swapRouterNameShort').innerText = c.routerShort;
-      document.getElementById('swapRouterDot').className = `w-2.5 h-2.5 rounded-full ${c.colorDot} pulse-live`;
-      
-      document.getElementById('contractSectionTitle').innerText = `Smart Contract $${c.tokenSymbol} (${c.name.split(' ')[0]})`;
-      document.getElementById('contractAddressDisplay').innerText = c.contract;
-      document.getElementById('explorerLink').href = c.explorer;
-      document.getElementById('detailSymbol').innerText = c.tokenSymbol;
-      document.getElementById('detailDecimals').innerText = c.decimals;
-      document.getElementById('swapGasEstimate').innerText = `~0.00001 ${c.nativeSymbol} (~$0.03)`;
-      document.getElementById('statGasFeeDisplay').innerText = `Gas : ~0.00001 ${c.nativeSymbol}`;
+      document.getElementById('statTokenName').textContent = token?.name || 'Aucun token sélectionné';
+      document.getElementById('statTokenStandard').innerText = token?.decimals == null
+        ? 'Décimales : à lire on-chain'
+        : `${token.decimals} décimales déclarées`;
+      document.getElementById('swapRouterLabel').innerText = quoteClient.configured
+        ? quoteClient.supportedChainIds.includes(c.id)
+          ? 'Cotation indicative en lecture seule — exécution désactivée'
+          : 'Cotation indisponible sur ce réseau'
+        : 'Cotation en lecture seule — service non configuré';
+      document.getElementById('swapRouterNameShort').innerText = 'Aucun routeur vérifié';
+      document.getElementById('swapRouterDot').className = `w-2.5 h-2.5 rounded-full ${c.colorDot}`;
+      document.getElementById('contractSectionTitle').innerText = token
+        ? `${token.name || token.symbol || 'Token'} — ${c.name} (${c.id})`
+        : `Catalogue de contrats — ${c.name}`;
+      document.getElementById('contractAddressDisplay').innerText = token?.address || 'Aucun token sur ce réseau';
+      document.getElementById('contractNetworkLabel').innerText = `Réseau ${c.name} — chain ID ${c.id}`;
+      document.getElementById('explorerLink').href = token
+        ? `${c.explorerUrl}/token/${token.address}`
+        : c.explorerUrl;
+      document.getElementById('detailSymbol').innerText = token?.symbol || '—';
+      document.getElementById('detailDecimals').innerText = token?.decimals ?? '—';
+      document.getElementById('detailSupply').innerText = 'Inconnue';
+      document.getElementById('swapGasEstimate').innerText = 'Non estimé';
+      document.getElementById('statGasFeeDisplay').innerText = 'Gas : non estimé';
+      document.getElementById('checkBalanceNetwork').innerText = `RPC ${c.name}`;
 
-      const swapBtn = document.getElementById('btnExecuteSwap');
-      if (currentChainKey === 'base') {
-        swapBtn.className = "tap-effect btn-shimmer w-full mt-4 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-all shadow-neo-btn active:scale-[0.99] flex items-center justify-center space-x-2 border border-blue-400/40";
-      } else if (currentChainKey === 'polygon') {
-        swapBtn.className = "tap-effect btn-shimmer w-full mt-4 py-3.5 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm transition-all shadow-[0_10px_25px_-5px_rgba(130,71,229,0.35)] active:scale-[0.99] flex items-center justify-center space-x-2 border border-purple-400/40";
-      } else {
-        swapBtn.className = "tap-effect btn-shimmer w-full mt-4 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm transition-all shadow-[0_10px_25px_-5px_rgba(243,186,47,0.35)] active:scale-[0.99] flex items-center justify-center space-x-2 border border-amber-300/40";
-      }
-
+      updateSwapButtonState();
       updateSwapBadgesAndLabels();
       calculateSwapEstimate();
-      calculateFiatEstimate();
     }
 
     function reverseSwapDirection() {
-      isSwapReversed = !isSwapReversed;
-      updateSwapBadgesAndLabels();
-      calculateSwapEstimate();
+      const from = document.getElementById('tokenFromSelect');
+      const to = document.getElementById('tokenToSelect');
+      const previous = from.value;
+      from.value = to.value;
+      to.value = previous;
+      onSwapTokenSelectionChanged();
     }
 
     function updateSwapBadgesAndLabels() {
-      const c = CHAINS[currentChainKey];
-      const fromBadge = document.getElementById('badgeFromSymbol');
-      const toBadge = document.getElementById('badgeToSymbol');
-      const badgeFromDot = document.getElementById('badgeFromDot');
-      const badgeToDot = document.getElementById('badgeToDot');
-      const labelFrom = document.getElementById('labelSwapFrom');
-      const labelTo = document.getElementById('labelSwapTo');
-      const fromBalSym = document.getElementById('swapFromBalanceSymbol');
-      const minRecSym = document.getElementById('minReceivedSymbol');
-
-      if (!isSwapReversed) {
-        fromBadge.innerText = c.tokenSymbol;
-        badgeFromDot.className = `w-2 h-2 rounded-full ${c.colorDot} pulse-live`;
-        toBadge.innerText = c.nativeSymbol;
-        badgeToDot.className = "w-2 h-2 rounded-full bg-slate-400";
-        labelFrom.innerText = `Vous donnez ($${c.tokenSymbol})`;
-        labelTo.innerText = `Vous recevez ($${c.nativeSymbol})`;
-        fromBalSym.innerText = c.tokenSymbol;
-        minRecSym.innerText = c.nativeSymbol;
-        document.getElementById('swapRateDisplay').innerText = `1 ${c.nativeSymbol} ≈ ${c.rateTokenPerNative} ${c.tokenSymbol}`;
-      } else {
-        fromBadge.innerText = c.nativeSymbol;
-        badgeFromDot.className = "w-2 h-2 rounded-full bg-slate-400";
-        toBadge.innerText = c.tokenSymbol;
-        badgeToDot.className = `w-2 h-2 rounded-full ${c.colorDot} pulse-live`;
-        labelFrom.innerText = `Vous donnez ($${c.nativeSymbol})`;
-        labelTo.innerText = `Vous recevez ($${c.tokenSymbol})`;
-        fromBalSym.innerText = c.nativeSymbol;
-        minRecSym.innerText = c.tokenSymbol;
-        document.getElementById('swapRateDisplay').innerText = `1 ${c.tokenSymbol} ≈ ${(1/c.rateTokenPerNative).toFixed(6)} ${c.nativeSymbol}`;
-      }
+      const from = getSelectedToken('tokenFromSelect');
+      const to = getSelectedToken('tokenToSelect');
+      document.getElementById('badgeFromSymbol').innerText = from?.symbol || '—';
+      document.getElementById('badgeToSymbol').innerText = to?.symbol || '—';
+      document.getElementById('labelSwapFrom').innerText = `Vous donnez (${from?.symbol || 'token'})`;
+      document.getElementById('labelSwapTo').innerText = `Vous recevez (${to?.symbol || 'token'})`;
+      document.getElementById('swapFromBalanceSymbol').innerText = from?.symbol || '—';
+      document.getElementById('minReceivedSymbol').innerText = to?.symbol || '—';
+      document.getElementById('badgeFromDot').className = `w-2 h-2 rounded-full ${CHAINS[currentChainKey].colorDot}`;
+      document.getElementById('badgeToDot').className = `w-2 h-2 rounded-full ${to ? CHAINS[currentChainKey].colorDot : 'bg-slate-400'}`;
+      document.getElementById('swapRateDisplay').innerText = 'Aucune route vérifiée';
       updateSwapButtonState();
     }
 
     function calculateSwapEstimate() {
-      const c = CHAINS[currentChainKey];
-      const inputVal = parseFloat(document.getElementById('inputSwapFrom').value) || 0;
-      let outputVal = 0;
-
-      if (!isSwapReversed) {
-        outputVal = inputVal > 0 ? (inputVal / c.rateTokenPerNative) : 0;
-        const usdVal = (outputVal * c.usdRateNative).toFixed(2);
-        document.getElementById('usdEstimateFrom').innerText = `≈ $${(inputVal * (c.usdRateNative / c.rateTokenPerNative)).toFixed(2)} USD`;
-        document.getElementById('usdEstimateTo').innerText = `≈ $${usdVal} USD`;
-      } else {
-        outputVal = inputVal > 0 ? (inputVal * c.rateTokenPerNative) : 0;
-        const usdVal = (inputVal * c.usdRateNative).toFixed(2);
-        document.getElementById('usdEstimateFrom').innerText = `≈ $${usdVal} USD`;
-        document.getElementById('usdEstimateTo').innerText = `≈ $${usdVal} USD`;
-      }
-
-      document.getElementById('inputSwapTo').value = outputVal > 0 ? outputVal.toFixed(4) : "0.0";
-      const minReceivedMultiplier = 1 - currentSlippage;
-      document.getElementById('minReceivedVal').innerText = (outputVal * minReceivedMultiplier).toFixed(4);
+      void requestSwapQuote();
     }
 
     function setMaxSwapAmount() {
-      const currentBal = parseFloat(document.getElementById('swapFromBalance').innerText) || 10;
-      document.getElementById('inputSwapFrom').value = currentBal > 0 ? currentBal : "10";
+      const currentBal = document.getElementById('swapFromBalance').innerText;
+      if (!/^(?:\d+)(?:\.\d+)?$/.test(currentBal) || Number(currentBal) <= 0) {
+        showStatus("Solde indisponible : aucun montant maximal vérifié.", "error");
+        return;
+      }
+      document.getElementById('inputSwapFrom').value = currentBal;
       calculateSwapEstimate();
     }
 
@@ -1225,8 +1113,8 @@ Achetez directement des tokens par carte bancaire sécurisée via Reown AppKit G
           if (accounts.length > 0) {
             handleAccountConnected(accounts[0]);
           }
-        } catch (e) {
-          console.error(e);
+        } catch (error) {
+          showStatus(`Connexion du portefeuille impossible : ${error.message || "erreur EIP-1193"}`, "error");
         }
       }
     }
@@ -1250,11 +1138,7 @@ Achetez directement des tokens par carte bancaire sécurisée via Reown AppKit G
       }
 
       if (!window.ethereum) {
-        // Fallback Reown / MetaMask DeepLink
-        const confirmRedirect = confirm(`MetaMask ou provider Web3 non détecté.\nVoulez-vous ouvrir l'AppKit Reown (Project: ${REOWN_PROJECT_ID}) ?`);
-        if (confirmRedirect) {
-          window.location.href = "https://metamask.app.link/dapp/" + window.location.host + window.location.pathname;
-        }
+        showStatus("Aucun portefeuille EVM détecté. MetaMask peut être installé pour la lecture de soldes; aucune signature ne sera demandée.", "error");
         return;
       }
 
@@ -1271,6 +1155,11 @@ Achetez directement des tokens par carte bancaire sécurisée via Reown AppKit G
     }
 
     function handleAccountConnected(account) {
+      if (!ethers.utils.isAddress(account)) {
+        disconnectWalletUI();
+        showStatus("Le portefeuille a fourni une adresse invalide.", "error");
+        return;
+      }
       userAccount = account;
       const shortAddr = account.slice(0, 6) + "..." + account.slice(-4);
       document.getElementById('connectIndicator').className = "relative inline-flex rounded-full h-2 w-2 bg-emerald-500";
@@ -1278,104 +1167,588 @@ Achetez directement des tokens par carte bancaire sécurisée via Reown AppKit G
       document.getElementById('connectWalletText').innerText = shortAddr;
       document.getElementById('bottomTabWallet').innerText = shortAddr;
       refreshUserData();
+      calculateSwapEstimate();
       updateSwapButtonState();
+    }
+
+    function initializeQuoteService() {
+      const endpoint = window.EEGO_SWAP_CONFIG?.quoteEndpoint;
+      quoteClient = EegoSwapEngine.createQuoteClient({
+        endpoint,
+        supportedChainIds: window.EEGO_SWAP_CONFIG?.quoteChainIds,
+      });
+      if (!quoteClient.configured) {
+        showStatus("Token reconnu — swap indisponible : service de cotation/proxy sécurisé non configuré.", "info");
+      }
+    }
+
+    function loadManualTokens() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("eego-swap-manual-tokens") || "[]");
+        if (!Array.isArray(saved)) throw new Error("Le catalogue local enregistré est invalide.");
+        for (const token of saved) {
+          tokenCatalog = EegoTokenCatalog.addManualToken(tokenCatalog, token);
+        }
+      } catch (error) {
+        showStatus(`Catalogue local non chargé : ${error.message}`, "error");
+      }
+    }
+
+    function getSelectedToken(selectId) {
+      const tokenId = document.getElementById(selectId)?.value;
+      return tokenCatalog.find((token) => token.id === tokenId) || null;
+    }
+
+    function getTokenMetadata(token) {
+      return tokenMetadataResults.get(token.id) || null;
+    }
+
+    function getReadOnlyProvider(chain) {
+      if (!readOnlyProviders.has(chain.id)) {
+        readOnlyProviders.set(chain.id, new ethers.providers.JsonRpcProvider(chain.rpcUrl));
+      }
+      return readOnlyProviders.get(chain.id);
+    }
+
+    function renderTokenSelectors() {
+      const tokens = tokenCatalog.filter((token) =>
+        token.selectable !== false && token.chainId === CHAINS[currentChainKey].id
+      );
+      for (const [selectId, emptyLabel] of [
+        ["tokenFromSelect", "Sélectionner un token vendu"],
+        ["tokenToSelect", "Sélectionner un token acheté"],
+      ]) {
+        const select = document.getElementById(selectId);
+        const previous = select.value;
+        select.replaceChildren(new Option(emptyLabel, ""));
+        for (const token of tokens) {
+          const option = new Option(
+            `${token.inventoryLabel || token.symbol || token.name || "Token sans métadonnées"} · ${chainName(token.chainId)} · ${token.address.slice(0, 6)}…${token.address.slice(-4)} · catalogue`,
+            token.id
+          );
+          select.add(option);
+        }
+        if (tokens.some((token) => token.id === previous)) select.value = previous;
+        else if (selectId === "tokenFromSelect" && tokens.length) select.value = tokens[0].id;
+      }
+      const manualChain = document.getElementById("manualTokenChain");
+      if (manualChain.options.length === 0) {
+        for (const chain of Object.values(EegoTokenCatalog.CHAINS)) {
+          manualChain.add(new Option(`${chain.name} (${chain.id})`, String(chain.id)));
+        }
+      }
+      manualChain.value = String(CHAINS[currentChainKey].id);
+      updateSwapBadgesAndLabels();
+    }
+
+    function renderTokenCatalog() {
+      const container = document.getElementById("tokenCatalogList");
+      container.replaceChildren();
+      document.getElementById("catalogCount").innerText = `${tokenCatalog.length} token${tokenCatalog.length === 1 ? "" : "s"}`;
+      for (const token of tokenCatalog) {
+        const chain = EegoTokenCatalog.CHAINS[token.chainId];
+        const metadata = getTokenMetadata(token);
+        const duplicateRecords = EegoTokenCatalog.CONTRACT_REGISTRY.filter((record) =>
+          record.id !== token.id &&
+          Number(record.chainId) === Number(token.chainId) &&
+          record.address.toLowerCase() === token.address.toLowerCase()
+        );
+        const card = document.createElement("article");
+        card.className = "rounded-xl border border-white/80 bg-white/50 p-2.5";
+        const heading = document.createElement("div");
+        heading.className = "flex items-center justify-between gap-2 text-xs font-bold text-slate-900";
+        const title = document.createElement("span");
+        title.textContent = `${token.inventoryLabel || token.name || token.symbol || "Token sans métadonnées"}${token.symbol ? ` (${token.symbol})` : ""}`;
+        const ownership = document.createElement("span");
+        ownership.className = "shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-[9px] text-slate-700";
+        ownership.textContent = token.category === "project" ? "Projet déclaré" : "Externe";
+        heading.append(title, ownership);
+
+        const address = document.createElement("p");
+        address.className = "mt-1 break-all font-mono text-[9px] text-slate-600";
+        address.textContent = `${chain?.name || "Réseau inconnu"} · chain ID ${token.chainId} · ${token.address}`;
+        const duplicateNotice = document.createElement("p");
+        duplicateNotice.className = "mt-1 text-[10px] font-medium text-rose-700";
+        if (duplicateRecords.length) {
+          duplicateNotice.textContent = `Même adresse que ${duplicateRecords.map((record) =>
+            record.inventoryLabel || record.name || record.id
+          ).join(", ")} dans l'inventaire.`;
+        }
+        const status = document.createElement("p");
+        status.className = "mt-1 text-[10px] font-medium text-slate-700";
+        if (!metadata) {
+          status.textContent = "Métadonnées on-chain non vérifiées.";
+        } else if (metadata.error) {
+          status.textContent = `Lecture on-chain indisponible : ${metadata.error}`;
+          status.className += " text-amber-700";
+        } else if (metadata.differences?.length) {
+          status.textContent = `Divergence catalogue/on-chain : ${metadata.differences.map((item) => `${item.field} (${item.catalog} / ${item.onChain})`).join(", ")}. Valeurs conservées sans correction.`;
+          status.className += " text-amber-700";
+        } else {
+          status.textContent = `Contrat présent; métadonnées concordantes (${metadata.metadata.symbol}, ${metadata.metadata.decimals} décimales). La sécurité du token n'est pas certifiée.`;
+          status.className += " text-emerald-700";
+        }
+        card.append(heading, address);
+        if (duplicateRecords.length) card.append(duplicateNotice);
+        card.append(status);
+        const quoteAvailability = document.createElement("p");
+        quoteAvailability.className = "mt-1 text-[10px] font-semibold text-amber-700";
+        if (quoteClient.configured && quoteClient.supportedChainIds.includes(token.chainId)) {
+          quoteAvailability.textContent = "Cotation non demandée — une route et un prix restent indisponibles jusqu'à une réponse fraîche du proxy.";
+        } else if (EegoSwapEngine.DEFAULT_QUOTE_CHAIN_IDS.includes(token.chainId)) {
+          quoteAvailability.textContent = "Cotation indisponible — source 0x compatible, proxy serveur ZEROX_API_KEY non configuré.";
+        } else {
+          quoteAvailability.textContent = "Cotation indisponible — aucune source fiable configurée pour ce réseau.";
+        }
+        card.append(quoteAvailability);
+
+        const poolStatus = document.createElement("p");
+        poolStatus.className = "mt-1 text-[10px] text-slate-700";
+        const poolCandidate = EegoTokenCatalog.POOL_CANDIDATES.find((candidate) =>
+          candidate.chainId === token.chainId &&
+          candidate.tokenAddress.toLowerCase() === token.address.toLowerCase()
+        );
+        const poolResult = poolVerificationResults.get(`${token.chainId}:${token.address.toLowerCase()}`);
+        if (!poolCandidate) {
+          poolStatus.textContent = "Pool et liquidité non vérifiés; cela ne prouve pas l'absence de pool.";
+        } else if (!poolResult) {
+          poolStatus.textContent = `Candidat ${poolCandidate.protocol} trouvé via ${poolCandidate.discoverySource}; vérification on-chain en cours.`;
+        } else if (poolResult.status === "liquid") {
+          const liquidityEvidence = poolCandidate.kind === "v2"
+            ? `réserves brutes ${poolResult.reserve0} / ${poolResult.reserve1}`
+            : `liquidité active L=${poolResult.activeLiquidity}; soldes pool bruts ${poolResult.balance0} / ${poolResult.balance1}`;
+          poolStatus.textContent =
+            `Pool ${poolResult.protocol} confirmé par sa factory; ${liquidityEvidence}. Route et liquidité exploitable non confirmées. Bloc ${poolResult.blockNumber} · ${new Date(poolResult.checkedAt).toLocaleString()}.`;
+        } else if (poolResult.status === "empty") {
+          poolStatus.textContent =
+            `Pool ${poolResult.protocol} existant mais sans liquidité active/réserves utilisables au bloc ${poolResult.blockNumber}. Vérifié ${new Date(poolResult.checkedAt).toLocaleString()}.`;
+        } else if (poolResult.status === "nonexistent") {
+          poolStatus.textContent =
+            `Aucun pool pour cette paire dans la factory ${poolResult.protocol} vérifiée (bloc ${poolResult.blockNumber}); autres DEX non exclus.`;
+        } else {
+          poolStatus.textContent =
+            `Pool ${poolCandidate.protocol} impossible à vérifier : ${poolResult.reason || "réponse RPC invalide"}.`;
+        }
+        poolStatus.className += poolResult?.status === "liquid"
+          ? " font-semibold text-emerald-700"
+          : " font-medium text-amber-700";
+        card.append(poolStatus);
+        if (poolResult?.poolAddress) {
+          const poolAddresses = document.createElement("p");
+          poolAddresses.className = "mt-1 break-all font-mono text-[9px] text-slate-500";
+          poolAddresses.textContent = `Pool ${poolResult.poolAddress} · factory ${poolResult.factory}`;
+          card.append(poolAddresses);
+        }
+        container.append(card);
+      }
+
+      const routerContainer = document.getElementById("routerReferenceList");
+      routerContainer.replaceChildren();
+      for (const reference of EegoTokenCatalog.CONTRACT_REFERENCES) {
+        const item = document.createElement("article");
+        item.className = "rounded-xl border border-white/80 bg-white/50 p-2";
+        const chain = reference.chainId == null
+          ? null
+          : EegoTokenCatalog.KNOWN_CHAINS[reference.chainId];
+        const title = document.createElement("p");
+        title.className = "font-bold text-slate-800";
+        title.textContent = `${reference.inventoryLabel || reference.name} · ${reference.kind}`;
+        const address = document.createElement("p");
+        address.className = "mt-0.5 break-all";
+        address.textContent = `${chain ? `${chain.name} (${reference.chainId})` : "Réseau non spécifié"} · ${reference.address}`;
+        const origin = document.createElement("p");
+        origin.className = "mt-0.5 text-slate-500";
+        const deploymentOrigin = reference.deploymentPlatform === "thirdweb-reported"
+          ? "Thirdweb déclaré (non vérifié)"
+          : reference.deploymentPlatform || "inconnue";
+        origin.textContent = `Origine de déploiement: ${deploymentOrigin} · Source: ${reference.source}`;
+        const status = document.createElement("p");
+        status.className = "mt-0.5 text-amber-700";
+        const verification = contractVerificationResults.get(reference.id);
+        const metadata = getTokenMetadata(reference);
+        const duplicateRecords = EegoTokenCatalog.CONTRACT_REGISTRY.filter((record) =>
+          record.id !== reference.id &&
+          Number(record.chainId) === Number(reference.chainId) &&
+          record.address.toLowerCase() === reference.address.toLowerCase()
+        );
+        if (reference.kind === "erc20-token") {
+          const onChain = document.createElement("p");
+          onChain.className = "mt-0.5";
+          onChain.textContent = `Métadonnées on-chain cataloguées: nom « ${reference.name ?? "inconnu"} » · symbole « ${reference.symbol || "vide"} » · ${reference.decimals ?? "?"} décimales`;
+          item.append(title, address, onChain, origin, status);
+        }
+        const duplicateNotice = duplicateRecords.length
+          ? `Doublon d'adresse avec ${duplicateRecords.map((record) =>
+            record.inventoryLabel || record.name || record.id
+          ).join(", ")}. Ce n'est pas un contrat distinct. `
+          : "";
+        if (reference.kind === "pool-candidate") {
+          status.textContent = verification?.bytecodeBytes
+            ? `Code présent (${verification.bytecodeBytes} octets); identité du pool, paire et réserves non vérifiées.`
+            : verification?.error || "Candidat historique : existence du pool et réserves non vérifiées.";
+        } else if (reference.kind === "erc20-token" && metadata?.metadata) {
+          status.textContent = metadata.differences?.length
+            ? `Divergences de métadonnées: ${metadata.differences.map((entry) => `${entry.field} (${entry.catalog} / ${entry.onChain})`).join(", ")}. Non sélectionnable.`
+            : `Code et métadonnées ERC-20 lisibles (${metadata.metadata.symbol}, ${metadata.metadata.decimals} décimales); origine et propriété non vérifiées. Non sélectionnable.`;
+        } else if (reference.kind === "erc20-token" && metadata?.error) {
+          status.textContent = `Métadonnées ERC-20 non vérifiées: ${metadata.error}`;
+        } else if (verification?.bytecodeBytes) {
+          status.textContent = `Code présent (${verification.bytecodeBytes} octets); rôle DEX et origine Thirdweb non vérifiés. Inutilisé.`;
+        } else {
+          status.textContent = verification?.error ||
+            "Référence historique non vérifiée; aucune utilisation ou liquidité n'est présumée.";
+        }
+        status.textContent = `${duplicateNotice}${status.textContent}`;
+        if (duplicateRecords.length) status.className += " text-rose-700";
+        if (reference.kind !== "erc20-token") item.append(title, address, origin, status);
+        routerContainer.append(item);
+      }
+    }
+
+    async function verifyCatalogMetadata() {
+      const tokenChecks = tokenCatalog.map(async (token) => {
+        const chain = EegoTokenCatalog.CHAINS[token.chainId];
+        if (!chain) {
+          tokenMetadataResults.set(token.id, { error: "Réseau non pris en charge." });
+          return;
+        }
+        try {
+          const provider = getReadOnlyProvider(chain);
+          const result = await EegoTokenCatalog.readOnChainMetadata(token, provider, ethers.Contract);
+          contractVerificationResults.set(token.id, result.code);
+          tokenMetadataResults.set(token.id, { metadata: result.metadata, differences: result.differences });
+        } catch (error) {
+          const message = error.message || "Erreur RPC inconnue.";
+          tokenMetadataResults.set(token.id, { error: message });
+          contractVerificationResults.set(token.id, { error: message });
+        }
+      });
+      const referenceChecks = EegoTokenCatalog.CONTRACT_REFERENCES.map(async (reference) => {
+        if (reference.chainId == null) {
+          contractVerificationResults.set(reference.id, {
+            error: "Réseau absent de la configuration historique; lecture ignorée.",
+          });
+          return;
+        }
+        const chain = EegoTokenCatalog.KNOWN_CHAINS[reference.chainId];
+        if (!chain) {
+          contractVerificationResults.set(reference.id, {
+            error: "Réseau connu mais RPC de lecture non configuré.",
+          });
+          return;
+        }
+        const provider = getReadOnlyProvider(chain);
+        try {
+          if (reference.kind === "erc20-token") {
+            const result = await EegoTokenCatalog.readOnChainMetadata(reference, provider, ethers.Contract);
+            contractVerificationResults.set(reference.id, result.code);
+            tokenMetadataResults.set(reference.id, {
+              metadata: result.metadata,
+              differences: result.differences,
+            });
+          } else {
+            const code = await EegoTokenCatalog.readContractCode(reference, provider);
+            contractVerificationResults.set(reference.id, code);
+          }
+        } catch (error) {
+          const message = error.message || "Erreur RPC inconnue.";
+          contractVerificationResults.set(reference.id, { error: message });
+          if (reference.kind === "erc20-token") {
+            tokenMetadataResults.set(reference.id, { error: message });
+          }
+        }
+      });
+      await Promise.all([...tokenChecks, ...referenceChecks]);
+      renderTokenCatalog();
+      void verifyCatalogPools();
+      await refreshUserData();
+      calculateSwapEstimate();
+    }
+
+    async function verifyCatalogPools() {
+      await Promise.all(EegoTokenCatalog.POOL_CANDIDATES.map(async (candidate) => {
+        const chain = EegoTokenCatalog.CHAINS[candidate.chainId];
+        const provider = chain && getReadOnlyProvider(chain);
+        const options = {
+          provider,
+          ContractClass: ethers.Contract,
+          factory: candidate.factory,
+          tokenA: candidate.tokenA,
+          tokenB: candidate.tokenB,
+          chainId: candidate.chainId,
+          protocol: candidate.protocol,
+          expectedPoolAddress: candidate.poolAddress,
+        };
+        const result = candidate.kind === "v3"
+          ? await EegoSwapEngine.inspectV3Pool({
+            ...options,
+            poolAddress: candidate.poolAddress,
+            fee: candidate.fee,
+          })
+          : await EegoSwapEngine.inspectV2Pool({
+            ...options,
+            feeBps: candidate.feeBps,
+          });
+        poolVerificationResults.set(
+          `${candidate.chainId}:${candidate.tokenAddress.toLowerCase()}`,
+          result
+        );
+      }));
+      renderTokenCatalog();
+    }
+
+    function onSwapTokenSelectionChanged() {
+      updateSwapBadgesAndLabels();
+      updateUIForCurrentChain();
+      refreshUserData();
+    }
+
+    function addManualTokenFromForm(event) {
+      event.preventDefault();
+      try {
+        const token = {
+          chainId: document.getElementById("manualTokenChain").value,
+          address: document.getElementById("manualTokenAddress").value.trim(),
+          name: document.getElementById("manualTokenName").value,
+          symbol: document.getElementById("manualTokenSymbol").value,
+          decimals: document.getElementById("manualTokenDecimals").value,
+        };
+        const updated = EegoTokenCatalog.addManualToken(tokenCatalog, token);
+        const addedToken = updated[updated.length - 1];
+        const saved = updated.filter((item) => item.source === "manual").map((item) => ({
+          chainId: item.chainId,
+          address: item.address,
+          name: item.name,
+          symbol: item.symbol,
+          decimals: item.decimals,
+        }));
+        localStorage.setItem("eego-swap-manual-tokens", JSON.stringify(saved));
+        tokenCatalog = updated;
+        tokenMetadataResults.delete(addedToken.id);
+        renderTokenSelectors();
+        if (addedToken.chainId === CHAINS[currentChainKey].id) {
+          document.getElementById("tokenFromSelect").value = addedToken.id;
+          updateUIForCurrentChain();
+        }
+        renderTokenCatalog();
+        document.getElementById("manualTokenForm").reset();
+        verifyCatalogMetadata();
+        showStatus("Token ajouté comme référence non vérifiée. Aucune liquidité ou route n'est présumée.", "info");
+      } catch (error) {
+        showStatus(`Impossible d'ajouter le token : ${error.message}`, "error");
+      }
+    }
+
+    function quoteHops(fills, fromToken, toToken) {
+      const target = toToken.toLowerCase();
+      const visited = new Map([[fromToken.toLowerCase(), 0]]);
+      for (let pass = 0; pass <= fills.length; pass += 1) {
+        for (const fill of fills) {
+          const from = fill.from.toLowerCase();
+          const to = fill.to.toLowerCase();
+          if (visited.has(from) && !visited.has(to)) visited.set(to, visited.get(from) + 1);
+        }
+      }
+      return visited.get(target) || 0;
+    }
+
+    function chainName(chainId) {
+      return EegoTokenCatalog.KNOWN_CHAINS[chainId]?.name || `Réseau ${chainId}`;
+    }
+
+    function shortTokenName(address, chainId) {
+      const token = tokenCatalog.find((item) =>
+        item.chainId === chainId && item.address.toLowerCase() === address.toLowerCase()
+      );
+      return token?.symbol || `${address.slice(0, 6)}…${address.slice(-4)}`;
+    }
+
+    function resetQuoteDisplay() {
+      document.getElementById("inputSwapTo").value = "";
+      document.getElementById("minReceivedVal").innerText = "—";
+      document.getElementById("usdEstimateFrom").innerText = "Valeur USD indisponible";
+      document.getElementById("usdEstimateTo").innerText = "Valeur USD indisponible";
+      document.getElementById("swapRateDisplay").innerText = "Aucune route vérifiée";
+      document.getElementById("estimatedPriceDisplay").innerText = "Indisponible";
+      document.getElementById("quoteSourceTimeDisplay").innerText = "Indisponible";
+      document.getElementById("liquidityStatusDisplay").innerText = "Non vérifiée";
+      document.getElementById("priceImpactDisplay").innerText = "Inconnu";
+      document.getElementById("swapGasEstimate").innerText = "Non estimé";
+      document.getElementById("statGasFeeDisplay").innerText = "Gas : non estimé";
+      document.getElementById("swapRouterNameShort").innerText = "Aucun routeur vérifié";
+      document.getElementById("swapFeeDisplay").innerText = "Non disponibles";
+      const chainId = CHAINS[currentChainKey].id;
+      document.getElementById("swapRouterLabel").innerText = !quoteClient.configured
+        ? "Cotation en lecture seule — service non configuré"
+        : quoteClient.supportedChainIds.includes(chainId)
+          ? "Cotation indicative en lecture seule — exécution désactivée"
+          : "Cotation indisponible sur ce réseau";
+    }
+
+    async function requestSwapQuote() {
+      const requestId = ++quoteRequestId;
+      resetQuoteDisplay();
+      const from = getSelectedToken("tokenFromSelect");
+      const to = getSelectedToken("tokenToSelect");
+      const input = document.getElementById("inputSwapFrom").value;
+      if (!from || !to || from.id === to.id) {
+        showStatus("Token reconnu — swap indisponible : sélectionnez deux contrats distincts du même réseau.", "info");
+        return;
+      }
+      if (from.chainId !== to.chainId || from.chainId !== CHAINS[currentChainKey].id) {
+        showStatus("Réseau des tokens incorrect; aucune cotation demandée.", "error");
+        return;
+      }
+      if (!quoteClient.configured) {
+        showStatus("Cotation indisponible : aucun proxy sécurisé n'est configuré.", "info");
+        return;
+      }
+      if (!quoteClient.supportedChainIds.includes(from.chainId)) {
+        showStatus(`Cotation indisponible : la source configurée ne prend pas en charge ${chainName(from.chainId)} (${from.chainId}).`, "info");
+        return;
+      }
+      const fromMetadata = getTokenMetadata(from);
+      const toMetadata = getTokenMetadata(to);
+      if (!fromMetadata?.metadata || !toMetadata?.metadata ||
+          fromMetadata.error || toMetadata.error) {
+        showStatus("Cotation bloquée : métadonnées on-chain indisponibles.", "error");
+        return;
+      }
+      if (!input) {
+        showStatus("Saisissez un montant pour demander une cotation.", "info");
+        return;
+      }
+
+      try {
+        const sellAmount = EegoSwapEngine.parseUnits(input, fromMetadata.metadata.decimals).toString();
+        if (userAccount) {
+          const provider = new ethers.providers.Web3Provider(window.ethereum);
+          const network = await provider.getNetwork();
+          if (Number(network.chainId) !== from.chainId) {
+            throw new Error(`Le portefeuille est sur le réseau ${network.chainId}, attendu ${from.chainId}.`);
+          }
+        }
+        const quote = await quoteClient.getQuote({
+          chainId: from.chainId,
+          sellToken: from.address,
+          buyToken: to.address,
+          sellAmount,
+          slippageBps: currentSlippageBps,
+          ...(userAccount ? { taker: userAccount } : {}),
+        });
+        if (requestId !== quoteRequestId) return;
+        EegoSwapEngine.validateQuote(quote, {
+          chainId: from.chainId,
+          sellToken: from.address,
+          buyToken: to.address,
+          sellAmount,
+          slippageBps: currentSlippageBps,
+          maxQuoteAgeMs: window.EEGO_SWAP_CONFIG?.quoteMaxAgeMs,
+        });
+
+        const estimatedPrice = EegoSwapEngine.calculateUnitPrice(
+          quote.sellAmount,
+          quote.buyAmount,
+          fromMetadata.metadata.decimals,
+          toMetadata.metadata.decimals
+        );
+        document.getElementById("inputSwapTo").value =
+          ethers.utils.formatUnits(quote.buyAmount, toMetadata.metadata.decimals);
+        document.getElementById("minReceivedVal").innerText =
+          ethers.utils.formatUnits(quote.minBuyAmount, toMetadata.metadata.decimals);
+        document.getElementById("minReceivedSymbol").innerText = to.symbol || toMetadata.metadata.symbol;
+        const hops = quoteHops(quote.route.fills, from.address, to.address);
+        const intermediates = [...new Set(quote.route.fills.flatMap((fill) => [fill.from, fill.to]))]
+          .filter((address) =>
+            address.toLowerCase() !== from.address.toLowerCase() &&
+            address.toLowerCase() !== to.address.toLowerCase()
+          );
+        const routeKind = hops === 1 ? "Directe" : `Indirecte · ${hops || "?"} hops`;
+        const via = intermediates.length
+          ? ` via ${intermediates.map((address) => shortTokenName(address, from.chainId)).join(", ")}`
+          : "";
+        document.getElementById("swapRateDisplay").innerText =
+          `${routeKind}${via} · ${[...new Set(quote.route.fills.map((fill) => fill.source))].join(", ")}`;
+        document.getElementById("estimatedPriceDisplay").innerText =
+          `1 ${from.symbol || fromMetadata.metadata.symbol} ≈ ${estimatedPrice} ${to.symbol || toMetadata.metadata.symbol}`;
+        document.getElementById("quoteSourceTimeDisplay").innerText =
+          `${quote.source} · ${new Date(quote.quotedAt).toLocaleString()}`;
+        document.getElementById("liquidityStatusDisplay").innerText =
+          "Route cotée; réserves non vérifiées indépendamment";
+        document.getElementById("liquidityStatusDisplay").className = "font-bold text-amber-700";
+        document.getElementById("swapRouterNameShort").innerText =
+          [...new Set(quote.route.fills.map((fill) => fill.source))].join(", ");
+        document.getElementById("swapRouterLabel").innerText =
+          `Cotation indicative — ${quote.source} · swap désactivé`;
+        document.getElementById("priceImpactDisplay").innerText =
+          typeof quote.estimatedPriceImpact === "number" && Number.isFinite(quote.estimatedPriceImpact)
+            ? `${(quote.estimatedPriceImpact * 100).toFixed(2)}%`
+            : "Non fourni par l'API";
+
+        const zeroExFee = quote.fees?.zeroExFee;
+        const feeToken = [from, to].find((item) => item.address.toLowerCase() === zeroExFee?.token?.toLowerCase());
+        const feeMetadata = feeToken && getTokenMetadata(feeToken)?.metadata;
+        if (zeroExFee?.amount && feeMetadata && feeToken) {
+          document.getElementById("swapFeeDisplay").innerText =
+            `${ethers.utils.formatUnits(zeroExFee.amount, feeMetadata.decimals)} ${feeToken.symbol || feeMetadata.symbol} (0x)`;
+        } else {
+          document.getElementById("swapFeeDisplay").innerText = "Frais DEX non détaillés";
+        }
+        if (/^\d+$/.test(String(quote.gas)) && /^\d+$/.test(String(quote.gasPrice))) {
+          const gasCost = ethers.BigNumber.from(quote.gas).mul(quote.gasPrice);
+          const nativeSymbol = CHAINS[currentChainKey].nativeSymbol;
+          const gasText = `${ethers.utils.formatEther(gasCost)} ${nativeSymbol} (estimation API)`;
+          document.getElementById("swapGasEstimate").innerText = gasText;
+          document.getElementById("statGasFeeDisplay").innerText = gasText;
+        }
+        showStatus("Cotation indicative reçue. Réserves/profondeur non vérifiées par l'application; exécution désactivée.", "info");
+      } catch (error) {
+        if (requestId !== quoteRequestId) return;
+        showStatus(`Cotation indisponible : ${error.message || "erreur réseau/RPC"}`, "error");
+      }
     }
 
     async function refreshUserData() {
       if (!userAccount || !window.ethereum) return;
-      const c = CHAINS[currentChainKey];
+      const token = getSelectedToken("tokenFromSelect");
+      if (!token) return;
       try {
         const provider = new ethers.providers.Web3Provider(window.ethereum);
-        if (!isSwapReversed) {
-          const tokenContract = new ethers.Contract(c.contract, ERC20_ABI, provider);
-          const bal = await tokenContract.balanceOf(userAccount);
-          const formatted = parseFloat(ethers.utils.formatUnits(bal, c.decimals)).toFixed(2);
-          document.getElementById('statUserBalance').innerText = `${formatted} ${c.tokenSymbol}`;
-          document.getElementById('swapFromBalance').innerText = formatted;
-        } else {
-          const bal = await provider.getBalance(userAccount);
-          const formatted = parseFloat(ethers.utils.formatEther(bal)).toFixed(4);
-          document.getElementById('statUserBalance').innerText = `${formatted} ${c.nativeSymbol}`;
-          document.getElementById('swapFromBalance').innerText = formatted;
+        const network = await provider.getNetwork();
+        if (Number(network.chainId) !== token.chainId) {
+          throw new Error(`Réseau du portefeuille incorrect (${network.chainId}, attendu ${token.chainId}).`);
         }
-      } catch (e) {
-        console.warn("Read balance error:", e);
+        const metadata = getTokenMetadata(token);
+        if (!metadata?.metadata || metadata.error || metadata.differences?.length) {
+          throw new Error("Métadonnées du token non vérifiées.");
+        }
+        const tokenContract = new ethers.Contract(token.address, ERC20_ABI, provider);
+        const balance = await tokenContract.balanceOf(userAccount);
+        const formatted = ethers.utils.formatUnits(balance, metadata.metadata.decimals);
+        document.getElementById('statUserBalance').innerText = `${formatted} ${token.symbol || metadata.metadata.symbol}`;
+        document.getElementById('swapFromBalance').innerText = formatted;
+      } catch (error) {
+        document.getElementById('statUserBalance').innerText = "Indisponible";
+        document.getElementById('swapFromBalance').innerText = "0.00";
+        showStatus(`Lecture du solde impossible : ${error.message || "erreur RPC"}`, "error");
       }
     }
 
     function updateSwapButtonState() {
       const btn = document.getElementById('btnExecuteSwap');
       const text = document.getElementById('btnSwapText');
-
-      if (!userAccount) {
-        text.innerText = "Connecter le portefeuille";
-        btn.onclick = toggleConnectWallet;
-        return;
-      }
-
+      btn.disabled = true;
+      btn.setAttribute("aria-disabled", "true");
+      btn.classList.add("cursor-not-allowed", "opacity-60");
       btn.onclick = handleSwapAction;
-      const c = CHAINS[currentChainKey];
-
-      if (!isSwapReversed && !isApproved) {
-        text.innerText = `1. Approuver $${c.tokenSymbol} dans MetaMask`;
-      } else {
-        text.innerText = `2. Confirmer le Swap ($${!isSwapReversed ? c.tokenSymbol : c.nativeSymbol} ➔ $${!isSwapReversed ? c.nativeSymbol : c.tokenSymbol})`;
-      }
+      text.innerText = "Swap désactivé — exécution non validée";
     }
 
     async function handleSwapAction() {
-      if (!userAccount) {
-        await toggleConnectWallet();
-        return;
-      }
-
-      const c = CHAINS[currentChainKey];
-      const fromAmount = document.getElementById('inputSwapFrom').value;
-      if (!fromAmount || parseFloat(fromAmount) <= 0) {
-        showStatus("Veuillez renseigner un montant valide.", "error");
-        return;
-      }
-
-      const provider = new ethers.providers.Web3Provider(window.ethereum);
-      const signer = provider.getSigner();
-
-      if (!isSwapReversed && !isApproved) {
-        try {
-          showStatus("Demande d'approbation MetaMask envoyée... (Veuillez valider)", "info");
-          const tokenContract = new ethers.Contract(c.contract, ERC20_ABI, signer);
-          const amountWei = ethers.utils.parseUnits(fromAmount, c.decimals);
-          
-          const tx = await tokenContract.approve(c.routerAddress, amountWei, {
-            gasLimit: 120000
-          });
-          showStatus("Validation approbation en cours...", "info");
-          await tx.wait(1);
-          isApproved = true;
-          updateSwapButtonState();
-          showStatus("Approbation réussie ! Cliquez à nouveau pour finaliser le Swap.", "success");
-          return;
-        } catch (err) {
-          console.error(err);
-          showStatus("Échec approbation : " + (err.reason || err.message || "Annulée"), "error");
-          return;
-        }
-      }
-
       try {
-        showStatus("Envoi de la transaction de Swap à MetaMask...", "info");
-        const tx = await signer.sendTransaction({
-          to: c.routerAddress,
-          value: isSwapReversed ? ethers.utils.parseEther((parseFloat(fromAmount) || 0.001).toString()) : ethers.utils.parseEther("0"),
-          gasLimit: 380000
-        });
-
-        showStatus("Transaction envoyée ! Hash : " + tx.hash.slice(0, 10) + "...", "success");
-        await tx.wait(1);
-        showStatus("Swap confirmé avec succès sur " + c.name + " !", "success");
-        await refreshUserData();
-      } catch (err) {
-        console.error(err);
-        showStatus("Erreur Swap : " + (err.reason || err.message || "Annulé par l'utilisateur"), "error");
+        EegoSwapEngine.validateTransactionPayload();
+      } catch (error) {
+        showStatus(error.message, "error");
       }
     }
 
@@ -1384,22 +1757,31 @@ Achetez directement des tokens par carte bancaire sécurisée via Reown AppKit G
         alert("MetaMask n'est pas détecté.");
         return;
       }
-      const c = CHAINS[currentChainKey];
+      const token = getSelectedToken("tokenFromSelect");
+      const result = token && getTokenMetadata(token);
+      if (!token || !result?.metadata || result.error || result.differences?.length) {
+        showStatus("Import bloqué : adresse et métadonnées on-chain doivent d'abord être vérifiées.", "error");
+        return;
+      }
       try {
+        const walletProvider = new ethers.providers.Web3Provider(window.ethereum);
+        const network = await walletProvider.getNetwork();
+        if (Number(network.chainId) !== token.chainId) {
+          throw new Error(`Réseau portefeuille incorrect (${network.chainId}, attendu ${token.chainId}).`);
+        }
         const wasAdded = await window.ethereum.request({
           method: 'wallet_watchAsset',
           params: {
             type: 'ERC20',
             options: {
-              address: c.contract,
-              symbol: c.tokenSymbol,
-              decimals: c.decimals,
-              image: 'https://raw.githubusercontent.com/trustwallet/assets/master/blockchains/ethereum/info/logo.png',
+              address: token.address,
+              symbol: result.metadata.symbol,
+              decimals: result.metadata.decimals,
             },
           },
         });
         if (wasAdded) {
-          showStatus(`Jeton $${c.tokenSymbol} importé dans MetaMask !`, "success");
+          showStatus(`Jeton ${result.metadata.symbol} importé dans MetaMask.`, "success");
         }
       } catch (error) {
         console.error(error);
@@ -1408,10 +1790,12 @@ Achetez directement des tokens par carte bancaire sécurisée via Reown AppKit G
     }
 
     function copyContractAddress() {
-      const c = CHAINS[currentChainKey];
-      navigator.clipboard.writeText(c.contract).then(() => {
-        showStatus("Adresse copiée dans le presse-papiers !", "success");
-      });
+      const token = getSelectedToken("tokenFromSelect");
+      if (!token) return showStatus("Aucun token sélectionné.", "error");
+      navigator.clipboard.writeText(token.address).then(
+        () => showStatus("Adresse copiée dans le presse-papiers !", "success"),
+        (error) => showStatus(`Copie impossible : ${error.message}`, "error")
+      );
     }
 
     async function checkAddressBalanceRpc() {
@@ -1426,34 +1810,37 @@ Achetez directement des tokens par carte bancaire sécurisée via Reown AppKit G
       }
 
       const c = CHAINS[currentChainKey];
+      const token = getSelectedToken("tokenFromSelect");
+      const metadata = token && getTokenMetadata(token);
+      if (!token || !metadata?.metadata || metadata.error || metadata.differences?.length) {
+        resEl.innerText = "Lecture bloquée : contrat ou métadonnées non vérifiés.";
+        resEl.className = "text-[11px] font-mono text-amber-600 mt-2 font-bold";
+        return;
+      }
       resEl.innerText = "Interrogation RPC " + c.name + "...";
       resEl.className = "text-[11px] font-mono text-slate-500 mt-2";
 
       try {
         const rpcProvider = new ethers.providers.JsonRpcProvider(c.rpcUrl);
-        const tokenContract = new ethers.Contract(c.contract, ERC20_ABI, rpcProvider);
+        const network = await rpcProvider.getNetwork();
+        if (Number(network.chainId) !== c.id) throw new Error(`Chain ID RPC incorrect (${network.chainId}).`);
+        const tokenContract = new ethers.Contract(token.address, ERC20_ABI, rpcProvider);
         const bal = await tokenContract.balanceOf(addr);
-        const formatted = parseFloat(ethers.utils.formatUnits(bal, c.decimals)).toLocaleString();
-        resEl.innerText = `Solde : ${formatted} $${c.tokenSymbol}`;
+        const formatted = ethers.utils.formatUnits(bal, metadata.metadata.decimals);
+        resEl.innerText = `Solde : ${formatted} ${token.symbol || metadata.metadata.symbol}`;
         resEl.className = "text-[11px] font-mono text-emerald-600 mt-2 font-bold";
       } catch (err) {
-        resEl.innerText = "Erreur lecture RPC : contrat non déployé ou RPC occupé.";
+        resEl.innerText = `Erreur lecture RPC : ${err.message || "réseau indisponible"}`;
         resEl.className = "text-[11px] font-mono text-amber-600 mt-2 font-bold";
       }
     }
 
     function calculateFiatEstimate() {
-      const euros = parseFloat(document.getElementById('fiatAmountInput').value) || 0;
-      const c = CHAINS[currentChainKey];
-      let estimate = 0;
-      if (c.nativeSymbol === 'ETH') estimate = euros / 3140;
-      else if (c.nativeSymbol === 'POL') estimate = euros / 0.45;
-      else if (c.nativeSymbol === 'BNB') estimate = euros / 590;
-      document.getElementById('fiatCryptoEstimate').innerText = `≈ ${estimate.toFixed(4)} ${c.nativeSymbol}`;
+      document.getElementById('fiatCryptoEstimate').innerText = 'Indisponible — fournisseur non configuré';
     }
 
     function triggerOnRampModal() {
-      alert(`Redirection vers la passerelle sécurisée Reown AppKit On-Ramp\n(Project ID: ${REOWN_PROJECT_ID})\nSupport Apple Pay, Carte Bancaire & SEPA.`);
+      showStatus("On-Ramp indisponible : aucun fournisseur fiat n'est intégré.", "info");
     }
 
     function showStatus(msg, type) {
