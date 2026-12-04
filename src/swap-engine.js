@@ -41,10 +41,11 @@
     )) {
       throw new Error("Une réponse de transaction a été refusée; seul un prix indicatif est accepté.");
     }
-    if (!quote || !EVM_CHAIN_IDS.includes(Number(expected.chainId)) ||
+    if (!quote || quote.status !== "indicative" || quote.quoteType !== "indicative" ||
+        !EVM_CHAIN_IDS.includes(Number(expected.chainId)) ||
         !isAddress(expected.sellToken) || !isAddress(expected.buyToken) ||
         Number(quote.chainId) !== Number(expected.chainId)) {
-      throw new Error("Réseau de cotation incorrect.");
+      throw new Error("Statut indicatif ou réseau de cotation incorrect.");
     }
     if (typeof quote.source !== "string" || quote.source.trim() === "") {
       throw new Error("Source de cotation absente.");
@@ -626,8 +627,9 @@
         if (request.taker && !isAddress(request.taker)) throw new Error("Adresse portefeuille invalide.");
 
         const url = new URL(endpoint, globalThis.location?.origin || "http://localhost");
-        if (globalThis.location && url.origin !== globalThis.location.origin) {
-          throw new Error("Le proxy de cotation doit être de même origine.");
+        if (url.protocol !== "https:" &&
+            !(url.hostname === "localhost" && url.protocol === "http:")) {
+          throw new Error("Le proxy de cotation doit utiliser HTTPS.");
         }
         url.search = new URLSearchParams({
           chainId: String(request.chainId),
@@ -638,8 +640,15 @@
           ...(request.taker ? { taker: request.taker } : {}),
         }).toString();
         const response = await fetchImpl(url.toString(), { method: "GET", headers: { Accept: "application/json" } });
-        if (!response.ok) throw new Error(`Service de cotation indisponible (HTTP ${response.status}).`);
-        return response.json();
+        const body = await response.json();
+        if (body?.status === "unavailable") {
+          throw new Error(body.error || "Cotation indisponible pour ce réseau ou cette paire.");
+        }
+        if (!response.ok) {
+          const detail = body?.error || "Service de cotation indisponible.";
+          throw new Error(`${detail} (HTTP ${response.status}).`);
+        }
+        return body;
       },
     };
   }

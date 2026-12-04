@@ -223,6 +223,8 @@ test("route quote output accounts for token decimals and reports theoretical pri
 
 test("validates a routed quote and rejects missing liquidity, wrong assets, and excessive slippage", () => {
   const quote = {
+    status: "indicative",
+    quoteType: "indicative",
     chainId: 8453,
     sellToken: A,
     buyToken: B,
@@ -287,7 +289,11 @@ test("configured quote requests include only read-only quote fields and slippage
   }), /Slippage/);
   const failingClient = engine.createQuoteClient({
     endpoint: "/api/swap/price",
-    fetchImpl: async () => ({ ok: false, status: 401 }),
+    fetchImpl: async () => ({
+      ok: false,
+      status: 401,
+      json: async () => ({ error: "Unauthorized" }),
+    }),
   });
   await assert.rejects(failingClient.getQuote({
     chainId: 8453, sellToken: A, buyToken: B, sellAmount: "1000", slippageBps: 50,
@@ -295,6 +301,35 @@ test("configured quote requests include only read-only quote fields and slippage
   await assert.rejects(client.getQuote({
     chainId: 1440000, sellToken: A, buyToken: B, sellAmount: "1000", slippageBps: 50,
   }), /non pris en charge/);
+  let crossOriginUrl;
+  const unavailableClient = engine.createQuoteClient({
+    endpoint: "https://eego-swap-quote-proxy.example.workers.dev/api/swap/price",
+    fetchImpl: async (url) => {
+      crossOriginUrl = new URL(url);
+      return {
+        ok: true,
+        json: async () => ({
+          status: "unavailable",
+          error: "Cotation indisponible pour ce réseau ou cette paire.",
+        }),
+      };
+    },
+  });
+  await assert.rejects(unavailableClient.getQuote({
+    chainId: 8453, sellToken: A, buyToken: B, sellAmount: "1000", slippageBps: 50,
+  }), /Cotation indisponible pour ce réseau ou cette paire/);
+  assert.equal(crossOriginUrl.origin, "https://eego-swap-quote-proxy.example.workers.dev");
+  const timeoutClient = engine.createQuoteClient({
+    endpoint: "/api/swap/price",
+    fetchImpl: async () => ({
+      ok: false,
+      status: 504,
+      json: async () => ({ error: "Délai dépassé." }),
+    }),
+  });
+  await assert.rejects(timeoutClient.getQuote({
+    chainId: 8453, sellToken: A, buyToken: B, sellAmount: "1000", slippageBps: 50,
+  }), /Délai dépassé/);
 });
 
 test("transaction validation is permanently disabled", () => {

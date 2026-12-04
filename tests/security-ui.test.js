@@ -15,6 +15,8 @@ test("swap control is disabled and frontend has no signing, approval, or transac
   assert.doesNotMatch(html, /\.approve\s*\(/);
   assert.doesNotMatch(html, /\.getSigner\s*\(/);
   assert.doesNotMatch(html, /eth_sendTransaction|personal_sign|eth_signTypedData/);
+  assert.doesNotMatch(html, /0x-api-key/i);
+  assert.doesNotMatch(html, /ZEROX_API_KEY\s*[:=]\s*["'][^"']+/);
 });
 
 test("the UI renders non-selectable contract references and reports read-only verification", () => {
@@ -32,6 +34,8 @@ test("the UI exposes quote freshness and all inventoried networks without enabli
   assert.match(html, /quoteClient\.supportedChainIds\.includes/);
   assert.match(html, /btn\.disabled = true/);
   assert.doesNotMatch(html, /btn\.disabled\s*=\s*false/);
+  assert.match(html, /Cotation indisponible pour ce réseau ou cette paire\./);
+  assert.match(html, /Indicative · \$\{quote\.source\}/);
 });
 
 test("the token catalogue distinguishes live pool verification, quote availability, and provider readiness", () => {

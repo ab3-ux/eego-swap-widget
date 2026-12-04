@@ -1600,11 +1600,11 @@ L'achat par carte n'est pas activé : aucun fournisseur On-Ramp n'est configuré
         return;
       }
       if (!quoteClient.configured) {
-        showStatus("Cotation indisponible : aucun proxy sécurisé n'est configuré.", "info");
+        showStatus("Cotation indisponible pour ce réseau ou cette paire. Le proxy Cloudflare n'est pas configuré.", "info");
         return;
       }
       if (!quoteClient.supportedChainIds.includes(from.chainId)) {
-        showStatus(`Cotation indisponible : la source configurée ne prend pas en charge ${chainName(from.chainId)} (${from.chainId}).`, "info");
+        showStatus("Cotation indisponible pour ce réseau ou cette paire.", "info");
         return;
       }
       const fromMetadata = getTokenMetadata(from);
@@ -1672,7 +1672,7 @@ L'achat par carte n'est pas activé : aucun fournisseur On-Ramp n'est configuré
         document.getElementById("estimatedPriceDisplay").innerText =
           `1 ${from.symbol || fromMetadata.metadata.symbol} ≈ ${estimatedPrice} ${to.symbol || toMetadata.metadata.symbol}`;
         document.getElementById("quoteSourceTimeDisplay").innerText =
-          `${quote.source} · ${new Date(quote.quotedAt).toLocaleString()}`;
+          `Indicative · ${quote.source} · ${new Date(quote.quotedAt).toLocaleString()}`;
         document.getElementById("liquidityStatusDisplay").innerText =
           "Route cotée; réserves non vérifiées indépendamment";
         document.getElementById("liquidityStatusDisplay").className = "font-bold text-amber-700";
@@ -1704,7 +1704,10 @@ L'achat par carte n'est pas activé : aucun fournisseur On-Ramp n'est configuré
         showStatus("Cotation indicative reçue. Réserves/profondeur non vérifiées par l'application; exécution désactivée.", "info");
       } catch (error) {
         if (requestId !== quoteRequestId) return;
-        showStatus(`Cotation indisponible : ${error.message || "erreur réseau/RPC"}`, "error");
+        const message = error.message || "erreur réseau/RPC";
+        showStatus(message === "Cotation indisponible pour ce réseau ou cette paire."
+          ? message
+          : `Cotation indisponible : ${message}`, "error");
       }
     }
 

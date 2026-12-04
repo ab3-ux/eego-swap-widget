@@ -1,6 +1,6 @@
 # EEGO Swap
 
-EEGO Swap remains a static, single-page application. The contract catalogue and quote logic are standalone browser modules in `src/`; the page continues to use ethers.js v5 from its existing CDN. A server-side 0x price-handler reference is included but is not configured, deployed, or exposed by GitHub Pages. No API key, production workflow, deployment, approval, signature, or transaction was added.
+EEGO Swap remains a static, single-page application. The contract catalogue and quote logic are standalone browser modules in `src/`; the page continues to use ethers.js v5 from its existing CDN. A Cloudflare Worker 0x price proxy is prepared but not configured with a secret or deployed. No API key, Cloudflare deployment workflow, approval, signature, or transaction was added.
 
 ## What is currently implemented
 
@@ -75,23 +75,48 @@ The old page also contained addresses used as connected-wallet/demo values or a 
 
 The UI reads bytecode and ERC-20 metadata for supported networks and configured read-only networks. Bytecode presence alone does not establish a contract's identity, Thirdweb origin, token ownership, DEX role, pool membership, or liquidity. Three indexer-discovered pool candidates were confirmed through their on-chain factories on 2026-12-03; positive reserves/active liquidity do not establish economically exploitable depth or a route.
 
-## Quotes and aggregators
+## Quotes and Cloudflare Worker
 
-[0x supported chains](https://docs.0x.org/docs/introduction/supported-chains) lists Base (8453), Polygon (137), BNB Smart Chain (56), Optimism (10), and Arbitrum One (42161). Its [integration guide](https://docs.0x.org/evm/0x-swap-api/guides/swap-tokens-with-0x-swap-api) requires a server-side API key and documents `/swap/allowance-holder/price` as indicative; this read-only endpoint is used by the handler reference in `server/zerox-price-proxy.js`. The handler allowlists only these five chains, validates request fields, calls a fixed 0x URL, filters the response to quote fields, and never forwards transaction calldata. `ZEROX_API_KEY` is read only by the server handler. No key is present in the repository.
+The current official [0x supported-chains list](https://docs.0x.org/docs/introduction/supported-chains) marks Base (8453), Polygon (137), BNB Smart Chain (56), Optimism (10), and Arbitrum One (42161) as supported by Swap API. XRPL EVM (1440000) is not listed and remains unsupported. This verifies network-level API availability only: none of the seven project tokens or their pairs is confirmed exchangeable until a live quote is returned. The official [AllowanceHolder `getPrice` reference](https://docs.0x.org/api-reference/evm-ap-is/swap/allowanceholder-getprice) documents `GET https://api.0x.org/swap/allowance-holder/price`; `sellAmount` is an integer in token base units, API authentication uses `0x-api-key` and `0x-version: v2`, and a price response is indicative, not a firm or executable quote. The proxy maps the UI's BPS slippage value to the currently documented `slippagePpm` parameter.
 
-The static frontend cannot run this handler. No server runtime, endpoint, API key, rate limit, or production proxy is configured or deployed. A host-specific adapter and security/operational review are still required before serving it. To use a reviewed same-origin endpoint, configure the path before the application script loads:
+`server/zerox-price-proxy.js` is the Cloudflare Worker entry point. It allows only the five listed chain IDs, validates addresses and unsigned base-unit amounts, applies Cloudflare's per-IP rate-limit binding, requires an exact CORS origin allowlist, and forwards requests only to the fixed 0x price URL. It has a bounded upstream timeout and response size. It projects only indicative price, route, and status fields; any `transaction`, calldata, allowance, approval, spender, and other execution fields are never returned. The frontend additionally rejects stale/malformed quotes; execution, signatures, and approvals remain disabled. Token decimals are read from the existing on-chain metadata path and used by the frontend to validate user-entered precision and format estimates.
+
+### Cloudflare setup (not deployed)
+
+- **Worker name:** `eego-swap-quote-proxy`
+- **Endpoint after deployment:** `https://<your-workers-subdomain>.workers.dev/api/swap/price` (the account subdomain is not known here; this is a template, not a live URL).
+- **Config:** [`wrangler.jsonc`](./wrangler.jsonc) defines the entry point, production Pages origin, and a 30-request/60-second per-IP limit. Cloudflare documents this Workers rate limiter as approximate and scoped per location, not a strict global cap. Choose a `namespace_id` unique to your Cloudflare account before deploying.
+- **Secret:** set `ZEROX_API_KEY` as a Cloudflare Worker secret, never a `vars` value, source file, GitHub secret, or Actions variable. No key is stored here.
+- **Allowed production origin:** `https://ab3-ux.github.io`. Do not add broad wildcards. For local UI testing, allow only the exact local origin temporarily through a local Wrangler override; do not deploy that local origin in the production allowlist.
+- **No logs:** the Worker does not log query parameters, token addresses, IP addresses, API responses, or secrets. Rate limiting uses Cloudflare's injected `CF-Connecting-IP` only as an internal counter key.
+
+Install/use Wrangler 4.36.0 or later (required for the documented rate-limit binding). To test locally, create an untracked `.dev.vars` file containing your own `ZEROX_API_KEY` value. On the local UI only, configure the local Worker URL and local web-server origin, then run:
 
 ```html
 <script>
   window.EEGO_SWAP_CONFIG = {
-    quoteEndpoint: "/api/swap/price",
+    quoteEndpoint: "http://localhost:8787/api/swap/price",
     quoteChainIds: [8453, 137, 56, 10, 42161],
     quoteMaxAgeMs: 30000
   };
 </script>
 ```
 
-The handler uses `ZEROX_API_KEY` and `0x-version: v2` only in its upstream server request. Before deployment, configure edge/server rate limiting, secret management, CORS/same-origin policy, monitoring, and provider quota controls. The client rejects stale or incomplete responses and does not enable execution. Because no endpoint or key is configured, no live 0x quote is currently available.
+```sh
+npx wrangler dev --var ALLOWED_ORIGINS:http://localhost:5500
+node --test tests/*.test.js
+```
+
+For production, after confirming the Cloudflare account, unique rate-limit namespace, production origin, secret permissions, and 0x API quota, run manually:
+
+```sh
+npx wrangler secret put ZEROX_API_KEY
+npx wrangler deploy
+```
+
+Then set `window.EEGO_SWAP_CONFIG.quoteEndpoint` in the page to the actual endpoint shown by Wrangler and publish the frontend change separately through the existing GitHub Pages workflow on `main`. The current frontend supports a cross-origin HTTPS Worker URL, and the Worker returns CORS headers only to the configured origin. No GitHub Actions workflow receives or deploys the 0x key. No Worker has been deployed and no live quote has been obtained in this mission; no endpoint or price should be treated as operational until manually deployed and checked.
+
+The static frontend cannot serve the Worker itself. The current published site has no configured Worker endpoint, so it displays no live 0x price. See the [official 0x guide](https://docs.0x.org/evm/0x-swap-api/guides/swap-tokens-with-0x-swap-api) for the distinction between indicative `/price` and firm `/quote`; this app intentionally uses `/price` only and never forwards a transaction payload.
 
 1inch documentation was also checked as an alternative for the five EVM networks; it requires server-side API credentials and is not integrated. GeckoTerminal's public API provides indexed pool discovery but not an independently verified swap quote; its `xrpl-evm` network listing and token-pool lookup do not establish an XRPL EVM quote source. DexScreener returned no pairs for the seven token-address lookups during this check. Indexer results are therefore candidate discovery only, never proof of live price or usable liquidity. No quote provider is confirmed for XRPL EVM.
 
@@ -120,7 +145,7 @@ The repository has no package manifest or Thirdweb SDK integration. The seven ad
 Before enabling swaps:
 
 1. Verify token ownership, metadata, network, code, and security independently; resolve any catalogue/on-chain discrepancy explicitly.
-2. Deploy and review a same-origin quote proxy with server-side credentials; configure the endpoint and test supported-chain behavior.
+2. Deploy and review the Cloudflare quote Worker with server-side credentials; configure its cross-origin endpoint and test supported-chain behavior.
 3. Configure verified DEX factory/quoter contracts per chain, ingest current pool state, validate reserves, and add tests for pool freshness, liquidity depth, fee tiers, price impact, and RPC failures.
 4. Compare actual routes and simulations; display quote expiry, slippage, fees, gas confidence, and insufficient-liquidity conditions.
 5. Add a separately reviewed execution layer with validated router allowlists, chain/address/calldata/value checks, explicit user review, and manual approvals only. Keep it disabled until the security review passes.
