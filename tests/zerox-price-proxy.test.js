@@ -203,6 +203,12 @@ test("CORS permits only configured origins and supports read-only preflight", as
   assert.equal(preflight.status, 204);
   assert.equal(preflight.headers.get("access-control-allow-origin"), SITE_ORIGIN);
   assert.equal(preflight.headers.get("access-control-allow-methods"), "GET, OPTIONS");
+  assert.equal((await handle(new Request(
+    `https://quotes.example.test/api/swap/price?${new URLSearchParams(validParams)}`,
+  ))).status, 403);
+  assert.equal((await handle(new Request("https://quotes.example.test/api/swap/price", {
+    method: "OPTIONS",
+  }))).status, 403);
   assert.equal((await handle(request(validParams, "GET", {
     Origin: "https://attacker.example",
   }))).status, 403);

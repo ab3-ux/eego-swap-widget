@@ -84,24 +84,25 @@ function createZeroXPriceHandler(options = {}) {
 
     const allowedOrigins = getAllowedOrigins(options.allowedOrigins);
     const origin = request.headers.get("origin");
-    if (origin) {
-      let normalizedOrigin;
-      try {
-        normalizedOrigin = new URL(origin).origin;
-      } catch {
-        return jsonResponse(403, { error: "Origine de requête interdite." });
-      }
-      if (!allowedOrigins.has(normalizedOrigin) || normalizedOrigin !== origin) {
-        return jsonResponse(403, { error: "Origine de requête interdite." });
-      }
+    if (!origin) {
+      return jsonResponse(403, { error: "En-tête Origin requis." });
     }
-    const corsHeaders = origin ? {
+    let normalizedOrigin;
+    try {
+      normalizedOrigin = new URL(origin).origin;
+    } catch {
+      return jsonResponse(403, { error: "Origine de requête interdite." });
+    }
+    if (!allowedOrigins.has(normalizedOrigin) || normalizedOrigin !== origin) {
+      return jsonResponse(403, { error: "Origine de requête interdite." });
+    }
+    const corsHeaders = {
       "Access-Control-Allow-Origin": origin,
       "Access-Control-Allow-Methods": "GET, OPTIONS",
       "Access-Control-Allow-Headers": "Accept",
       "Access-Control-Max-Age": "600",
       Vary: "Origin",
-    } : {};
+    };
 
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders });
